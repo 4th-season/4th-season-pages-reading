@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>비교는 같은 기준에 연결된 두 의미망이다 | 문해력 국어: 의미망으로 읽는 글의 구조</title>
+<meta content="한비자·왕안석·오징·설혜의 노자 해석을 같은 비교 기준에 놓고, 인물 나열이 아니라 공통 대상과 차이의 축으로 수능 비교 지문을 읽는다." name="description"/>
+<link href="https://4th-season.com/comparison-meaning-network" rel="canonical"/>
+<meta content="index,follow" name="robots"/>
+<meta content="article" property="og:type"/>
+<meta content="비교는 같은 기준에 연결된 두 의미망이다 | 문해력 국어" property="og:title"/>
+<meta content="2024학년도 수능 노자 해석 지문을 통해 같은 대상의 차이를 동일한 기준 축에서 비교하는 법을 익힌다." property="og:description"/>
+<meta content="https://4th-season.com/comparison-meaning-network" property="og:url"/>
+<style>
+:root{
+  --ink:#172033;--muted:#667085;--paper:#f4f7fb;--card:#fff;--line:#d9e2ec;
+  --navy:#183b56;--blue:#2563eb;--bluebg:#eaf2ff;
+  --teal:#0f766e;--tealbg:#e6f6f3;--green:#15803d;--greenbg:#ebf9ef;
+  --yellow:#a16207;--yellowbg:#fff7d6;--orange:#c2410c;--orangebg:#fff0e8;
+  --rose:#be123c;--rosebg:#fff0f3;--red:#b91c1c;--redbg:#fdecec;
+  --purple:#7e22ce;--purplebg:#f5ecff;--cyan:#0e7490;--cyanbg:#e9f8fb;
+  --shadow:0 10px 30px rgba(15,23,42,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:system-ui,-apple-system,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  line-height:1.8;word-break:keep-all;overflow-wrap:break-word;
+}
+a{color:inherit}
+.topbar{
+  position:sticky;top:0;z-index:20;background:rgba(24,59,86,.96);color:#fff;
+  padding:10px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 10px #0002
+}
+.topbar strong{font-size:14px}
+.topbar .series{font-size:12px;opacity:.78}
+
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1320px;margin:auto}
+nav{
+  position:sticky;top:48px;height:calc(100vh - 48px);overflow:auto;padding:24px 16px;
+  border-right:1px solid var(--line);background:#eef3f7
+}
+nav h2{font-size:12px;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
+nav a{display:block;text-decoration:none;padding:7px 9px;border-radius:8px;font-size:13px;color:#475467}
+nav a:hover{background:#fff}
+main{max-width:900px;padding:46px clamp(22px,5vw,64px) 100px}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:18px}
+.hero{
+  background:linear-gradient(135deg,#17324d,#274c77);color:white;border-radius:22px;padding:30px 30px 28px;
+  box-shadow:var(--shadow);margin-bottom:24px
+}
+.hero .kicker{font-size:12px;font-weight:900;letter-spacing:.08em;opacity:.82}
+.hero h1{font-size:clamp(2rem,4vw,3.1rem);line-height:1.18;margin:.25em 0 .35em}
+.hero .sub{font-size:1.06rem;line-height:1.7;max-width:720px;opacity:.92}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero .meta span{background:#ffffff20;border:1px solid #ffffff36;padding:5px 9px;border-radius:999px;font-size:12px}
+.prose{font-size:1.02rem}
+.prose p{max-width:72ch;margin:.8em 0;text-indent:1em}
+.prose h2,.prose h3,.prose .box+p{ text-indent:0}
+.prose h2{font-size:1.65rem;line-height:1.35;margin:2.1em 0 .7em;color:var(--navy)}
+.example-section-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:2.1em 0 .7em}
+.example-section-head h2{margin:0!important;flex:1 1 auto}
+.example-section-head #toggle{flex:0 0 auto;border:1px solid #cbd5e1;border-radius:999px;padding:7px 11px;background:#fff;color:var(--navy);font:inherit;font-size:.82rem;font-weight:800;line-height:1.25;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+.example-section-head #toggle:hover{background:#eef4fa}
+@media(max-width:820px){.example-section-head{align-items:flex-start;flex-wrap:wrap;margin:1.8em 0 .7em}.example-section-head #toggle{margin-left:0}}
+
+.prose h3{font-size:1.15rem;color:#274c77;margin:1.6em 0 .55em}
+.lead{
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);
+  margin:20px 0 28px
+}
+.lead p:first-child{margin-top:0;text-indent:0}
+.question{
+  margin:20px 0;padding:17px 18px;background:#fff7ed;border-left:6px solid #ea580c;border-radius:12px
+}
+.question strong{display:block;color:#9a3412;margin-bottom:4px}
+.infographic{
+  margin:22px 0;padding:20px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)
+}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flow .node{padding:9px 12px;border-radius:10px;background:#eef4fa;border:1px solid #d2dce7;font-weight:800;font-size:.9rem}
+.flow .arrow{color:#64748b;font-weight:900}
+.note{
+  margin:14px 0;padding:12px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;
+  color:#475467;font-size:.9rem
+}
+.theory-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.theory-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.theory-card b{display:block;color:var(--navy);margin-bottom:4px}
+.theory-card p{font-size:.92rem;margin:0;text-indent:0}
+.passage-wrap{
+  margin:24px 0;background:#fff;border:1px solid #d8dee9;border-radius:16px;overflow:hidden;box-shadow:var(--shadow)
+}
+.passage-head{padding:14px 16px;background:#f8fafc;border-bottom:1px solid #e2e8f0}
+.passage-head strong{color:var(--navy)}
+.passage{
+  padding:22px 24px;font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:1.02rem;line-height:2.05
+}
+.passage p{margin:.85em 0;text-indent:1em;max-width:none}
+.passage p:first-child{text-indent:1em}
+.source{padding:11px 16px;border-top:1px solid #e2e8f0;background:#fbfcfe;color:#667085;font-size:.82rem}
+mark{
+  color:inherit;padding:.04em .08em;border-radius:3px;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone
+}
+mark.topic{background:var(--bluebg);text-decoration:underline 3px var(--blue);text-underline-offset:3px}
+mark.definition{background:var(--tealbg);text-decoration:underline 3px var(--teal);text-underline-offset:3px}
+mark.principle{background:var(--greenbg);text-decoration:underline 3px var(--green);text-underline-offset:3px}
+mark.example{background:var(--yellowbg);text-decoration:underline 3px var(--yellow);text-underline-offset:3px}
+mark.condition{background:var(--orangebg);text-decoration:underline 3px var(--orange);text-underline-offset:3px}
+mark.exception{background:var(--rosebg);text-decoration:underline 3px var(--rose);text-underline-offset:3px}
+mark.rebuttal{background:var(--redbg);text-decoration:underline 3px var(--red);text-underline-offset:3px}
+mark.compare{background:var(--purplebg);text-decoration:underline 3px var(--purple);text-underline-offset:3px}
+mark.apply{background:var(--cyanbg);text-decoration:underline 3px var(--cyan);text-underline-offset:3px}
+mark.conclusion{background:#e8eef8;text-decoration:underline 3px var(--navy);text-underline-offset:3px}
+body.structure-off mark{background:transparent!important;text-decoration-color:transparent!important}
+.legend{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0}
+.legend span{padding:5px 9px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid #d8dee9;background:#fff}
+.legend .topic{border-bottom:3px solid var(--blue)}
+.legend .definition{border-bottom:3px solid var(--teal)}
+.legend .principle{border-bottom:3px solid var(--green)}
+.legend .example{border-bottom:3px solid var(--yellow)}
+.legend .condition{border-bottom:3px solid var(--orange)}
+.legend .conclusion{border-bottom:3px solid var(--navy)}
+.network{
+  margin:18px 0;padding:22px;background:#fff;border:1px solid var(--line);border-radius:16px
+}
+.network-row{display:grid;grid-template-columns:1fr 70px 1fr;gap:8px;align-items:center;margin:10px 0}
+.network-node{padding:11px;border-radius:10px;background:#eef4fa;border:1px solid #ccd8e6;text-align:center;font-weight:800}
+.network-rel{text-align:center;color:#475467;font-size:.78rem;font-weight:900}
+.derived{
+  margin:18px 0;padding:18px;border-radius:14px;background:#fff;border:1px solid var(--line)
+}
+.derived .chips{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.chip{padding:7px 10px;border-radius:999px;font-weight:900;font-size:.82rem}
+.chip.topic{background:var(--bluebg);color:#1d4ed8}.chip.principle{background:var(--greenbg);color:#166534}
+.chip.example{background:var(--yellowbg);color:#854d0e}.chip.condition{background:var(--orangebg);color:#9a3412}
+.chip.conclusion{background:#e8eef8;color:var(--navy)}
+.qa{
+  margin:20px 0;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:16px 18px
+}
+.qa p{margin:.35em 0;text-indent:0}
+.practice{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0}
+.practice ol{padding-left:1.4rem}.practice li{margin:.55em 0}
+.practice details{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;margin-top:12px}
+.practice summary{cursor:pointer;font-weight:900;color:var(--navy)}
+.takeaway{margin:26px 0;background:var(--navy);color:#fff;border-radius:18px;padding:22px}
+.takeaway strong{display:block;font-size:1.05rem;margin-bottom:7px}
+.sources{font-size:.88rem;color:#475467;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.sources ul{margin:.5em 0;padding-left:1.2rem}
+.nav-next{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.nav-next a{text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.nav-next small{display:block;color:#667085}
+@media(max-width:820px){
+  .layout{display:block}nav{display:none}main{padding:28px 16px 70px}
+  .theory-grid{grid-template-columns:1fr}.network-row{grid-template-columns:1fr}
+  .network-rel:before{content:"↓ ";}.nav-next{grid-template-columns:1fr}.hero{padding:24px 20px}
+}
+@media print{
+  nav,.topbar{display:none}.layout{display:block}main{max-width:none;padding:0}
+  .hero,.lead,.infographic,.passage-wrap,.network,.derived,.practice,.sources{box-shadow:none}
+}
+
+.judgment-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.judgment-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px}
+.judgment-card b{display:block;color:var(--navy);margin-bottom:5px}
+.judgment-card p{margin:.25em 0;text-indent:0;font-size:.92rem}
+.compare-table{width:100%;border-collapse:collapse;margin:18px 0;background:#fff}
+.compare-table th,.compare-table td{border:1px solid var(--line);padding:10px 12px;vertical-align:top}
+.compare-table th{background:#eef4fa;color:var(--navy);text-align:left}
+.axis{display:inline-block;padding:.08em .38em;border-radius:999px;background:#f4f3ff;color:#5925dc;font-weight:900}
+@media(max-width:820px){.judgment-grid{grid-template-columns:1fr}.compare-table{font-size:.88rem}}
+</style>
+<style id="kread-global-nav-scope-fix">
+/* KREAD_NAV_SCOPE_FIX_V1: protect global menu from article-local nav{} rules */
+#fs-common-menu{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important;border-right:0!important;margin:0!important;padding:0!important;width:100%!important}
+@media(max-width:820px){#fs-common-menu{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important}}
+</style>
+<style id="kread-fullpassage-appendix-style-r1">
+/* KREAD_FULLPASSAGE_APPENDIX_STYLE_R1 — append-only */
+.kread-appendix{margin:64px 0 10px;padding-top:30px;border-top:3px solid var(--navy)}
+.kread-appendix>h2{margin:.1em 0 .35em!important}
+.kread-appendix-intro{margin:0 0 22px!important;text-indent:0!important;color:#475467}
+.kread-real-practice{margin:26px 0 34px;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.kread-real-head{padding:15px 18px;background:#eef4fa;border-bottom:1px solid var(--line)}
+.kread-real-head strong{display:block;color:var(--navy);font-size:1rem}
+.kread-real-head small{display:block;margin-top:3px;color:#667085}
+.kread-real-text{padding:22px 24px;font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:1.01rem;line-height:2.02}
+.kread-real-text p{max-width:none!important;margin:.9em 0!important;text-indent:1em!important}
+.kread-real-text p:first-child{text-indent:1em!important}
+.kread-real-task{margin:0 18px 18px;padding:15px 16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px}
+.kread-real-task b{display:block;color:var(--navy);margin-bottom:5px}
+.kread-real-task p{margin:.25em 0!important;text-indent:0!important;font-family:inherit}
+.kread-real-source{padding:11px 18px;border-top:1px solid #e2e8f0;background:#fbfcfe;color:#667085;font-size:.82rem}
+@media(max-width:820px){.kread-appendix{margin-top:48px}.kread-real-text{padding:18px 16px}.kread-real-task{margin:0 12px 14px}}
+</style>
+<style id="kread-fullpassage-toggle-style-r5">
+/* KREAD_FULLPASSAGE_TOGGLE_R4 — independent sentence underlines; avoids global body.structure-off mark reset */
+.kread-real-head-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.kread-real-head-copy{min-width:0}
+.kread-structure-toggle{flex:0 0 auto;border:1px solid #cbd5e1;border-radius:999px;padding:7px 11px;background:#fff;color:var(--navy,#183b56);font:inherit;font-size:.82rem;font-weight:800;line-height:1.25;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+.kread-structure-toggle:hover{background:#f8fafc}
+.kread-structure-legend{display:flex;flex-wrap:wrap;gap:7px;padding:10px 18px 0;background:#fff}
+.kread-structure-legend span{padding:4px 8px;border-radius:999px;font-size:.76rem;font-weight:800;border:1px solid transparent}
+.kread-structure-legend .r1{background:#eaf2ff;color:#1d4ed8;border-color:#bfdbfe}.kread-structure-legend .r2{background:#e6f6f3;color:#0f766e;border-color:#99f6e4}.kread-structure-legend .r3{background:#fff0e8;color:#c2410c;border-color:#fed7aa}.kread-structure-legend .r4{background:#f5ecff;color:#7e22ce;border-color:#e9d5ff}
+.kread-real-text p{position:relative}
+.kread-key{color:inherit!important;background:transparent!important;padding:0!important;border-radius:0!important;-webkit-box-decoration-break:clone;box-decoration-break:clone;text-decoration-line:underline!important;text-decoration-style:solid!important;text-decoration-thickness:3px!important;text-underline-offset:4px!important;text-decoration-skip-ink:none!important}
+.kread-key.r1{text-decoration-color:#2563eb!important}.kread-key.r2{text-decoration-color:#0f766e!important}.kread-key.r3{text-decoration-color:#ea580c!important}.kread-key.r4{text-decoration-color:#7e22ce!important}
+.kread-role-tag{display:inline-block;margin:0 .35em .1em 0;padding:.08em .38em;border-radius:999px;font-family:system-ui,-apple-system,"Noto Sans KR","Malgun Gothic",sans-serif;font-size:.68rem;line-height:1.45;font-weight:900;vertical-align:.08em;white-space:nowrap}
+.kread-role-tag.r1{background:#dbeafe;color:#1d4ed8}.kread-role-tag.r2{background:#ccfbf1;color:#0f766e}.kread-role-tag.r3{background:#ffedd5;color:#c2410c}.kread-role-tag.r4{background:#f3e8ff;color:#7e22ce}
+.kread-real-practice.kread-structure-off .kread-structure-legend{display:none}.kread-real-practice.kread-structure-off .kread-role-tag{display:none}.kread-real-practice.kread-structure-off .kread-key{text-decoration:none!important;background:transparent!important;padding:0!important}
+@media(max-width:700px){.kread-real-head-row{align-items:flex-start;flex-wrap:wrap}.kread-structure-toggle{margin-left:0}.kread-structure-legend{padding:9px 14px 0}}
+</style><link id="s4-article-nav-css" rel="stylesheet" href="/assets/common/article-nav.css?v=20260928v1">
+<link id="s4-stdict-search-css" rel="stylesheet" href="/assets/common/stdict-search.css?v=20260927v1">
+</head>
+<body class="structure-off">
+<div id="s4-stdict-search" class="s4-dict-search" data-endpoint="/api/stdict" aria-label="표준국어대사전 검색">
+<form class="s4-dict-form" role="search" autocomplete="off">
+<span class="s4-dict-badge">사전</span>
+<label class="s4-dict-sr" for="s4-dict-input">표준국어대사전 검색어</label>
+<input id="s4-dict-input" class="s4-dict-input" type="search" inputmode="search" maxlength="80" placeholder="표준국어대사전" aria-label="표준국어대사전 검색">
+<button class="s4-dict-submit" type="submit" aria-label="사전 검색">⌕</button>
+</form>
+<div class="s4-dict-panel" hidden aria-live="polite"></div>
+</div>
+<nav id="fs-common-menu" class="fs-common-menu" data-sitejob-marker="GLOBAL_ARTICLE_NAV_V2" aria-label="개별 글 공통 메뉴"><div class="fsn-inner"><a class="fsn-exit" href="/learn/korean-reading/practice/">← 상위 지도</a><a class="fsn-brand" href="/">4TH SEASON</a><a class="fsn-domain" href="/learn/">LEARN</a><a class="fsn-domain" href="/world/">WORLD</a><a class="fsn-domain" href="/life/">LIFE</a><a class="fsn-domain insite" href="/insite/">In:Site</a><a class="fsn-series" href="/learn/korean-reading/practice/">practice</a><a class="fsn-map" href="/sitemap/">한눈에 보기</a></div></nav>
+<header class="topbar">
+<strong>문해력 국어</strong>
+<span class="series">의미망으로 읽는 글의 구조 · 10</span>
+</header>
+<div class="layout">
+<nav>
+<h2>CONTENTS</h2>
+<a href="#question">이번 장의 질문</a>
+<a href="#base">이론 베이스</a>
+<a href="#passage">실지문 읽기</a>
+<a href="#analysis">하위 구조 분석</a>
+<a href="#network">의미망 시각화</a>
+<a href="#derive">상위 전개 기능 도출</a>
+<a href="#judgment">수능 판단</a>
+<a href="#practice">독자 재구성 훈련</a>
+<a href="#summary">핵심 정리</a>
+<a href="#sources">출처</a>
+</nav>
+<main class="prose">
+<div class="breadcrumb">문해력 국어 › 의미망으로 읽는 글의 구조 › 10</div>
+<section class="hero">
+<div class="kicker">PART II · 문장과 문단을 연결하다</div>
+<h1>비교는 같은 기준에 연결된 두 의미망이다</h1>
+<div class="sub">인물별 내용을 따로 외우지 않고, 같은 대상·같은 질문·같은 기준에 놓아 차이를 읽는 법</div>
+<div class="meta">
+<span>이론: 공통 비교축</span>
+<span>수능 적용: 2024학년도 대학수학능력시험</span>
+<span>읽기 난도: 적용→비교망</span>
+</div>
+</section>
+<section class="lead">
+<p>비교 지문이 어려운 이유는 인물이 많아서만이 아닙니다. 각 인물을 따로 정리하면 기억할 정보만 늘어나고, 정작 시험이 묻는 <strong>어디가 같고 어디가 다른지</strong>는 선명해지지 않습니다. 비교는 두 설명을 나란히 놓는 일이 아니라, 동일한 질문에 대한 답을 같은 칸에 넣는 일입니다.</p>
+<p>이번 장에서는 한비자·왕안석·오징·설혜가 모두 <strong>노자의 ‘도’</strong>를 다루지만 서로 다른 목적과 기준으로 해석하는 지문을 읽습니다. 공통 대상은 유지하고 <strong>해석 목적, 정치·윤리적 활용, 노자와 유학의 관계</strong> 같은 축을 고정하면, 네 인물의 차이가 하나의 비교망으로 정리됩니다.</p>
+</section>
+<section aria-label="비교 의미망 요약" class="infographic">
+<h2 style="margin-top:0">한눈에 보는 이번 장</h2>
+<div class="flow">
+<span class="node">공통 대상</span><span class="arrow">→</span>
+<span class="node">비교 기준 고정</span><span class="arrow">→</span>
+<span class="node">대상별 값</span><span class="arrow">→</span>
+<span class="node">공통점·차이</span><span class="arrow">→</span>
+<span class="node">비교 판단</span>
+</div>
+<div class="note">비교의 핵심은 ‘A는 이렇고 B는 저렇다’가 아니라 <strong>A와 B에게 같은 질문을 던져 같은 기준의 답을 얻는 것</strong>입니다.</div>
+</section>
+<h2 id="question">이번 장의 질문</h2>
+<div class="question">
+<strong>한비자·왕안석·오징·설혜가 모두 ‘도’를 말한다면, 무엇을 기준으로 서로 다르다고 해야 하는가?</strong>
+인물 이름보다 먼저 공통 대상을 찾고, 그다음 동일한 비교축을 세웁니다.
+</div>
+<h2 id="base">이론 베이스: 비교는 ‘공통 대상 + 동일 기준 + 서로 다른 값’으로 만든다</h2>
+<p>비교는 대상들이 완전히 다른 이야기를 할 때 성립하지 않습니다. 먼저 공통 대상이나 공통 질문이 있어야 하고, 그 대상에 대해 같은 기준으로 값을 읽어야 합니다. 독해에서는 <strong>무엇을 해석하는가 → 왜 그렇게 해석하는가 → 현실에서 어떻게 활용하는가</strong>처럼 질문을 고정하면 여러 인물을 한 표 안에 넣을 수 있습니다.</p>
+<div class="theory-grid">
+<div class="theory-card"><b>공통 대상</b><p>모든 관점이 함께 다루는 개념·문제·텍스트를 찾습니다.</p></div>
+<div class="theory-card"><b>공통 질문</b><p>각 관점에 똑같이 물어볼 질문을 만듭니다.</p></div>
+<div class="theory-card"><b>기준별 값</b><p>해석 목적·근거·현실 적용 등 같은 칸에 각 관점의 답을 넣습니다.</p></div>
+<div class="theory-card"><b>차이의 의미</b><p>값이 다른 이유가 시대·사상적 목적·문제의식과 어떻게 연결되는지 봅니다.</p></div>
+</div>
+<div class="example-section-head">
+<h2 id="passage">실지문 읽기: 인물 이름보다 공통 대상을 먼저 잡는다</h2>
+<button aria-pressed="false" id="toggle">구조 표시 켜기</button>
+<!-- KREAD_STRUCTURE_CONTROL_EXAMPLE_V1 -->
+</div>
+<p>처음에는 구조색 없이 읽으세요. ‘누가 무엇을 말했나’를 외우기보다, 각 설명에서 <strong>도는 무엇이며, 왜 그 의미가 필요한가</strong>만 표시해 봅니다.</p>
+<div class="passage-wrap">
+<div class="passage-head"><strong>2024학년도 대학수학능력시험 국어 영역 · 독서 — 노자 해석의 전개</strong></div>
+<div class="passage">
+<p><mark class="topic">노자의 ‘도’는 만물 생성의 근원으로 제시되며, 후대 사상가들은 이 개념을 자신의 문제의식에 맞게 다시 해석했다.</mark> 한비자는 도를 천지 만물의 존재와 본질의 근거로 보면서도, 도가 상황에 따라 유연하게 변화할 수 있다고 이해했다. 이를 바탕으로 <mark class="principle">통치술 역시 고정되어서는 안 된다고 보았고, 도를 구체적인 사물과 사건에 내재한 개별 법칙의 통합이자 시비 판단의 기준으로 재해석해 법치의 근거와 연결했다.</mark></p>
+<p>후대 유학자들은 같은 노자 텍스트를 서로 다른 유학적 문제의식 속에서 읽었다. <mark class="condition">왕안석은 현실 정치와 유학적 실천의 관점에서 노자를 새롭게 활용했고, 오징은 유학의 질서를 기준으로 노자와 도교적 해석을 비판적으로 구분하려 했다.</mark> 설혜는 노자의 개념을 유학과 완전히 분리하기보다 <mark class="conclusion">두 사상 사이의 조화 가능성을 모색하는 방향으로 재구성했다.</mark> 이처럼 같은 ‘도’도 해석자가 무엇을 해결하려 하는지에 따라 서로 다른 의미망에 놓일 수 있다.</p>
+</div>
+<div class="source">출처: 한국교육과정평가원, 2024학년도 대학수학능력시험 국어 영역 독서 지문. 비교 구조 학습을 위해 핵심 관점 관계를 요약·정리.</div>
+</div>
+<div class="legend">
+<span class="topic">공통 대상</span>
+<span class="principle">한비자</span>
+<span class="condition">유학적 재해석</span>
+<span class="conclusion">조화·재구성</span>
+</div>
+<h2 id="analysis">하위 구조 분석: 같은 질문을 네 인물에게 반복한다</h2>
+<p>비교를 하기 전에 인물별 내용을 모두 외우려고 하면 정보량이 급격히 늘어납니다. 대신 질문을 고정합니다. ‘도는 무엇인가?’, ‘왜 그렇게 해석하는가?’, ‘현실에서 어디에 연결하는가?’라는 세 질문을 각 인물에게 똑같이 적용합니다.</p>
+<h3>1. 한비자: ‘도’를 법치와 판단의 근거로 연결한다</h3>
+<p>한비자는 노자의 도를 그대로 반복하는 데 그치지 않고 자신의 법치 사상을 뒷받침하는 방향으로 재해석합니다. 도의 가변성은 통치술이 상황에 따라 달라져야 한다는 생각과 이어지고, 개별 법칙을 포괄하는 도는 다양한 사건의 시비를 판단하는 기준과 연결됩니다.</p>
+<h3>2. 왕안석: 같은 노자를 유학적 현실 실천의 문제와 연결한다</h3>
+<p>왕안석에게 중요한 것은 한비자의 법치 논리와 동일하지 않습니다. 같은 노자 텍스트를 다루더라도 현실 정치와 유학적 실천이라는 문제의식 속에서 의미를 다시 배치합니다. 따라서 비교 기준은 단순히 ‘노자를 긍정/부정했는가’가 아니라 <strong>노자의 개념을 어떤 현실적 목적에 연결했는가</strong>가 됩니다.</p>
+<h3>3. 오징: 유학의 기준에서 노자 해석의 경계를 세운다</h3>
+<p>오징의 경우에는 노자의 사상을 전부 같은 것으로 받아들이기보다 유학의 질서와 구별되는 부분을 비판적으로 정리하는 성격이 두드러집니다. 비교망에서는 <span class="axis">유학과의 관계</span> 축에서 ‘무엇을 수용하고 무엇과 거리를 두는가’를 봐야 합니다.</p>
+<h3>4. 설혜: 대립보다 조화 가능성을 찾는다</h3>
+<p>설혜는 노자와 유학을 단순한 대립으로 두기보다 서로 조화될 수 있는 방향으로 의미를 재구성합니다. 동일한 ‘도’를 놓고도 한비자의 법가적 활용, 왕안석의 유학적 실천, 오징의 비판적 구분과 다른 값을 갖게 됩니다.</p>
+<table class="compare-table">
+<thead><tr><th>비교축</th><th>한비자</th><th>왕안석</th><th>오징</th><th>설혜</th></tr></thead>
+<tbody>
+<tr><td>공통 대상</td><td colspan="4">노자의 ‘도’와 그 해석</td></tr>
+<tr><td>주요 목적</td><td>법치·통치의 근거</td><td>유학적 현실 실천</td><td>유학 기준의 비판적 정리</td><td>유학과 노자의 조화</td></tr>
+<tr><td>도와 현실의 연결</td><td>시비 판단·입법·통치</td><td>정치·사회적 실천</td><td>유학적 질서에 따른 구분</td><td>두 사상의 접점 재구성</td></tr>
+<tr><td>읽기의 핵심</td><td>법가적 재해석</td><td>유학적 개혁·활용</td><td>비판·구별</td><td>수용·조화</td></tr>
+</tbody>
+</table>
+<h2 id="network">의미망 시각화</h2>
+<div class="network">
+<div class="network-row"><div class="network-node">노자의 도</div><div class="network-rel">COMMON TARGET</div><div class="network-node">네 해석자</div></div>
+<div class="network-row"><div class="network-node">한비자</div><div class="network-rel">INTERPRETS FOR</div><div class="network-node">법치·통치·시비 판단</div></div>
+<div class="network-row"><div class="network-node">왕안석</div><div class="network-rel">INTERPRETS FOR</div><div class="network-node">유학적 현실 실천</div></div>
+<div class="network-row"><div class="network-node">오징</div><div class="network-rel">EVALUATES BY</div><div class="network-node">유학적 질서</div></div>
+<div class="network-row"><div class="network-node">설혜</div><div class="network-rel">RECONCILES WITH</div><div class="network-node">유학</div></div>
+<div class="network-row"><div class="network-node">해석 목적의 차이</div><div class="network-rel">PRODUCES</div><div class="network-node">도 의미망의 차이</div></div>
+</div>
+<div class="qa">
+<p><strong>DIRECT</strong> — 한비자가 노자 해석을 법치 사상과 연결하고 도를 판단의 근거로 재해석한다는 설명, 그리고 후대 유학자들이 같은 노자를 서로 다른 유학적 문제의식에서 비판·수용·재구성한다는 흐름은 지문에 직접 제시됩니다.</p>
+<p><strong>INFERRED</strong> — 네 인물의 설명을 ‘공통 대상→해석 목적→현실 적용→유학과의 관계’라는 동일한 열로 재배열한 비교표와 의미망은 수능 비교 독해를 위해 재구성한 상위 분석입니다.</p>
+</div>
+<h2 id="derive">상위 글 구조는 ‘인물 순서’가 아니라 ‘비교축의 이동’으로 읽는다</h2>
+<p>하위 비교를 끝내면 글 전체는 네 인물을 차례로 소개하는 글이 아니라, 같은 ‘도’가 다른 사상적 목적 속에서 어떻게 재구성되는지를 보여 주는 글로 읽힙니다. 처음에는 법가적 해석이 나타나고, 뒤에서는 유학의 정치·윤리적 기준으로 관점이 전환되며 비판·수용·조화가 나뉩니다.</p>
+<div class="derived">
+<div class="chips">
+<span class="chip topic">공통 대상 ‘도’</span><span>→</span>
+<span class="chip principle">법가적 재해석</span><span>→</span>
+<span class="chip condition">유학 관점 전환</span><span>→</span>
+<span class="chip example">비판·활용·구별</span><span>→</span>
+<span class="chip conclusion">조화·재구성</span>
+</div>
+<div class="note">도출 근거: <strong>인물 이름을 지우고도 동일한 비교축에서 각 관점의 값이 남는지 확인했습니다.</strong></div>
+</div>
+<h2 id="judgment">수능 판단: 같은 기준의 값을 바꾸면 오답이 된다</h2>
+<div class="judgment-grid">
+<div class="judgment-card"><b>비교축 바꾸기</b><p>“한비자와 설혜는 모두 같은 정치적 목적에서 도를 해석했다.” → 공통 대상은 같지만 해석 목적과 사상적 기준이 다릅니다.</p></div>
+<div class="judgment-card"><b>공통점 과장하기</b><p>“네 인물은 노자의 도를 동일한 의미로 받아들였다.” → 같은 개념을 다루지만 각각의 문제의식에 따라 의미를 재구성합니다.</p></div>
+<div class="judgment-card"><b>차이의 방향 뒤집기</b><p>“한비자는 유학과 노자의 조화를 추구하고, 설혜는 법치의 근거를 찾았다.” → 비교표의 값이 서로 바뀐 판단입니다.</p></div>
+<div class="judgment-card"><b>판단 질문</b><p>선지의 두 인물을 같은 열에 놓고 ‘공통 대상, 해석 목적, 현실 적용, 다른 사상과의 관계’가 각각 맞는지 확인합니다.</p></div>
+</div>
+<h2 id="practice">독자 재구성 훈련</h2>
+<div class="practice">
+<strong>문제 1.</strong> 다음 두 도시 정책을 같은 비교축으로 정리해 보세요.
+<ol>
+<li>A도시는 차량 통행량을 줄이기 위해 도심 주차요금을 높이고 대중교통을 확대했다.</li>
+<li>B도시는 차량 자체를 줄이기보다 전기차 충전소를 늘리고 노후 차량 교체를 지원했다.</li>
+</ol>
+<strong>문제 2.</strong> ‘A는 교통 정책, B는 환경 정책’이라고만 구분하면 무엇이 부족한가요?
+<details>
+<summary>정답·해설 보기</summary>
+<p>두 정책의 공통 대상은 <strong>도시 교통이 만드는 문제</strong>입니다. 같은 비교축을 세우면 ‘문제 해결 방식’에서 A는 <strong>차량 이용량 감소</strong>, B는 <strong>차량의 환경 성능 개선</strong>이라는 값이 나옵니다. 분야 이름만 붙이는 것보다 동일한 질문에 대한 답을 비교해야 차이가 정확해집니다.</p>
+</details>
+</div>
+<h2 id="summary">핵심 정리</h2>
+<div class="takeaway">
+<strong>오늘의 읽기 규칙</strong>
+비교 지문은 인물별 요약 네 개로 만들지 않는다. 공통 대상을 먼저 잡고, 모든 관점에 같은 질문을 던져 동일한 기준의 값을 채운다. 공통점과 차이는 그 표에서 도출한다. 비교축이 고정되면 인물이 많아져도 정보량은 오히려 줄어든다.
+</div>
+<p>다음 글에서는 비교 대상의 값이 달라지는 것보다 더 미세한 문제, 즉 <strong>조건과 예외가 어느 판단의 적용 범위를 바꾸는지</strong> 읽습니다.</p>
+<section class="sources" id="sources">
+<strong>출처와 분석 기준</strong>
+<ul>
+<li>한국교육과정평가원, 2024학년도 대학수학능력시험 국어 영역 — 한비자와 후대 유학자들의 노자 해석 관련 독서 지문.</li>
+<li>국립국어원 2025 연구의 다층위 관계 분석 관점 — 동일 대상의 관계값을 여러 층위에서 대조하는 방법론 참고.</li>
+</ul>
+<div class="note">‘공통 대상·해석 목적·현실 적용·유학과의 관계’는 평가원 원문의 공식 비교표가 아니라, 같은 기준으로 관점을 대조하기 위해 이 시리즈에서 재구성한 학습 축입니다.</div>
+</section>
+<div class="nav-next">
+<a href="/process-causal-network"><small>← 이전 글</small><strong>09. 원리와 과정은 사건망으로 드러난다</strong></a>
+<a href="/conditions-and-exceptions"><small>다음 글 →</small><strong>11. 조건·예외는 적용 범위를 바꾼다</strong></a>
+</div>
+<section class="kread-appendix" id="full-passage-appendix">
+<h2>부록 · 실지문으로 한 번 더 연습하기</h2>
+<p class="kread-appendix-intro">아래 두 지문은 요약문이 아니라 평가원 문제지의 해당 문항군에 제시된 <strong>지문 전체 텍스트</strong>입니다. 먼저 원문을 끝까지 읽고, 이 장에서 배운 읽기 방법만 적용해 보세요.</p>
+<article aria-label="부록 실지문 연습 1" class="kread-real-practice kread-structure-off" data-kread-mark-count="4" data-kread-structure="CH10-P1">
+<div class="kread-real-head"><div class="kread-real-head-row"><div class="kread-real-head-copy"><strong>실지문 연습 1</strong><small>2022학년도 9월 모의평가 국어 영역 · Q10~13 공통 지문</small></div><button aria-pressed="false" class="kread-structure-toggle" type="button">구조 표시 켜기</button></div></div><div aria-label="구조 색상 범례" class="kread-structure-legend"><span class="r1">비교 기준</span><span class="r2">대상 A</span><span class="r3">대상 B</span><span class="r4">차이·공통점</span></div>
+<div class="kread-real-text">
+<p>인간의 본성에 관한 서로 다른 두 관점이 있다. 종교적 인간관에 따르면, 인간에게는 물리적 실체인 몸 이외에 비물리적 실체인 영혼이 있다. 영혼은 물리적 몸과 완전히 구별되며 인간의 결정의 원천이다. 반면 유물론적 인간관에 따르면, 인간은 물리적 몸에 지나지 않는다. 물리적 몸 이외에 영혼은 존재하지 않는다. 따라서 인간의 결정은 단지 뇌에서 일어나는 신경 사건이다. 이러한 두 관점 중 유물론적 인간관을 가정할 때, 인간은 자유롭게 선택할 수 있을까? 즉 인간에게 자유의지가 있을까? 가령 갑이 냉장고 문을 여니 딸기 우유와 초코 우유만 있다고 해 보자. 갑은 이것들 중 하나를 자유의지로 선택할 수 있을까?</p>
+<p>이러한 질문과 관련하여 반자유의지 논증은 갑에게 자유의지가 없다고 결론 내린다. <span class="kread-role-tag r1">비교 기준</span><span class="kread-key r1" data-kread-label="비교 기준">우선 임의의 선택은 이전 사건들에 의해 선결정되거나 무작위로 일어난다.</span> 여기서 무작위로 일어난다는 것은 선결정되지 않는다는 것을 의미한다. 이러한 전제하에 반 자유의지 논증은 선결정 가정과 무작위 가정을 모두 고려한다. 첫 번째로 임의의 선택이 그 이전 사건들에 의해 선결정된다고 가정해 보자. <span class="kread-role-tag r2">대상 A</span><span class="kread-key r2" data-kread-label="대상 A">반자유의지 논증에서는 이 경우 우리에게 자유 의지가 없다고 결론 내린다.</span> 가령 갑의 딸기 우유 선택이 심지어 갑이 태어나기도 전에 선결정된 것이라면 갑이 자유의지로 그것을 선택한 것이라고 보기 어려울 것이다. 두 번째로 임의의 선택이 무작위로 일어난 것이라 가정해 보자. <span class="kread-role-tag r3">대상 B</span><span class="kread-key r3" data-kread-label="대상 B">반자유의지 논증 에서는 이 경우에도 우리에게 자유의지가 없다고 결론 내린다.</span> 가령 갑의 딸기 우유 선택이 단지 갑의 뇌에서 무작위로 일어난 신경 사건이라고 한다면, 그것은 자유의지의 산물이라고 보기 어려울 것이다.</p>
+<p>그러나 이 논증에 관한 다양한 비판이 가능하다. <span class="kread-role-tag r4">차이·공통점</span><span class="kread-key r4" data-kread-label="차이·공통점">㉠반자유 의지 논증을 비판하는 한 입장에 따르면 반자유의지 논증의 선결정 가정을 고려할 때의 결론은 받아들여야 하지만, 무작위 가정을 고려할 때의 결론은 받아들일 필요가 없다.</span> 따라서 반 자유의지 논증의 결론도 받아들일 필요가 없다고 주장한다. 그 이유는 아래와 같다.</p>
+<p>임의의 선택이 나의 자유의지의 산물이 되기 위해서는 다음 두 가지 조건을 모두 충족해야 한다. 첫째, 내가 그 선택의 주체 여야 한다. 둘째, 나의 선택은 그 이전 사건들에 의해 선결정되지 않아야 한다. 그런데 어떤 선택이 그 이전 사건들에 의해 선결정 되어 있다면, 이것은 자유의지를 위한 둘째 조건과 충돌한다. 따라서 반자유의지 논증의 선결정 가정을 고려할 때의 결론인 우리에게 자유의지가 없다는 점을 받아들여야 한다. 물론 이러한 자유의지와 다른 의미를 지닌 자유의지가 있을 수 있다. 만약 ‘내가 자유롭게 선택했다’는 말이 단지 ‘내가 하고자 원했던 것을 했다’는 ⓐ욕구 충족적 자유의지를 의미한다면, 나의 선택이 그 이전 사건들에 의해 선결정되어 있든 그렇지 않든 그것은 내 자유의지의 산물일 수 있다. 그러나 이러한 자유의지는 ⓑ여기서 염두에 두는 두 가지 조건을 모두 충족하는 자유의지와 다르다.</p>
+<p>다음으로, 어떤 선택이 무작위로 일어난 것이라고 하더라도 그 선택의 주체는 나일 수 있다. 유물론적 인간관에 따르면 ‘갑이 딸기 우유를 선택했다’는 것은 ‘선택 시점에 갑의 뇌에서 신경 사건이 발생했다’는 것을 의미한다. 갑의 이러한 신경 사건이 이전 사건들에 의해 선결정되지 않은 것으로 가정해 보자. 이러한 가정 아래에서도 갑은 그 선택의 주체일 수 있다. 왜냐하면 이 가정은 선택 시점에 발생한 뇌의 신경 사건으로서 ‘갑이 딸기 우유를 선택했다’는 사실을 바꾸지 않기 때문이다. 결국 ㉡반자유의지 논증의 무작위 가정을 고려할 때의 결론은 받아들일 필요가 없다.</p>
+</div>
+<div class="kread-real-task">
+<b>이 장의 방식으로 다시 읽기</b>
+<p>비교되는 두 관점이나 대상을 같은 기준에 올려놓고, 공통점과 차이점을 각각 2개 이상 적어 보세요.</p>
+<p class="kread-r3-hint">구조 표시를 켜면 문단 전체가 아니라, 이 장의 원리를 판별하는 핵심 문장·핵심 절에만 색상 밑줄이 표시됩니다.</p></div>
+<div class="kread-real-source">출처: 한국교육과정평가원 2022학년도 9월 모의평가 국어 영역 문제지. 위에는 해당 문항군의 지문 전체 텍스트를 제시했습니다.</div>
+</article>
+<article aria-label="부록 실지문 연습 2" class="kread-real-practice kread-structure-off" data-kread-mark-count="5" data-kread-structure="CH10-P2">
+<div class="kread-real-head"><div class="kread-real-head-row"><div class="kread-real-head-copy"><strong>실지문 연습 2</strong><small>2024학년도 대학수학능력시험 국어 영역 · Q12~17 공통 지문</small></div><button aria-pressed="false" class="kread-structure-toggle" type="button">구조 표시 켜기</button></div></div><div aria-label="구조 색상 범례" class="kread-structure-legend"><span class="r1">비교 기준</span><span class="r2">대상 A</span><span class="r3">대상 B</span><span class="r4">차이·공통점</span></div>
+<div class="kread-real-text">
+<p>(가)</p>
+<p>『한비자』는 중국 전국 시대의 한비자가 제시한 사상이 ⓐ담긴 저작이다. 여러 나라가 패권을 다투던 혼란기를 맞아 엄격한 법치를 통해 부국강병을 꾀한 한비자는 『노자』에 대한 해석을 통해 자신의 법치 사상을 뒷받침했고, 이러한 면모는 『한비자』의 ｢해로｣, ｢유로｣ 등에서 확인할 수 있다.</p>
+<p><span class="kread-role-tag r1">비교 기준</span><span class="kread-key r1" data-kread-label="비교 기준">『노자』에서 ‘도(道)’는 만물 생성의 근원으로 묘사된다.</span> 도를 천지 만물의 존재와 본질의 근거라고 본 한비자의 이해도 이와 다르지 않다. 그는 자연과 인간 사회의 모든 현상은 도의 영향을 받지 않을 수 없다고 보고, 인간 사회의 일은 도에 따라 제대로 행했는가의 여부에 따라 그 성패가 드러나는 것이라고 이해했다.</p>
+<p>한비자는 『노자』에 제시된 영구불변하는 도의 항상성에 대해 도가 천지와 더불어 영원히 존재한다는 것을 의미하는 것이지, 도가 모습과 이치를 일정하게 유지하는 것은 아니라고 이해했다. 그리고 도는 형체가 없을 뿐 아니라 일정하게 고정되어 있지 않기 때문에 때와 상황에 따라 유연하게 변화하는 것이라고 파악 했다. 도가 가변성을 가지고 있어야 도가 일정한 곳에만 있지 않게 되고, 그래야만 도가 모든 사물의 존재와 본질의 근거가 될 수 있다고 파악한 것이다. 그는 도가 가변적이기 때문에 통치술도 고정되어서는 안 된다고 주장했다.</p>
+<p>한편, 한비자는 도를 구체적인 사물과 사건에 내재한 개별 법칙의 통합으로 보고, 『노자』의 도에 시비 판단의 근거라는 새로운 의미를 부여했다. 항상 존재하는 도는 개별 법칙을 포괄 하기 때문에 다양한 개별 사건의 시비를 판단하는 기준이 될 수 있고, 이러한 도에 근거해서 입법해야 다양한 사건을 판단할 수 있다고 본 것이다. <span class="kread-role-tag r2">대상 A</span><span class="kread-key r2" data-kread-label="대상 A">이러한 이해를 바탕으로 그는 만족을 모르는 인간의 욕망을 사회 혼란의 원인으로 지목한 『노자』의 견해에 동의하면서도, 『노자』에서처럼 욕망을 없애야 한다고 주장하지 않고 인간은 욕망을 필연적으로 가질 수밖에 없음을 지적하며 욕망을 제어하기 위해 법이 필요하다고 강조했다.</span></p>
+<p>(나)</p>
+<p>유학자들은 도를 인간 삶의 올바른 길을 의미하는 것이라고 보았다. 중국 송나라 이후, 유학자들은 이러한 유학의 도를 기반으로 현상 세계 너머의 근원으로서 도가의 도에 주목하여 『노자』 주석을 전개했다.</p>
+<p>혼란기를 거친 송나라 초기에 중앙집권화가 추진된 이후 정치적 갈등이 드러나면서 개혁의 분위기가 조성됐다. 이러한 분위기하에서 유학자이자 개혁 사상가인 왕안석은 『노자주』를 저술했다. 그는 『노자』의 도를 만물의 물질적 근원인 ‘기(氣)’라고 파악하고, 현상 세계에 앞서 존재하는 기의 작용에 의해 사물이 형성된다고 보았다. 그는 기가 시시각각 변화하듯 현상 세계도 변화한다고 이해했다. <span class="kread-role-tag r3">대상 B</span><span class="kread-key r3" data-kread-label="대상 B">인위적인 것을 제거해야만 도가 드러나고 인간 사회가 안정된다는 『노자』를 비판한 그는 자연과 달리 인간 사회의 안정을 위해서는 제도와 규범의 제정과 같은 인간의 적극적인 개입이 필요하다고 주장했다.</span> 지혜와 덕이 뛰어난 사람이 제정한 사회 제도와 규범도 현실 사회의 변화에 따라 홀수형 5 새롭게 해야 한다고 주장한 것이다. 『노자』의 이상 정치가 실현 되려면 유학 이념이 실질적 수단으로 사용되어야 한다고 주장 하는 등 왕안석은 『노자』를 유학의 실천적 측면과 결부하여 이해했다.</p>
+<p>송 이후 원나라에 이르러 성행하던 도교는 유학과 불교 등을 받아들여 체계화되었지만, 오징에게는 주술적인 종교에 불과했다. ㉠유학자의 입장에서 그는 잘못된 가르침을 펴는 도교에 사람 들이 빠지는 것을 경계했다. 그는 도교의 시조로 간주된 노자의 가르침이 공자의 학문과 크게 다르지 않음을 밝히고자 『도덕진 경주』를 저술했다. 그는 도와 유학 이념을 관련짓는 구절을 추가하는 등 『노자』의 일부 내용을 바꾸고 기존 구성 체제를 재편했다. 『노자』의 도를 근원적인 불변하는 도로 본 그는 모든 이치를 내재한 도가 현실화하여 천지 만물이 생성된다고 이해 했다. <span class="kread-role-tag r4">차이·공통점</span><span class="kread-key r4" data-kread-label="차이·공통점">이런 관점에서 그는 유학의 인의예지가 도의 쇠퇴 때문에 나타난 것이라는 『노자』와 달리 도가 현실화하여 드러난 것으로 해석하고, 인간이 마땅히 따라야 할 사회 규범과 사회 질서 체계도 도가 현실화한 결과로 파악했다.</span></p>
+<p>원이 쇠퇴하고 명나라가 들어선 이후 유학과 도가 등 여러 사상이 합류하는 사조가 무르익는 가운데, 유학자인 설혜는 자신의 ㉡학문적 소신에 따라 『노자』를 주석한 『노자집해』를 저술했다. 그는 공자도 존중했던 스승이 노자이므로 노자 사상에 대한 오해를 불식해야 한다고 보았다. 그는 기존의 주석서가 『노자』의 진정한 의미를 제대로 밝히지 못했기 때문에 유학자 들이 노자 사상을 이단으로 치부했다고 파악한 것이다. <span class="kread-role-tag r4">차이·공통점</span><span class="kread-key r4" data-kread-label="차이·공통점">다양한 경전을 인용하여 『노자』를 해석하면서 그는 『노자』의 도를 인간의 도덕 본성과 그것의 근거인 천명으로 이해하고, 본성과 천명의 이치를 탐구한다는 점에서 노자 사상과 유학이 다르지 않다고 보았다.</span> 또한 그는 『노자』에서 인의 등을 비판한 것은 도덕을 근본으로 삼게 하기 위한 충고라고 파악했다.</p>
+</div>
+<div class="kread-real-task">
+<b>이 장의 방식으로 다시 읽기</b>
+<p>비교되는 두 관점이나 대상을 같은 기준에 올려놓고, 공통점과 차이점을 각각 2개 이상 적어 보세요.</p>
+<p class="kread-r3-hint">구조 표시를 켜면 문단 전체가 아니라, 이 장의 원리를 판별하는 핵심 문장·핵심 절에만 색상 밑줄이 표시됩니다.</p></div>
+<div class="kread-real-source">출처: 한국교육과정평가원 2024학년도 대학수학능력시험 국어 영역 문제지. 위에는 해당 문항군의 지문 전체 텍스트를 제시했습니다.</div>
+</article>
+ KREAD_APPENDIX_FULLPASSAGES_R5_CH10 
+</section><!-- KREAD_PRACTICE_CH10_MASTER_V1 -->
+</main>
+</div>
+<script>
+const btn=document.getElementById('toggle');
+btn.addEventListener('click',()=>{
+ document.body.classList.toggle('structure-off');
+ const off=document.body.classList.contains('structure-off');
+ btn.textContent=off?'구조 표시 켜기':'구조 표시 끄기';
+ btn.setAttribute('aria-pressed',String(!off));
+});
+</script>
+<script id="kread-fullpassage-toggle-js-r5">
+document.querySelectorAll('.kread-real-practice').forEach((card)=>{
+  const btn=card.querySelector('.kread-structure-toggle'); if(!btn) return;
+  card.classList.add('kread-structure-off'); btn.textContent='구조 표시 켜기'; btn.setAttribute('aria-pressed','false');
+  btn.addEventListener('click',()=>{const off=card.classList.toggle('kread-structure-off'); btn.textContent=off?'구조 표시 켜기':'구조 표시 끄기'; btn.setAttribute('aria-pressed',String(!off));});
+});
+</script><script id="s4-stdict-search-js" src="/assets/common/stdict-search.js?v=20260927v1" defer></script>
+</body>
+</html>

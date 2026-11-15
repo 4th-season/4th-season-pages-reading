@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>생략된 말이 문맥을 연결한다 | 문해력 국어: 의미망으로 읽는 글의 구조</title>
+<meta content="문장에 드러나지 않은 주체를 앞 문맥에서 복원하는 법을 익히고, 2022학년도 9월 모의평가 『서양 미술사』 독서 일지에 적용한다." name="description"/>
+<link href="https://4th-season.com/omitted-elements-in-context" rel="canonical"/>
+<meta content="index,follow" name="robots"/>
+<meta content="article" property="og:type"/>
+<meta content="생략된 말이 문맥을 연결한다 | 문해력 국어" property="og:title"/>
+<meta content="반복해서 생략된 주체를 앞 문맥에서 복원하며 문장 사이의 행위 연속성을 읽는 방법을 평가원 독서 지문에 적용한다." property="og:description"/>
+<meta content="https://4th-season.com/omitted-elements-in-context" property="og:url"/>
+<style>
+:root{
+  --ink:#172033;--muted:#667085;--paper:#f4f7fb;--card:#fff;--line:#d9e2ec;
+  --navy:#183b56;--blue:#2563eb;--bluebg:#eaf2ff;
+  --teal:#0f766e;--tealbg:#e6f6f3;--green:#15803d;--greenbg:#ebf9ef;
+  --yellow:#a16207;--yellowbg:#fff7d6;--orange:#c2410c;--orangebg:#fff0e8;
+  --rose:#be123c;--rosebg:#fff0f3;--red:#b91c1c;--redbg:#fdecec;
+  --purple:#7e22ce;--purplebg:#f5ecff;--cyan:#0e7490;--cyanbg:#e9f8fb;
+  --shadow:0 10px 30px rgba(15,23,42,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:system-ui,-apple-system,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  line-height:1.8;word-break:keep-all;overflow-wrap:break-word;
+}
+a{color:inherit}
+.topbar{
+  position:sticky;top:0;z-index:20;background:rgba(24,59,86,.96);color:#fff;
+  padding:10px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 10px #0002
+}
+.topbar strong{font-size:14px}
+.topbar .series{font-size:12px;opacity:.78}
+
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1320px;margin:auto}
+nav{
+  position:sticky;top:48px;height:calc(100vh - 48px);overflow:auto;padding:24px 16px;
+  border-right:1px solid var(--line);background:#eef3f7
+}
+nav h2{font-size:12px;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
+nav a{display:block;text-decoration:none;padding:7px 9px;border-radius:8px;font-size:13px;color:#475467}
+nav a:hover{background:#fff}
+main{max-width:900px;padding:46px clamp(22px,5vw,64px) 100px}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:18px}
+.hero{
+  background:linear-gradient(135deg,#17324d,#274c77);color:white;border-radius:22px;padding:30px 30px 28px;
+  box-shadow:var(--shadow);margin-bottom:24px
+}
+.hero .kicker{font-size:12px;font-weight:900;letter-spacing:.08em;opacity:.82}
+.hero h1{font-size:clamp(2rem,4vw,3.1rem);line-height:1.18;margin:.25em 0 .35em}
+.hero .sub{font-size:1.06rem;line-height:1.7;max-width:720px;opacity:.92}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero .meta span{background:#ffffff20;border:1px solid #ffffff36;padding:5px 9px;border-radius:999px;font-size:12px}
+.prose{font-size:1.02rem}
+.prose p{max-width:72ch;margin:.8em 0;text-indent:1em}
+.prose h2,.prose h3,.prose .box+p{ text-indent:0}
+.prose h2{font-size:1.65rem;line-height:1.35;margin:2.1em 0 .7em;color:var(--navy)}
+.example-section-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:2.1em 0 .7em}
+.example-section-head h2{margin:0!important;flex:1 1 auto}
+.example-section-head #toggle{flex:0 0 auto;border:1px solid #cbd5e1;border-radius:999px;padding:7px 11px;background:#fff;color:var(--navy);font:inherit;font-size:.82rem;font-weight:800;line-height:1.25;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+.example-section-head #toggle:hover{background:#eef4fa}
+@media(max-width:820px){.example-section-head{align-items:flex-start;flex-wrap:wrap;margin:1.8em 0 .7em}.example-section-head #toggle{margin-left:0}}
+
+.prose h3{font-size:1.15rem;color:#274c77;margin:1.6em 0 .55em}
+.lead{
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);
+  margin:20px 0 28px
+}
+.lead p:first-child{margin-top:0;text-indent:0}
+.question{
+  margin:20px 0;padding:17px 18px;background:#fff7ed;border-left:6px solid #ea580c;border-radius:12px
+}
+.question strong{display:block;color:#9a3412;margin-bottom:4px}
+.infographic{
+  margin:22px 0;padding:20px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)
+}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flow .node{padding:9px 12px;border-radius:10px;background:#eef4fa;border:1px solid #d2dce7;font-weight:800;font-size:.9rem}
+.flow .arrow{color:#64748b;font-weight:900}
+.note{
+  margin:14px 0;padding:12px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;
+  color:#475467;font-size:.9rem
+}
+.theory-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.theory-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.theory-card b{display:block;color:var(--navy);margin-bottom:4px}
+.theory-card p{font-size:.92rem;margin:0;text-indent:0}
+.passage-wrap{
+  margin:24px 0;background:#fff;border:1px solid #d8dee9;border-radius:16px;overflow:hidden;box-shadow:var(--shadow)
+}
+.passage-head{padding:14px 16px;background:#f8fafc;border-bottom:1px solid #e2e8f0}
+.passage-head strong{color:var(--navy)}
+.passage{
+  padding:22px 24px;font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:1.02rem;line-height:2.05
+}
+.passage p{margin:.85em 0;text-indent:1em;max-width:none}
+.passage p:first-child{text-indent:1em}
+.source{padding:11px 16px;border-top:1px solid #e2e8f0;background:#fbfcfe;color:#667085;font-size:.82rem}
+mark{
+  color:inherit;padding:.04em .08em;border-radius:3px;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone
+}
+mark.topic{background:var(--bluebg);text-decoration:underline 3px var(--blue);text-underline-offset:3px}
+mark.definition{background:var(--tealbg);text-decoration:underline 3px var(--teal);text-underline-offset:3px}
+mark.principle{background:var(--greenbg);text-decoration:underline 3px var(--green);text-underline-offset:3px}
+mark.example{background:var(--yellowbg);text-decoration:underline 3px var(--yellow);text-underline-offset:3px}
+mark.condition{background:var(--orangebg);text-decoration:underline 3px var(--orange);text-underline-offset:3px}
+mark.exception{background:var(--rosebg);text-decoration:underline 3px var(--rose);text-underline-offset:3px}
+mark.rebuttal{background:var(--redbg);text-decoration:underline 3px var(--red);text-underline-offset:3px}
+mark.compare{background:var(--purplebg);text-decoration:underline 3px var(--purple);text-underline-offset:3px}
+mark.apply{background:var(--cyanbg);text-decoration:underline 3px var(--cyan);text-underline-offset:3px}
+mark.conclusion{background:#e8eef8;text-decoration:underline 3px var(--navy);text-underline-offset:3px}
+body.structure-off mark{background:transparent!important;text-decoration-color:transparent!important}
+.legend{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0}
+.legend span{padding:5px 9px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid #d8dee9;background:#fff}
+.legend .topic{border-bottom:3px solid var(--blue)}
+.legend .definition{border-bottom:3px solid var(--teal)}
+.legend .principle{border-bottom:3px solid var(--green)}
+.legend .example{border-bottom:3px solid var(--yellow)}
+.legend .condition{border-bottom:3px solid var(--orange)}
+.legend .conclusion{border-bottom:3px solid var(--navy)}
+.network{
+  margin:18px 0;padding:22px;background:#fff;border:1px solid var(--line);border-radius:16px
+}
+.network-row{display:grid;grid-template-columns:1fr 70px 1fr;gap:8px;align-items:center;margin:10px 0}
+.network-node{padding:11px;border-radius:10px;background:#eef4fa;border:1px solid #ccd8e6;text-align:center;font-weight:800}
+.network-rel{text-align:center;color:#475467;font-size:.78rem;font-weight:900}
+.derived{
+  margin:18px 0;padding:18px;border-radius:14px;background:#fff;border:1px solid var(--line)
+}
+.derived .chips{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.chip{padding:7px 10px;border-radius:999px;font-weight:900;font-size:.82rem}
+.chip.topic{background:var(--bluebg);color:#1d4ed8}.chip.principle{background:var(--greenbg);color:#166534}
+.chip.example{background:var(--yellowbg);color:#854d0e}.chip.condition{background:var(--orangebg);color:#9a3412}
+.chip.conclusion{background:#e8eef8;color:var(--navy)}
+.qa{
+  margin:20px 0;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:16px 18px
+}
+.qa p{margin:.35em 0;text-indent:0}
+.practice{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0}
+.practice ol{padding-left:1.4rem}.practice li{margin:.55em 0}
+.practice details{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;margin-top:12px}
+.practice summary{cursor:pointer;font-weight:900;color:var(--navy)}
+.takeaway{margin:26px 0;background:var(--navy);color:#fff;border-radius:18px;padding:22px}
+.takeaway strong{display:block;font-size:1.05rem;margin-bottom:7px}
+.sources{font-size:.88rem;color:#475467;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.sources ul{margin:.5em 0;padding-left:1.2rem}
+.nav-next{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.nav-next a{text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.nav-next small{display:block;color:#667085}
+@media(max-width:820px){
+  .layout{display:block}nav{display:none}main{padding:28px 16px 70px}
+  .theory-grid{grid-template-columns:1fr}.network-row{grid-template-columns:1fr}
+  .network-rel:before{content:"↓ ";}.nav-next{grid-template-columns:1fr}.hero{padding:24px 20px}
+}
+@media print{
+  nav,.topbar{display:none}.layout{display:block}main{max-width:none;padding:0}
+  .hero,.lead,.infographic,.passage-wrap,.network,.derived,.practice,.sources{box-shadow:none}
+}
+
+.judgment-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.judgment-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px}
+.judgment-card b{display:block;color:var(--navy);margin-bottom:5px}
+.judgment-card p{margin:.25em 0;text-indent:0;font-size:.92rem}
+.restore-table{width:100%;border-collapse:collapse;margin:18px 0;background:#fff}
+.restore-table th,.restore-table td{border:1px solid var(--line);padding:10px 12px;vertical-align:top}
+.restore-table th{background:#eef4fa;color:var(--navy);text-align:left}
+.restore{display:inline-block;padding:.08em .35em;border-radius:6px;background:#f5ecff;color:#6b21a8;font-weight:900}
+@media(max-width:820px){.judgment-grid{grid-template-columns:1fr}.restore-table{font-size:.9rem}}
+</style>
+<style id="kread-global-nav-scope-fix">
+/* KREAD_NAV_SCOPE_FIX_V1: protect global menu from article-local nav{} rules */
+#fs-common-menu{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important;border-right:0!important;margin:0!important;padding:0!important;width:100%!important}
+@media(max-width:820px){#fs-common-menu{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important}}
+</style>
+<style id="kread-fullpassage-appendix-style-r1">
+/* KREAD_FULLPASSAGE_APPENDIX_STYLE_R1 — append-only */
+.kread-appendix{margin:64px 0 10px;padding-top:30px;border-top:3px solid var(--navy)}
+.kread-appendix>h2{margin:.1em 0 .35em!important}
+.kread-appendix-intro{margin:0 0 22px!important;text-indent:0!important;color:#475467}
+.kread-real-practice{margin:26px 0 34px;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.kread-real-head{padding:15px 18px;background:#eef4fa;border-bottom:1px solid var(--line)}
+.kread-real-head strong{display:block;color:var(--navy);font-size:1rem}
+.kread-real-head small{display:block;margin-top:3px;color:#667085}
+.kread-real-text{padding:22px 24px;font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:1.01rem;line-height:2.02}
+.kread-real-text p{max-width:none!important;margin:.9em 0!important;text-indent:1em!important}
+.kread-real-text p:first-child{text-indent:1em!important}
+.kread-real-task{margin:0 18px 18px;padding:15px 16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px}
+.kread-real-task b{display:block;color:var(--navy);margin-bottom:5px}
+.kread-real-task p{margin:.25em 0!important;text-indent:0!important;font-family:inherit}
+.kread-real-source{padding:11px 18px;border-top:1px solid #e2e8f0;background:#fbfcfe;color:#667085;font-size:.82rem}
+@media(max-width:820px){.kread-appendix{margin-top:48px}.kread-real-text{padding:18px 16px}.kread-real-task{margin:0 12px 14px}}
+</style>
+<style id="kread-fullpassage-toggle-style-r5">
+/* KREAD_FULLPASSAGE_TOGGLE_R4 — independent sentence underlines; avoids global body.structure-off mark reset */
+.kread-real-head-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.kread-real-head-copy{min-width:0}
+.kread-structure-toggle{flex:0 0 auto;border:1px solid #cbd5e1;border-radius:999px;padding:7px 11px;background:#fff;color:var(--navy,#183b56);font:inherit;font-size:.82rem;font-weight:800;line-height:1.25;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+.kread-structure-toggle:hover{background:#f8fafc}
+.kread-structure-legend{display:flex;flex-wrap:wrap;gap:7px;padding:10px 18px 0;background:#fff}
+.kread-structure-legend span{padding:4px 8px;border-radius:999px;font-size:.76rem;font-weight:800;border:1px solid transparent}
+.kread-structure-legend .r1{background:#eaf2ff;color:#1d4ed8;border-color:#bfdbfe}.kread-structure-legend .r2{background:#e6f6f3;color:#0f766e;border-color:#99f6e4}.kread-structure-legend .r3{background:#fff0e8;color:#c2410c;border-color:#fed7aa}.kread-structure-legend .r4{background:#f5ecff;color:#7e22ce;border-color:#e9d5ff}
+.kread-real-text p{position:relative}
+.kread-key{color:inherit!important;background:transparent!important;padding:0!important;border-radius:0!important;-webkit-box-decoration-break:clone;box-decoration-break:clone;text-decoration-line:underline!important;text-decoration-style:solid!important;text-decoration-thickness:3px!important;text-underline-offset:4px!important;text-decoration-skip-ink:none!important}
+.kread-key.r1{text-decoration-color:#2563eb!important}.kread-key.r2{text-decoration-color:#0f766e!important}.kread-key.r3{text-decoration-color:#ea580c!important}.kread-key.r4{text-decoration-color:#7e22ce!important}
+.kread-role-tag{display:inline-block;margin:0 .35em .1em 0;padding:.08em .38em;border-radius:999px;font-family:system-ui,-apple-system,"Noto Sans KR","Malgun Gothic",sans-serif;font-size:.68rem;line-height:1.45;font-weight:900;vertical-align:.08em;white-space:nowrap}
+.kread-role-tag.r1{background:#dbeafe;color:#1d4ed8}.kread-role-tag.r2{background:#ccfbf1;color:#0f766e}.kread-role-tag.r3{background:#ffedd5;color:#c2410c}.kread-role-tag.r4{background:#f3e8ff;color:#7e22ce}
+.kread-real-practice.kread-structure-off .kread-structure-legend{display:none}.kread-real-practice.kread-structure-off .kread-role-tag{display:none}.kread-real-practice.kread-structure-off .kread-key{text-decoration:none!important;background:transparent!important;padding:0!important}
+@media(max-width:700px){.kread-real-head-row{align-items:flex-start;flex-wrap:wrap}.kread-structure-toggle{margin-left:0}.kread-structure-legend{padding:9px 14px 0}}
+</style><link id="s4-article-nav-css" rel="stylesheet" href="/assets/common/article-nav.css?v=20260928v1">
+<link id="s4-stdict-search-css" rel="stylesheet" href="/assets/common/stdict-search.css?v=20260927v1">
+</head>
+<body class="structure-off">
+<div id="s4-stdict-search" class="s4-dict-search" data-endpoint="/api/stdict" aria-label="표준국어대사전 검색">
+<form class="s4-dict-form" role="search" autocomplete="off">
+<span class="s4-dict-badge">사전</span>
+<label class="s4-dict-sr" for="s4-dict-input">표준국어대사전 검색어</label>
+<input id="s4-dict-input" class="s4-dict-input" type="search" inputmode="search" maxlength="80" placeholder="표준국어대사전" aria-label="표준국어대사전 검색">
+<button class="s4-dict-submit" type="submit" aria-label="사전 검색">⌕</button>
+</form>
+<div class="s4-dict-panel" hidden aria-live="polite"></div>
+</div>
+<nav id="fs-common-menu" class="fs-common-menu" data-sitejob-marker="GLOBAL_ARTICLE_NAV_V2" aria-label="개별 글 공통 메뉴"><div class="fsn-inner"><a class="fsn-exit" href="/learn/korean-reading/practice/">← 상위 지도</a><a class="fsn-brand" href="/">4TH SEASON</a><a class="fsn-domain" href="/learn/">LEARN</a><a class="fsn-domain" href="/world/">WORLD</a><a class="fsn-domain" href="/life/">LIFE</a><a class="fsn-domain insite" href="/insite/">In:Site</a><a class="fsn-series" href="/learn/korean-reading/practice/">practice</a><a class="fsn-map" href="/sitemap/">한눈에 보기</a></div></nav>
+<header class="topbar">
+<strong>문해력 국어</strong>
+<span class="series">의미망으로 읽는 글의 구조 · 05</span>
+</header>
+<div class="layout">
+<nav>
+<h2>CONTENTS</h2>
+<a href="#question">이번 장의 질문</a>
+<a href="#base">이론 베이스</a>
+<a href="#passage">실지문 읽기</a>
+<a href="#analysis">하위 구조 분석</a>
+<a href="#network">의미망 시각화</a>
+<a href="#derive">상위 전개 기능 도출</a>
+<a href="#judgment">수능 판단</a>
+<a href="#practice">독자 재구성 훈련</a>
+<a href="#summary">핵심 정리</a>
+<a href="#sources">출처</a>
+</nav>
+<main class="prose">
+<div class="breadcrumb">문해력 국어 › 의미망으로 읽는 글의 구조 › 05</div>
+<section class="hero">
+<div class="kicker">PART I · 의미망의 재료를 만들다</div>
+<h1>생략된 말이 문맥을 연결한다</h1>
+<div class="sub">문장에 쓰이지 않은 주체를 앞 문맥에서 복원해, 끊어져 보이는 독서 행위를 하나의 흐름으로 읽는 법</div>
+<div class="meta">
+<span>이론: 무형 대용어·생략 복원</span>
+<span>수능 적용: 2022학년도 9월 모의평가</span>
+<span>읽기 난도: 기본→적용</span>
+</div>
+</section>
+<section class="lead">
+<p>한국어 글에서는 같은 주체가 계속 이어질 때 그 말을 매 문장마다 반복하지 않는 경우가 많습니다. 그래서 문장 표면만 보면 ‘누가’ 한 행동인지 빠져 있는 것처럼 보여도, 실제 독자는 앞 문맥의 대상을 자연스럽게 이어 받아 이해합니다.</p>
+<p>이 글에서는 이 과정을 독해 기술로 바꿉니다. 문장마다 없는 주어를 억지로 채우는 것이 아니라, <strong>생략된 자리에 어떤 대상이 들어가야 문장 사이의 행위가 끊기지 않는지</strong>를 확인합니다. 평가원의 『서양 미술사』 독서 일지는 한 학생의 책 선택·비교 읽기·목차 확인·부분 읽기·계획 읽기가 이어져 생략 복원을 관찰하기 좋은 자료입니다.</p>
+</section>
+<section aria-label="핵심 생략 복원 흐름" class="infographic">
+<h2 style="margin-top:0">한눈에 보는 이번 장</h2>
+<div class="flow">
+<span class="node">앞에서 주체 확인</span><span class="arrow">→</span>
+<span class="node">다음 문장 생략</span><span class="arrow">→</span>
+<span class="node">행위 연속성 확인</span><span class="arrow">→</span>
+<span class="node">주체 복원</span><span class="arrow">→</span>
+<span class="node">문맥 연결</span>
+</div>
+<div class="note">핵심은 빈칸을 기계적으로 채우는 것이 아니라, <strong>앞뒤 문장의 행위가 같은 주체에게 자연스럽게 이어지는지</strong> 검증하는 것입니다.</div>
+</section>
+<h2 id="question">이번 장의 질문</h2>
+<div class="question">
+<strong>문장에 ‘나는’이 쓰이지 않았는데도 왜 우리는 같은 학생의 행동이라고 이해하는가?</strong>
+앞 문맥에서 이미 활성화된 주체와 뒤 문장의 행위를 연결하면, 겉으로 생략된 말도 의미망 안에서는 계속 살아 있습니다.
+</div>
+<h2 id="base">이론 베이스: 보이지 않는 대상을 문맥에서 복원한다</h2>
+<p>국립국어원의 무형 대용어 복원 연구는 문장에 표면적으로 드러나지 않은 대상을 앞뒤 문맥의 정보와 연결해 복원하는 문제를 다룹니다. 독해에서는 이를 ‘생략된 주어 찾기’로 단순화하기보다, <strong>어떤 대상이 앞에서 소개되었고 이후 어떤 행위의 주체·대상으로 계속 이어지는지</strong> 추적하는 방식으로 활용할 수 있습니다.</p>
+<div class="theory-grid">
+<div class="theory-card"><b>먼저 명시된 대상</b><p>앞 문장에서 ‘나’, ‘학생’, ‘저자’처럼 이후 행위의 중심이 될 대상을 확인합니다.</p></div>
+<div class="theory-card"><b>생략 자리</b><p>다음 문장에 주체가 겉으로 쓰이지 않았더라도 술어가 요구하는 행위자를 생각합니다.</p></div>
+<div class="theory-card"><b>문맥 일치</b><p>복원 후보가 앞뒤 내용과 모순 없이 이어지는지 확인합니다.</p></div>
+<div class="theory-card"><b>연속 행위</b><p>같은 주체가 책을 고르고, 비교하고, 목차를 보고, 읽기 계획을 세우는 흐름으로 묶이면 글의 구조가 보입니다.</p></div>
+</div>
+<div class="example-section-head">
+<h2 id="passage">실지문 읽기: 먼저 생략을 느끼며 읽는다</h2>
+<button aria-pressed="false" id="toggle">구조 표시 켜기</button>
+<!-- KREAD_STRUCTURE_CONTROL_EXAMPLE_V1 -->
+</div>
+<p>아래는 평가원 정본의 핵심 흐름입니다. 처음에는 구조 표시를 끄고 읽으면서, <strong>각 문장에서 ‘누가’ 그 행동을 하는지</strong> 마음속으로만 복원해 보세요.</p>
+<div class="passage-wrap">
+<div class="passage-head"><strong>2022학년도 대학수학능력시험 9월 모의평가 국어 영역 · 독서 — 『서양 미술사』 독서 일지</strong></div>
+<div class="passage">
+<p>미술사를 다루고 있는 좋은 책이 많지만 학술적인 지식이 부족하면 이해하기 어려운 경우가 많다고 한다. 이런 점에서 미술에 대해 막 알아 가기 시작한 <mark class="topic">나와 같은 독자도 이해할 수 있다고 알려진, 곰브리치의 『서양 미술사』를 택해 서양 미술의 흐름을 살펴본 것은 좋은 결정이었다.</mark> 이 책을 통해 저자는 미술사를 어떻게 이해할 것인가를 설명한다. 저자는 서론에서 미술가와 미술 작품에 주목하여 미술사를 이해하려는 자신의 관점을 설명하고, 27장에서도 같은 관점을 다시 설명한다. 그래서 <mark class="principle">27장의 내용을 서론의 내용과 비교하여 읽으면서 저자의 관점을 더 잘 이해할 수 있었다.</mark></p>
+<p><mark class="condition">책의 제목을 처음 접했을 때는 이 책이 유럽만을 대상으로 삼고 있을 거라고 생각했다.</mark> 하지만 본문을 읽기 전에 목차를 살펴보니, 총 28장으로 구성된 이 책이 유럽 외의 지역도 포함하고 있음을 알 수 있었다. 1∼7장에서는 아메리카·이집트·중국 등의 미술도 설명하고 있었고, 8∼28장에서는 6세기 이후 유럽 미술부터 20세기 미국의 실험적 미술까지 다루고 있었다. <mark class="example">책이 다룬 내용이 방대하기 때문에, 이전부터 관심을 두고 있었던 유럽의 르네상스 부분을 먼저 읽은 후 나머지 부분을 읽는 방식으로 읽어 나갔다.</mark></p>
+<p>『서양 미술사』는 자료가 풍부하고 해설을 이해하기 어렵지 않아 저자의 관점에 따라 읽는 것만으로도 만족스러웠다. <mark class="conclusion">분량이 700여 쪽에 달하는 점은 부담스러웠지만, 하루하루 적당한 분량을 읽도록 계획을 세워 꾸준히 실천하다 보니 어느새 다 읽었다.</mark></p>
+</div>
+<div class="source">출처: 한국교육과정평가원, 2022학년도 대학수학능력시험 9월 모의평가 국어 영역 독서 지문. 학습용 가독성을 위해 일부 문장을 축약·정리했으며, 독서 행위의 순서는 정본과 동일하게 유지.</div>
+</div>
+<div class="legend">
+<span class="topic">주체 최초 확인</span>
+<span class="principle">비교 읽기</span>
+<span class="condition">예상·수정</span>
+<span class="example">읽기 순서 선택</span>
+<span class="conclusion">계획·실천</span>
+</div>
+<h2 id="analysis">하위 구조 분석: 생략된 주체를 문장별로 복원한다</h2>
+<p>이 지문을 곧바로 ‘독서 방법 나열’이라고 부르기 전에, 먼저 각 행위의 주체를 확인해야 합니다. 그래야 여러 방법이 한 사람의 독서 과정으로 연결됩니다.</p>
+<h3>1. 처음에는 ‘나’가 명시된다</h3>
+<p>첫 문단에서 ‘나와 같은 독자’가 직접 드러납니다. 이 표현은 이후 독서 행위의 기준점을 만듭니다. 책을 선택하고, 비교해서 읽고, 목차를 살피고, 읽을 순서를 정하고, 계획을 세우는 행위는 모두 이 독서 경험의 화자인 학생과 연결됩니다.</p>
+<h3>2. 뒤 문장에서는 주체가 반복해서 생략된다</h3>
+<table class="restore-table">
+<thead><tr><th>표면 문장</th><th>겉으로 드러난 주체</th><th>복원</th><th>문맥 근거</th></tr></thead>
+<tbody>
+<tr><td>27장의 내용을 서론과 비교하여 읽으면서 … 이해할 수 있었다.</td><td>없음</td><td><span class="restore">[나는]</span></td><td>앞에서 책을 선택한 독서 경험의 화자</td></tr>
+<tr><td>책의 제목을 처음 접했을 때는 … 생각했다.</td><td>없음</td><td><span class="restore">[나는]</span></td><td>생각·예상의 주체가 같은 독자</td></tr>
+<tr><td>본문을 읽기 전에 목차를 살펴보니 … 알 수 있었다.</td><td>없음</td><td><span class="restore">[나는]</span></td><td>목차 확인과 인식 변화가 연속</td></tr>
+<tr><td>르네상스 부분을 먼저 읽은 후 나머지를 읽어 나갔다.</td><td>없음</td><td><span class="restore">[나는]</span></td><td>개인의 관심에 따른 읽기 순서 선택</td></tr>
+<tr><td>계획을 세워 꾸준히 실천하다 보니 … 다 읽었다.</td><td>없음</td><td><span class="restore">[나는]</span></td><td>계획·실천·완독의 동일 행위자</td></tr>
+</tbody>
+</table>
+<h3>3. 복원은 ‘가까운 명사’가 아니라 행위의 연속성으로 검증한다</h3>
+<p>‘저자’라는 명사가 중간에 여러 번 등장하지만, ‘목차를 살펴보다’, ‘르네상스 부분을 먼저 읽다’, ‘하루하루 계획을 세우다’의 주체는 저자가 아닙니다. 문법적으로 가까운 명사만 붙잡으면 잘못 복원할 수 있습니다. <strong>누가 지금 이 독서 경험을 수행하고 있는가</strong>를 글 전체의 행위 흐름에서 확인해야 합니다.</p>
+<h2 id="network">의미망 시각화</h2>
+<div class="network">
+<div class="network-row"><div class="network-node">나</div><div class="network-rel">SELECTS</div><div class="network-node">『서양 미술사』</div></div>
+<div class="network-row"><div class="network-node">[나]</div><div class="network-rel">COMPARES</div><div class="network-node">서론 ↔ 27장</div></div>
+<div class="network-row"><div class="network-node">[나]</div><div class="network-rel">CHECKS</div><div class="network-node">목차·28장 구성</div></div>
+<div class="network-row"><div class="network-node">[나]</div><div class="network-rel">PRIORITIZES</div><div class="network-node">르네상스 부분</div></div>
+<div class="network-row"><div class="network-node">[나]</div><div class="network-rel">PLANS &amp; EXECUTES</div><div class="network-node">700여 쪽 완독</div></div>
+</div>
+<div class="qa">
+<p><strong>DIRECT</strong> — ‘나와 같은 독자’가 명시되고, 책 선택·비교 읽기·목차 확인·관심 부분 우선 읽기·계획 읽기의 행위가 지문에 직접 제시됩니다.</p>
+<p><strong>INFERRED</strong> — 뒤의 여러 문장에서 표면 주어가 나타나지 않아도 동일한 독서 경험의 화자 ‘나’를 복원해 하나의 연속된 행위망으로 묶는 것은 문맥을 이용한 복원입니다.</p>
+</div>
+<h2 id="derive">상위 전개 기능은 복원 뒤에 도출한다</h2>
+<p>생략된 주체를 모두 복원하고 나면 글은 방법의 목록이 아니라 <strong>한 독자가 책을 고르고 이해하고 끝까지 읽어 가는 과정</strong>으로 보입니다. 그제야 문단의 상위 기능을 안정적으로 붙일 수 있습니다.</p>
+<div class="derived">
+<div class="chips">
+<span class="chip topic">책 선택</span><span>→</span>
+<span class="chip principle">관점 비교</span><span>→</span>
+<span class="chip condition">목차로 예상 수정</span><span>→</span>
+<span class="chip example">관심 부분 우선 읽기</span><span>→</span>
+<span class="chip conclusion">계획·실천·완독</span>
+</div>
+<div class="note">도출 근거: <strong>각 문장의 생략된 주체를 같은 ‘나’로 복원했을 때 독서 행동의 시간적·목적적 연속성이 유지됩니다.</strong></div>
+</div>
+<h2 id="judgment">수능 판단: 생략된 주체를 바꾸면 독서 방법도 바뀐다</h2>
+<div class="judgment-grid">
+<div class="judgment-card"><b>주체 바꾸기</b><p>“저자가 목차를 살펴본 뒤 르네상스 부분을 먼저 읽었다.” → 목차를 살피고 읽기 순서를 정한 주체는 글쓴이인 학생입니다.</p></div>
+<div class="judgment-card"><b>행위 연결 끊기</b><p>“서론과 27장을 비교한 것과 목차를 확인한 것은 서로 다른 독자의 행동이다.” → 지문은 하나의 독서 일지 안에서 같은 화자의 연속된 경험을 제시합니다.</p></div>
+<div class="judgment-card"><b>복원 과잉</b><p>생략됐다고 해서 아무 명사나 주체로 넣으면 안 됩니다. 술어의 의미와 앞뒤 행위가 모두 맞아야 합니다.</p></div>
+<div class="judgment-card"><b>판단 질문</b><p>‘이 행동을 실제로 수행한 사람은 누구인가?’, ‘앞 문장의 어떤 대상이 계속 활성화되어 있는가?’를 확인합니다.</p></div>
+</div>
+<h2 id="practice">독자 재구성 훈련</h2>
+<div class="practice">
+<strong>문제 1.</strong> 다음 글에서 생략된 주체를 복원해 보세요.
+<ol>
+<li>민지는 과학 전시회를 보기 위해 박물관에 갔다. 입구에서 안내 지도를 확인했다.</li>
+<li>관심이 많았던 우주 전시관부터 둘러본 뒤 로봇 전시관으로 이동했다.</li>
+<li>관람 시간이 부족해 나머지 전시는 다음 주에 보기로 했다.</li>
+</ol>
+<strong>문제 2.</strong> 둘째 문장의 주체를 ‘안내 지도’라고 복원할 수 없는 이유를 설명해 보세요.
+<details>
+<summary>정답·해설 보기</summary>
+<p>세 문장의 중심 행위자는 ‘민지’입니다. ‘확인했다, 둘러봤다, 이동했다, 보기로 했다’는 행위가 한 사람의 관람 과정으로 이어집니다. 안내 지도는 첫 문장에서 확인의 대상일 뿐, 전시관을 둘러보거나 이동하는 행위자가 될 수 없습니다. 생략 복원은 가장 가까운 명사를 고르는 일이 아니라 <strong>술어가 요구하는 역할과 문맥의 연속성을 함께 확인하는 일</strong>입니다.</p>
+</details>
+</div>
+<h2 id="summary">핵심 정리</h2>
+<div class="takeaway">
+<strong>오늘의 읽기 규칙</strong>
+문장에 주체가 보이지 않으면 앞에서 이미 활성화된 대상을 확인한다. 그 대상이 뒤 문장의 행위를 자연스럽게 수행할 수 있는지 검증하고, 여러 문장에 걸쳐 같은 주체가 이어지면 하나의 행위망으로 묶는다.
+</div>
+<p>다음 글에서는 지금까지 따로 익힌 <strong>어휘의미·구문·사건·생략 복원</strong>을 한 문장 안에서 동시에 맞물려 읽는 다층위 통합으로 넘어갑니다.</p>
+<section class="sources" id="sources">
+<strong>출처와 분석 기준</strong>
+<ul>
+<li>국립국어원, 2025년 한국어 구조 분석 및 무형 대용어 복원 말뭉치 구축 연구 — 무형 대용어 복원과 다층위 분석의 방법론 참고.</li>
+<li>한국교육과정평가원, 2022학년도 대학수학능력시험 9월 모의평가 국어 영역 — 『서양 미술사』 독서 일지.</li>
+</ul>
+<div class="note">본문의 <span class="restore">[나는]</span> 표시는 평가원 원문에 새로 쓰여 있는 표현이 아니라, 생략된 주체를 독해 학습용으로 복원해 표시한 것입니다.</div>
+</section>
+<div class="nav-next">
+<a href="/event-structure-reading"><small>← 이전 글</small><strong>04. 문장은 사건으로도 읽힌다</strong></a>
+<a href="/multilayer-sentence-meaning"><small>다음 글 →</small><strong>06. 여러 층위를 합치면 문장 의미망이 된다</strong></a>
+</div>
+<section class="kread-appendix" id="full-passage-appendix">
+<h2>부록 · 실지문으로 한 번 더 연습하기</h2>
+<p class="kread-appendix-intro">아래 두 지문은 요약문이 아니라 평가원 문제지의 해당 문항군에 제시된 <strong>지문 전체 텍스트</strong>입니다. 먼저 원문을 끝까지 읽고, 이 장에서 배운 읽기 방법만 적용해 보세요.</p>
+<article aria-label="부록 실지문 연습 1" class="kread-real-practice kread-structure-off" data-kread-mark-count="5" data-kread-structure="CH05-P1">
+<div class="kread-real-head"><div class="kread-real-head-row"><div class="kread-real-head-copy"><strong>실지문 연습 1</strong><small>2022학년도 9월 모의평가 국어 영역 · Q1~3 공통 지문</small></div><button aria-pressed="false" class="kread-structure-toggle" type="button">구조 표시 켜기</button></div></div><div aria-label="구조 색상 범례" class="kread-structure-legend"><span class="r1">주체</span><span class="r2">행위</span><span class="r3">대상·조건</span><span class="r4">연결·완결</span></div>
+<div class="kread-real-text">
+<p>미술사를 다루고 있는 좋은 책이 많지만 학술적인 지식이 부족하면 이해하기 어려운 경우가 많다고 한다. 이런 점에서 미술에 대해 막 알아 가기 시작한 <span class="kread-role-tag r1">주체</span><span class="kread-key r1" data-kread-label="주체">나와 같은 독자</span>도 이해할 수 있다고 알려진, <span class="kread-role-tag r2">행위</span><span class="kread-key r2" data-kread-label="행위">곰브리치의 『서양 미술사』를 택해 서양 미술의 흐름을 살펴본 것은 좋은 결정이었다.</span></p>
+<p>이 책을 통해 저자는 미술사를 어떻게 이해할 것인가를 설명 한다. 저자는 서론에서 ‘미술이라는 것은 사실상 존재하지 않는다. 다만 미술가들이 있을 뿐이다.’라고 밝히며, 미술가와 미술 작품에 주목하여 미술사를 이해하려는 자신의 관점을 설명한다. <span class="kread-role-tag r2">행위</span><span class="kread-key r2" data-kread-label="행위">저자는 27장에서도 해당 구절을 들어 자신의 관점을 다시 설명하고 있었기 때문에, 27장의 내용을 서론의 내용과 비교하여 읽으 면서 저자의 관점을 더 잘 이해할 수 있었다.</span></p>
+<p>책의 제목을 처음 접했을 때는, 이 책이 유럽만을 대상으로 삼고 있을 거라고 생각했다. <span class="kread-role-tag r3">대상·조건</span><span class="kread-key r3" data-kread-label="대상·조건">하지만 책의 본문을 읽기 전에 목차를 살펴보니, 총 28장으로 구성된 이 책이 유럽 외의 지역도 포함 하고 있음을 알 수 있었다.</span> 1∼7장에서는 아메리카, 이집트, 중국 등의 미술도 설명하고 있었고, 8∼28장에서는 6세기 이후 유럽 미술에서부터 20세기 미국의 실험적 미술까지 다루고 있었다. 이처럼 책이 다룬 내용이 방대하기 때문에, 이전부터 관심을 두고 있었던 유럽의 르네상스에 대한 부분을 먼저 읽은 후 나머지 부분을 읽는 방식으로 이 책을 읽어 나갔다.</p>
+<p>㉠『서양 미술사』는 자료가 풍부하고 해설을 이해하기 어렵지 않아서, 저자가 해설한 내용을 저자의 관점에 따라 받아들이는 것만으로도 충분히 만족스러웠다. <span class="kread-role-tag r4">연결·완결</span><span class="kread-key r4" data-kread-label="연결·완결">물론 분량이 700여 쪽에 달하는 점은 부담스러웠지만, 하루하루 적당한 분량을 읽도록 계획을 세워서 꾸준히 실천하다 보니 어느새 다 읽었을 만큼 책의 내용은 흥미로웠다.</span></p>
+</div>
+<div class="kread-real-task">
+<b>이 장의 방식으로 다시 읽기</b>
+<p>겉으로 주체나 대상이 드러나지 않은 문장을 찾아, 앞 문맥에서 무엇을 복원해야 자연스러운지 표시해 보세요.</p>
+<p class="kread-r3-hint">구조 표시를 켜면 문단 전체가 아니라, 이 장의 원리를 판별하는 핵심 문장·핵심 절에만 색상 밑줄이 표시됩니다.</p></div>
+<div class="kread-real-source">출처: 한국교육과정평가원 2022학년도 9월 모의평가 국어 영역 문제지. 위에는 해당 문항군의 지문 전체 텍스트를 제시했습니다.</div>
+</article>
+<article aria-label="부록 실지문 연습 2" class="kread-real-practice kread-structure-off" data-kread-mark-count="4" data-kread-structure="CH05-P2">
+<div class="kread-real-head"><div class="kread-real-head-row"><div class="kread-real-head-copy"><strong>실지문 연습 2</strong><small>2024학년도 6월 모의평가 국어 영역 · Q1~3 공통 지문</small></div><button aria-pressed="false" class="kread-structure-toggle" type="button">구조 표시 켜기</button></div></div><div aria-label="구조 색상 범례" class="kread-structure-legend"><span class="r1">주체</span><span class="r2">행위</span><span class="r3">대상·조건</span><span class="r4">연결·완결</span></div>
+<div class="kread-real-text">
+<p>선생님의 권유나 친구의 추천, 자기 계발 등 우리가 독서를 하게 되는 동기는 다양하다. 독서 동기는 ‘독서를 이끌어 내고, 지속하는 힘’으로 정의되는데, 이 정의에는 독서의 시작과 지속 이라는 두 측면이 포함되어 있다. 이러한 독서 동기는 슈츠가 제시한 ‘때문에 동기’와 ‘위하여 동기’라는 두 유형을 적용하여 설명할 수 있다.</p>
+<p>독서의 ‘때문에 동기’는 독서 행위를 하게 만든 이유를 의미한다. 이는 독서 행위를 유발한 계기가 되므로 독서 이전 시점에 이미 발생한 사건이나 경험에 해당한다. 독서의 ‘위하여 동기’는 독서 행위를 통해 달성하고자 하는 목적을 의미한다. 그 목적은 독서 행위의 결과로 달성되므로 독서 이후 시점의 상태에 대한 기대나 예측이라는 성격을 가지며, 달성하지 못할 가능성을 내포한다. 예를 들어, 친구에게 책을 선물로 받아서 읽게 되었다고 할 때, 선물로 책을 받은 것은 이 독서 행위의 ‘때문에 동기’이다. 그리고 책을 읽고 친구와 책에 대해 대화를 나누는 것을 목적으로 설정했다면 이는 ‘위하여 동기’가 된다. 또한 독서 행위를 통해 성취감 이나 감동을 느끼는 것, 선물로 받은 책을 읽어서 친구를 실망시키지 않는 것 등도 이 독서 행위의 결과로 기대할 수 있는 것이므로 역시 ‘위하여 동기’가 된다고 할 수 있다.</p>
+<p>이러한 동기 개념은 독서 습관의 형성 과정을 설명하는 데 도움이 된다. 성공적인 독서 경험의 핵심은 독서 행위를 통해 즐거움과 유익함을 경험하는 것인데, 이러한 경험을 하게 되면 다른 책을 더 읽고 싶다는 마음이 들고 그러한 마음은 새로운 독서 행위로 연결된다. <span class="kread-role-tag r1">주체</span><span class="kread-key r1" data-kread-label="주체">독서의 즐거움과 유익함은</span> <span class="kread-role-tag r2">행위</span><span class="kread-key r2" data-kread-label="행위">새로운 독서 행위의 이유가 된다는 점에서 ‘때문에 동기’가 된다.</span> <span class="kread-role-tag r3">대상·조건</span><span class="kread-key r3" data-kread-label="대상·조건">동시에, 새로운 독서 행위를 통해 다시 경험하고 싶어지는 ‘위하여 동기’가 되기도 한다.</span> <span class="kread-role-tag r4">연결·완결</span><span class="kread-key r4" data-kread-label="연결·완결">이러한 선순환을 통해 독서 경험이 반복 되고 심화되면서 독서 습관이 자연스럽게 형성된다.</span> 따라서 독서 습관을 형성하려면 ‘때문에 동기’와 ‘위하여 동기’를 바탕으로 우선 독서 행위를 시작하는 것과, 성공적인 독서 경험을 통해 독서 행위를 지속하는 것이 중요하다.</p>
+</div>
+<div class="kread-real-task">
+<b>이 장의 방식으로 다시 읽기</b>
+<p>겉으로 주체나 대상이 드러나지 않은 문장을 찾아, 앞 문맥에서 무엇을 복원해야 자연스러운지 표시해 보세요.</p>
+<p class="kread-r3-hint">구조 표시를 켜면 문단 전체가 아니라, 이 장의 원리를 판별하는 핵심 문장·핵심 절에만 색상 밑줄이 표시됩니다.</p></div>
+<div class="kread-real-source">출처: 한국교육과정평가원 2024학년도 6월 모의평가 국어 영역 문제지. 위에는 해당 문항군의 지문 전체 텍스트를 제시했습니다.</div>
+</article>
+ KREAD_APPENDIX_FULLPASSAGES_R5_CH05 
+</section><!-- KREAD_PRACTICE_CH05_MASTER_V1 -->
+</main>
+</div>
+<script>
+const btn=document.getElementById('toggle');
+btn.addEventListener('click',()=>{
+ document.body.classList.toggle('structure-off');
+ const off=document.body.classList.contains('structure-off');
+ btn.textContent=off?'구조 표시 켜기':'구조 표시 끄기';
+ btn.setAttribute('aria-pressed',String(!off));
+});
+</script>
+<script id="kread-fullpassage-toggle-js-r5">
+document.querySelectorAll('.kread-real-practice').forEach((card)=>{
+  const btn=card.querySelector('.kread-structure-toggle'); if(!btn) return;
+  card.classList.add('kread-structure-off'); btn.textContent='구조 표시 켜기'; btn.setAttribute('aria-pressed','false');
+  btn.addEventListener('click',()=>{const off=card.classList.toggle('kread-structure-off'); btn.textContent=off?'구조 표시 켜기':'구조 표시 끄기'; btn.setAttribute('aria-pressed',String(!off));});
+});
+</script><script id="s4-stdict-search-js" src="/assets/common/stdict-search.js?v=20260927v1" defer></script>
+</body>
+</html>

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>문장은 무엇이 무엇에 붙는가로 읽는다 | 문해력 국어: 의미망으로 읽는 글의 구조</title>
+<meta content="조건·예외·수식 범위가 문장 속 어느 판단에 붙는지 구문 관계로 읽고, 2026학년도 6월 모의평가 임대차 독서 지문에 적용한다." name="description"/>
+<link href="https://4th-season.com/sentence-dependency-reading" rel="canonical"/>
+<meta content="index,follow" name="robots"/>
+<meta content="article" property="og:type"/>
+<meta content="문장은 무엇이 무엇에 붙는가로 읽는다 | 문해력 국어" property="og:title"/>
+<meta content="조건·예외·수식 범위가 어느 대상과 판단에 붙는지 구문 관계로 읽는 법을 평가원 독서 지문에 적용한다." property="og:description"/>
+<meta content="https://4th-season.com/sentence-dependency-reading" property="og:url"/>
+<style>
+:root{
+  --ink:#172033;--muted:#667085;--paper:#f4f7fb;--card:#fff;--line:#d9e2ec;
+  --navy:#183b56;--blue:#2563eb;--bluebg:#eaf2ff;
+  --teal:#0f766e;--tealbg:#e6f6f3;--green:#15803d;--greenbg:#ebf9ef;
+  --yellow:#a16207;--yellowbg:#fff7d6;--orange:#c2410c;--orangebg:#fff0e8;
+  --rose:#be123c;--rosebg:#fff0f3;--red:#b91c1c;--redbg:#fdecec;
+  --purple:#7e22ce;--purplebg:#f5ecff;--cyan:#0e7490;--cyanbg:#e9f8fb;
+  --shadow:0 10px 30px rgba(15,23,42,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:system-ui,-apple-system,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  line-height:1.8;word-break:keep-all;overflow-wrap:break-word;
+}
+a{color:inherit}
+.topbar{
+  position:sticky;top:0;z-index:20;background:rgba(24,59,86,.96);color:#fff;
+  padding:10px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 10px #0002
+}
+.topbar strong{font-size:14px}
+.topbar .series{font-size:12px;opacity:.78}
+
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1320px;margin:auto}
+nav{
+  position:sticky;top:48px;height:calc(100vh - 48px);overflow:auto;padding:24px 16px;
+  border-right:1px solid var(--line);background:#eef3f7
+}
+nav h2{font-size:12px;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
+nav a{display:block;text-decoration:none;padding:7px 9px;border-radius:8px;font-size:13px;color:#475467}
+nav a:hover{background:#fff}
+main{max-width:900px;padding:46px clamp(22px,5vw,64px) 100px}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:18px}
+.hero{
+  background:linear-gradient(135deg,#17324d,#274c77);color:white;border-radius:22px;padding:30px 30px 28px;
+  box-shadow:var(--shadow);margin-bottom:24px
+}
+.hero .kicker{font-size:12px;font-weight:900;letter-spacing:.08em;opacity:.82}
+.hero h1{font-size:clamp(2rem,4vw,3.1rem);line-height:1.18;margin:.25em 0 .35em}
+.hero .sub{font-size:1.06rem;line-height:1.7;max-width:720px;opacity:.92}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero .meta span{background:#ffffff20;border:1px solid #ffffff36;padding:5px 9px;border-radius:999px;font-size:12px}
+.prose{font-size:1.02rem}
+.prose p{max-width:72ch;margin:.8em 0;text-indent:1em}
+.prose h2,.prose h3,.prose .box+p{ text-indent:0}
+.prose h2{font-size:1.65rem;line-height:1.35;margin:2.1em 0 .7em;color:var(--navy)}
+.example-section-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:2.1em 0 .7em}
+.example-section-head h2{margin:0!important;flex:1 1 auto}
+.example-section-head #toggle{flex:0 0 auto;border:1px solid #cbd5e1;border-radius:999px;padding:7px 11px;background:#fff;color:var(--navy);font:inherit;font-size:.82rem;font-weight:800;line-height:1.25;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+.example-section-head #toggle:hover{background:#eef4fa}
+@media(max-width:820px){.example-section-head{align-items:flex-start;flex-wrap:wrap;margin:1.8em 0 .7em}.example-section-head #toggle{margin-left:0}}
+
+.prose h3{font-size:1.15rem;color:#274c77;margin:1.6em 0 .55em}
+.lead{
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);
+  margin:20px 0 28px
+}
+.lead p:first-child{margin-top:0;text-indent:0}
+.question{
+  margin:20px 0;padding:17px 18px;background:#fff7ed;border-left:6px solid #ea580c;border-radius:12px
+}
+.question strong{display:block;color:#9a3412;margin-bottom:4px}
+.infographic{
+  margin:22px 0;padding:20px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)
+}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flow .node{padding:9px 12px;border-radius:10px;background:#eef4fa;border:1px solid #d2dce7;font-weight:800;font-size:.9rem}
+.flow .arrow{color:#64748b;font-weight:900}
+.note{
+  margin:14px 0;padding:12px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;
+  color:#475467;font-size:.9rem
+}
+.theory-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.theory-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.theory-card b{display:block;color:var(--navy);margin-bottom:4px}
+.theory-card p{font-size:.92rem;margin:0;text-indent:0}
+.passage-wrap{
+  margin:24px 0;background:#fff;border:1px solid #d8dee9;border-radius:16px;overflow:hidden;box-shadow:var(--shadow)
+}
+.passage-head{padding:14px 16px;background:#f8fafc;border-bottom:1px solid #e2e8f0}
+.passage-head strong{color:var(--navy)}
+.passage{
+  padding:22px 24px;font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:1.02rem;line-height:2.05
+}
+.passage p{margin:.85em 0;text-indent:1em;max-width:none}
+.passage p:first-child{text-indent:1em}
+.source{padding:11px 16px;border-top:1px solid #e2e8f0;background:#fbfcfe;color:#667085;font-size:.82rem}
+mark{
+  color:inherit;padding:.04em .08em;border-radius:3px;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone
+}
+mark.topic{background:var(--bluebg);text-decoration:underline 3px var(--blue);text-underline-offset:3px}
+mark.definition{background:var(--tealbg);text-decoration:underline 3px var(--teal);text-underline-offset:3px}
+mark.principle{background:var(--greenbg);text-decoration:underline 3px var(--green);text-underline-offset:3px}
+mark.example{background:var(--yellowbg);text-decoration:underline 3px var(--yellow);text-underline-offset:3px}
+mark.condition{background:var(--orangebg);text-decoration:underline 3px var(--orange);text-underline-offset:3px}
+mark.exception{background:var(--rosebg);text-decoration:underline 3px var(--rose);text-underline-offset:3px}
+mark.rebuttal{background:var(--redbg);text-decoration:underline 3px var(--red);text-underline-offset:3px}
+mark.compare{background:var(--purplebg);text-decoration:underline 3px var(--purple);text-underline-offset:3px}
+mark.apply{background:var(--cyanbg);text-decoration:underline 3px var(--cyan);text-underline-offset:3px}
+mark.conclusion{background:#e8eef8;text-decoration:underline 3px var(--navy);text-underline-offset:3px}
+body.structure-off mark{background:transparent!important;text-decoration-color:transparent!important}
+.legend{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0}
+.legend span{padding:5px 9px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid #d8dee9;background:#fff}
+.legend .topic{border-bottom:3px solid var(--blue)}
+.legend .definition{border-bottom:3px solid var(--teal)}
+.legend .principle{border-bottom:3px solid var(--green)}
+.legend .example{border-bottom:3px solid var(--yellow)}
+.legend .condition{border-bottom:3px solid var(--orange)}
+.legend .conclusion{border-bottom:3px solid var(--navy)}
+.network{
+  margin:18px 0;padding:22px;background:#fff;border:1px solid var(--line);border-radius:16px
+}
+.network-row{display:grid;grid-template-columns:1fr 70px 1fr;gap:8px;align-items:center;margin:10px 0}
+.network-node{padding:11px;border-radius:10px;background:#eef4fa;border:1px solid #ccd8e6;text-align:center;font-weight:800}
+.network-rel{text-align:center;color:#475467;font-size:.78rem;font-weight:900}
+.derived{
+  margin:18px 0;padding:18px;border-radius:14px;background:#fff;border:1px solid var(--line)
+}
+.derived .chips{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.chip{padding:7px 10px;border-radius:999px;font-weight:900;font-size:.82rem}
+.chip.topic{background:var(--bluebg);color:#1d4ed8}.chip.principle{background:var(--greenbg);color:#166534}
+.chip.example{background:var(--yellowbg);color:#854d0e}.chip.condition{background:var(--orangebg);color:#9a3412}
+.chip.conclusion{background:#e8eef8;color:var(--navy)}
+.qa{
+  margin:20px 0;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:16px 18px
+}
+.qa p{margin:.35em 0;text-indent:0}
+.practice{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0}
+.practice ol{padding-left:1.4rem}.practice li{margin:.55em 0}
+.practice details{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;margin-top:12px}
+.practice summary{cursor:pointer;font-weight:900;color:var(--navy)}
+.takeaway{margin:26px 0;background:var(--navy);color:#fff;border-radius:18px;padding:22px}
+.takeaway strong{display:block;font-size:1.05rem;margin-bottom:7px}
+.sources{font-size:.88rem;color:#475467;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.sources ul{margin:.5em 0;padding-left:1.2rem}
+.nav-next{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.nav-next a{text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.nav-next small{display:block;color:#667085}
+@media(max-width:820px){
+  .layout{display:block}nav{display:none}main{padding:28px 16px 70px}
+  .theory-grid{grid-template-columns:1fr}.network-row{grid-template-columns:1fr}
+  .network-rel:before{content:"↓ ";}.nav-next{grid-template-columns:1fr}.hero{padding:24px 20px}
+}
+@media print{
+  nav,.topbar{display:none}.layout{display:block}main{max-width:none;padding:0}
+  .hero,.lead,.infographic,.passage-wrap,.network,.derived,.practice,.sources{box-shadow:none}
+}
+
+.judgment-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.judgment-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px}
+.judgment-card b{display:block;color:var(--navy);margin-bottom:5px}
+.judgment-card p{margin:.25em 0;text-indent:0;font-size:.92rem}
+@media(max-width:820px){.judgment-grid{grid-template-columns:1fr}}
+</style>
+<style id="kread-global-nav-scope-fix">
+/* KREAD_NAV_SCOPE_FIX_V1: protect global menu from article-local nav{} rules */
+#fs-common-menu{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important;border-right:0!important;margin:0!important;padding:0!important;width:100%!important}
+@media(max-width:820px){#fs-common-menu{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important}}
+</style>
+<style id="kread-fullpassage-appendix-style-r1">
+/* KREAD_FULLPASSAGE_APPENDIX_STYLE_R1 — append-only */
+.kread-appendix{margin:64px 0 10px;padding-top:30px;border-top:3px solid var(--navy)}
+.kread-appendix>h2{margin:.1em 0 .35em!important}
+.kread-appendix-intro{margin:0 0 22px!important;text-indent:0!important;color:#475467}
+.kread-real-practice{margin:26px 0 34px;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.kread-real-head{padding:15px 18px;background:#eef4fa;border-bottom:1px solid var(--line)}
+.kread-real-head strong{display:block;color:var(--navy);font-size:1rem}
+.kread-real-head small{display:block;margin-top:3px;color:#667085}
+.kread-real-text{padding:22px 24px;font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:1.01rem;line-height:2.02}
+.kread-real-text p{max-width:none!important;margin:.9em 0!important;text-indent:1em!important}
+.kread-real-text p:first-child{text-indent:1em!important}
+.kread-real-task{margin:0 18px 18px;padding:15px 16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px}
+.kread-real-task b{display:block;color:var(--navy);margin-bottom:5px}
+.kread-real-task p{margin:.25em 0!important;text-indent:0!important;font-family:inherit}
+.kread-real-source{padding:11px 18px;border-top:1px solid #e2e8f0;background:#fbfcfe;color:#667085;font-size:.82rem}
+@media(max-width:820px){.kread-appendix{margin-top:48px}.kread-real-text{padding:18px 16px}.kread-real-task{margin:0 12px 14px}}
+</style>
+<style id="kread-fullpassage-toggle-style-r5">
+/* KREAD_FULLPASSAGE_TOGGLE_R4 — independent sentence underlines; avoids global body.structure-off mark reset */
+.kread-real-head-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.kread-real-head-copy{min-width:0}
+.kread-structure-toggle{flex:0 0 auto;border:1px solid #cbd5e1;border-radius:999px;padding:7px 11px;background:#fff;color:var(--navy,#183b56);font:inherit;font-size:.82rem;font-weight:800;line-height:1.25;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+.kread-structure-toggle:hover{background:#f8fafc}
+.kread-structure-legend{display:flex;flex-wrap:wrap;gap:7px;padding:10px 18px 0;background:#fff}
+.kread-structure-legend span{padding:4px 8px;border-radius:999px;font-size:.76rem;font-weight:800;border:1px solid transparent}
+.kread-structure-legend .r1{background:#eaf2ff;color:#1d4ed8;border-color:#bfdbfe}.kread-structure-legend .r2{background:#e6f6f3;color:#0f766e;border-color:#99f6e4}.kread-structure-legend .r3{background:#fff0e8;color:#c2410c;border-color:#fed7aa}.kread-structure-legend .r4{background:#f5ecff;color:#7e22ce;border-color:#e9d5ff}
+.kread-real-text p{position:relative}
+.kread-key{color:inherit!important;background:transparent!important;padding:0!important;border-radius:0!important;-webkit-box-decoration-break:clone;box-decoration-break:clone;text-decoration-line:underline!important;text-decoration-style:solid!important;text-decoration-thickness:3px!important;text-underline-offset:4px!important;text-decoration-skip-ink:none!important}
+.kread-key.r1{text-decoration-color:#2563eb!important}.kread-key.r2{text-decoration-color:#0f766e!important}.kread-key.r3{text-decoration-color:#ea580c!important}.kread-key.r4{text-decoration-color:#7e22ce!important}
+.kread-role-tag{display:inline-block;margin:0 .35em .1em 0;padding:.08em .38em;border-radius:999px;font-family:system-ui,-apple-system,"Noto Sans KR","Malgun Gothic",sans-serif;font-size:.68rem;line-height:1.45;font-weight:900;vertical-align:.08em;white-space:nowrap}
+.kread-role-tag.r1{background:#dbeafe;color:#1d4ed8}.kread-role-tag.r2{background:#ccfbf1;color:#0f766e}.kread-role-tag.r3{background:#ffedd5;color:#c2410c}.kread-role-tag.r4{background:#f3e8ff;color:#7e22ce}
+.kread-real-practice.kread-structure-off .kread-structure-legend{display:none}.kread-real-practice.kread-structure-off .kread-role-tag{display:none}.kread-real-practice.kread-structure-off .kread-key{text-decoration:none!important;background:transparent!important;padding:0!important}
+@media(max-width:700px){.kread-real-head-row{align-items:flex-start;flex-wrap:wrap}.kread-structure-toggle{margin-left:0}.kread-structure-legend{padding:9px 14px 0}}
+</style><link id="s4-article-nav-css" rel="stylesheet" href="/assets/common/article-nav.css?v=20260928v1">
+<link id="s4-stdict-search-css" rel="stylesheet" href="/assets/common/stdict-search.css?v=20260927v1">
+</head>
+<body class="structure-off">
+<div id="s4-stdict-search" class="s4-dict-search" data-endpoint="/api/stdict" aria-label="표준국어대사전 검색">
+<form class="s4-dict-form" role="search" autocomplete="off">
+<span class="s4-dict-badge">사전</span>
+<label class="s4-dict-sr" for="s4-dict-input">표준국어대사전 검색어</label>
+<input id="s4-dict-input" class="s4-dict-input" type="search" inputmode="search" maxlength="80" placeholder="표준국어대사전" aria-label="표준국어대사전 검색">
+<button class="s4-dict-submit" type="submit" aria-label="사전 검색">⌕</button>
+</form>
+<div class="s4-dict-panel" hidden aria-live="polite"></div>
+</div>
+<nav id="fs-common-menu" class="fs-common-menu" data-sitejob-marker="GLOBAL_ARTICLE_NAV_V2" aria-label="개별 글 공통 메뉴"><div class="fsn-inner"><a class="fsn-exit" href="/learn/korean-reading/practice/">← 상위 지도</a><a class="fsn-brand" href="/">4TH SEASON</a><a class="fsn-domain" href="/learn/">LEARN</a><a class="fsn-domain" href="/world/">WORLD</a><a class="fsn-domain" href="/life/">LIFE</a><a class="fsn-domain insite" href="/insite/">In:Site</a><a class="fsn-series" href="/learn/korean-reading/practice/">practice</a><a class="fsn-map" href="/sitemap/">한눈에 보기</a></div></nav>
+<header class="topbar">
+<strong>문해력 국어</strong>
+<span class="series">의미망으로 읽는 글의 구조 · 03</span>
+</header>
+<div class="layout">
+<nav>
+<h2>CONTENTS</h2>
+<a href="#question">이번 장의 질문</a>
+<a href="#base">이론 베이스</a>
+<a href="#passage">실지문 읽기</a>
+<a href="#analysis">하위 구조 분석</a>
+<a href="#network">의미망 시각화</a>
+<a href="#derive">상위 전개 기능 도출</a>
+<a href="#judgment">수능 판단</a>
+<a href="#practice">독자 재구성 훈련</a>
+<a href="#summary">핵심 정리</a>
+<a href="#sources">출처</a>
+</nav>
+<main class="prose">
+<div class="breadcrumb">문해력 국어 › 의미망으로 읽는 글의 구조 › 03</div>
+<section class="hero">
+<div class="kicker">PART I · 의미망의 재료를 만들다</div>
+<h1>문장은 무엇이 무엇에 붙는가로 읽는다</h1>
+<div class="sub">조건·예외·수식 범위를 따라가며 ‘어떤 말이 어떤 판단의 범위를 바꾸는가’를 읽는 법</div>
+<div class="meta">
+<span>이론: 구문 관계</span>
+<span>수능 적용: 2026학년도 6월 모의평가</span>
+<span>읽기 난도: 기본→적용</span>
+</div>
+</section>
+<section class="lead">
+<p>문장에 들어 있는 단어의 뜻을 모두 알아도 문장을 잘못 읽을 수 있습니다. 특히 법률·사회 지문에서는 <strong>조건, 예외, 적용 범위</strong>가 어느 대상과 판단에 붙는지 놓치면 문장의 결론이 완전히 달라집니다.</p>
+<p>이 글에서는 문장을 단어의 나열이 아니라 <strong>중심 판단에 여러 성분이 붙는 구조</strong>로 읽습니다. 먼저 구문 관계와 범위의 원리를 잡고, 그다음 평가원 임대차 지문에서 ‘원칙→보호 규정→권리→조건·예외’가 어떻게 연결되는지 확인합니다.</p>
+</section>
+<section aria-label="핵심 관계 요약" class="infographic">
+<h2 style="margin-top:0">한눈에 보는 이번 장</h2>
+<div class="flow">
+<span class="node">중심 판단 찾기</span><span class="arrow">→</span>
+<span class="node">조건 부착점</span><span class="arrow">→</span>
+<span class="node">예외 부착점</span><span class="arrow">→</span>
+<span class="node">적용 범위</span><span class="arrow">→</span>
+<span class="node">최종 의미</span>
+</div>
+<div class="note">핵심은 연결어를 보는 데서 끝나지 않고, <strong>그 연결어 뒤 내용이 정확히 어떤 판단을 제한하거나 바꾸는지</strong> 찾는 것입니다.</div>
+</section>
+<h2 id="question">이번 장의 질문</h2>
+<div class="question">
+<strong>‘단’, ‘경우’, ‘~이면’ 같은 표현은 문장 전체에 붙는가, 특정 권리·규정에 붙는가?</strong>
+  조건과 예외가 붙는 대상을 잘못 잡으면 같은 문장을 읽고도 서로 다른 결론에 도달하게 됩니다.
+</div>
+<h2 id="base">이론 베이스: 문장은 중심 성분과 의존 성분의 관계로 읽는다</h2>
+<p>구문 분석에서는 문장 안의 말들이 모두 같은 위치에 놓이지 않습니다. 어떤 성분은 중심이 되고, 다른 성분은 그 중심을 꾸미거나 조건을 붙이거나 대상을 구체화합니다. 독해에서는 이 관계를 문법 용어로 외우는 것보다 <strong>“이 말이 무엇에 붙어서 어떤 범위를 바꾸는가?”</strong>라는 질문으로 바꾸는 것이 실용적입니다.</p>
+<div class="theory-grid">
+<div class="theory-card"><b>중심 판단</b><p>문장이 최종적으로 무엇을 인정·부정·설명하는지 먼저 잡습니다.</p></div>
+<div class="theory-card"><b>수식·부착</b><p>기간, 대상, 행위, 권리 같은 정보가 어느 성분을 꾸미는지 확인합니다.</p></div>
+<div class="theory-card"><b>조건·예외</b><p>‘~이면’, ‘단’, ‘경우’는 적용 범위를 좁히거나 다른 결론으로 전환합니다.</p></div>
+<div class="theory-card"><b>교육용 확장</b><p>원칙·보호 규정·조건·예외 같은 상위 기능은 하위 부착 관계를 확인한 뒤 마지막에 붙입니다.</p></div>
+</div>
+<div class="example-section-head">
+<h2 id="passage">실지문 읽기: 먼저 색 없이 읽는다</h2>
+<button aria-pressed="false" id="toggle">구조 표시 켜기</button>
+<!-- KREAD_STRUCTURE_CONTROL_EXAMPLE_V1 -->
+</div>
+<p>아래 지문은 처음에는 구조색이 꺼져 있습니다. 먼저 <strong>무엇이 원칙이고, 어떤 조건에서 그 원칙이 달라지는지</strong> 스스로 표시해 본 뒤 본문 위의 ‘구조 표시 켜기’를 눌러 대조하세요.</p>
+<div class="passage-wrap">
+<div class="passage-head"><strong>2026학년도 대학수학능력시험 6월 모의평가 국어 영역 · 독서</strong></div>
+<div class="passage">
+<p><mark class="topic">재산 관계에서는 개인의 자유가 최대한 보장되어야 하므로 계약으로 권리와 의무가 인정되는 것이 원칙이다.</mark> 그러나 사회·경제적 조건을 달리하는 당사자들 사이에서는 약자 보호를 위해 법률로 내용이 정해지는 경우가 있고, <mark class="condition">이때는 이를 계약으로 변경할 수 없다.</mark> 임대차의 경우도 계약으로 내용을 정하는 것이 원칙이지만, 주택이나 상가처럼 생활·생업의 근거가 되는 임차물에서는 임차인 보호가 계약만으로 실현되기 어렵다. 그래서 <mark class="principle">주택·상가 임대차 보호 법률에는 계약보다 우선 적용되는 제도</mark>가 마련되어 있다. 예를 들어 계약 기간을 법이 정한 최단 존속 기간보다 짧게 정했더라도 임차인에게는 최단 존속 기간이 보장된다. 또한 임대인이 종료를 요구한 경우 <mark class="apply">임차인이 갱신 요구권을 행사하면 일정 기간 임대차가 연장된다.</mark></p>
+<p><mark class="condition">이러한 갱신 요구권은 임대차 기간이 정해져 있어야 인정된다.</mark> <mark class="exception">단, 임대인은 법에 정한 갱신 거절 사유를 증명하면 갱신을 거절할 수 있다.</mark> 예를 들어 임대인이 해당 주택에 실제 거주하려는 경우가 거절 사유가 될 수 있다. 또 주택·상가 임대차에서도 법이 아니라 계약으로 재산 관계가 정해지는 경우가 있다. 임차인의 사용 권리가 이미 소멸했거나 경제력이 충분해 특별히 보호할 필요가 없는 경우가 그렇다. 예컨대 임대차 종료 후 임차물 반환 시 원상회복 의무를 정하는 문제에서는 <mark class="conclusion">계약이 법률보다 우선 적용될 수 있다.</mark></p>
+</div>
+<div class="source">출처: 한국교육과정평가원, 2026학년도 대학수학능력시험 6월 모의평가 국어 영역 독서 지문. 학습용으로 핵심 연속 2문단의 구조가 드러나도록 정리.</div>
+</div>
+<div class="legend">
+<span class="topic">기본 원칙</span>
+<span class="principle">보호 규정</span>
+<span class="condition">성립 조건</span>
+<span class="exception">예외·거절</span>
+<span class="apply">권리 적용</span>
+<span class="conclusion">계약 우선 영역</span>
+</div>
+<h2 id="analysis">하위 구조 분석: 연결어보다 부착점을 먼저 본다</h2>
+<p>이 지문을 처음부터 ‘원칙-예외형’이라고 부르면 중요한 중간 단계가 사라집니다. 먼저 각각의 조건과 예외가 <strong>무엇의 성립·적용·종료를 바꾸는지</strong> 확인해야 합니다.</p>
+<h3>1. ‘계약 자유’는 기본 판단이다</h3>
+<p>첫 문장의 중심 판단은 재산 관계에서 계약으로 권리와 의무가 정해지는 것이 원칙이라는 것입니다. 뒤의 임대차 설명은 이 원칙과 무관한 새 화제가 아니라, <strong>이 원칙이 언제 제한되는지를 보여 주는 적용 사례</strong>입니다.</p>
+<h3>2. ‘이때’와 ‘~이면’은 적용 범위를 좁힌다</h3>
+<p>약자 보호를 위해 법률로 내용이 정해지는 경우에는 계약으로 그 내용을 바꿀 수 없습니다. 여기서 ‘이때’는 모든 계약을 제한하는 것이 아니라 <strong>법이 강제로 내용을 정한 경우</strong>에만 붙습니다. 갱신 요구권도 마찬가지로 임대차 기간이 정해져 있다는 조건 아래에서만 인정됩니다.</p>
+<h3>3. ‘단’은 권리를 없애는 것이 아니라 거절 가능 조건을 붙인다</h3>
+<p>‘단, 임대인은 … 갱신을 거절할 수 있다’는 문장은 갱신 요구권 자체를 부정하지 않습니다. 권리가 성립한 뒤에도 특정 거절 사유가 증명되면 임대인이 갱신을 거절할 수 있다는 <strong>예외 경로</strong>를 추가합니다. 조건과 예외의 부착점을 구분해야 권리의 범위를 정확히 읽을 수 있습니다.</p>
+<h2 id="network">의미망 시각화</h2>
+<div class="network">
+<div class="network-row"><div class="network-node">계약 자유</div><div class="network-rel">DEFAULT</div><div class="network-node">권리·의무는 계약으로 결정</div></div>
+<div class="network-row"><div class="network-node">임차인 보호 필요</div><div class="network-rel">LIMITS</div><div class="network-node">계약 자유의 범위</div></div>
+<div class="network-row"><div class="network-node">갱신 요구권</div><div class="network-rel">REQUIRES</div><div class="network-node">정해진 임대차 기간</div></div>
+<div class="network-row"><div class="network-node">갱신 거절 사유</div><div class="network-rel">EXCEPTION TO</div><div class="network-node">갱신 요구의 효과</div></div>
+<div class="network-row"><div class="network-node">보호 필요 낮음</div><div class="network-rel">RETURNS TO</div><div class="network-node">계약 우선 영역</div></div>
+</div>
+<div class="qa">
+<p><strong>DIRECT</strong> — 계약이 원칙이라는 점, 법률이 계약보다 우선할 수 있다는 점, 갱신 요구권의 성립 조건과 거절 사유는 지문에 직접 드러납니다.</p>
+<p><strong>INFERRED</strong> — ‘기본 원칙 → 보호 필요에 따른 제한 → 권리 성립 조건 → 거절 예외 → 다시 계약 우선 영역’이라는 전체 흐름은 여러 문장을 연결해 재구성한 상위 관계입니다.</p>
+</div>
+<h2 id="derive">상위 전개 기능은 마지막에 도출한다</h2>
+<p>하위 부착 관계를 모두 확인한 뒤에야 이 두 문단의 상위 전개를 붙일 수 있습니다. 첫 문단은 계약 자유라는 기본 원칙을 세우고 보호 규정으로 범위를 제한합니다. 둘째 문단은 갱신 요구권의 성립 조건과 거절 사유를 세분한 뒤, 마지막에는 다시 계약이 우선하는 영역을 보여 줍니다.</p>
+<div class="derived">
+<div class="chips">
+<span class="chip topic">기본 원칙</span><span>→</span>
+<span class="chip principle">보호 규정</span><span>→</span>
+<span class="chip condition">권리 성립 조건</span><span>→</span>
+<span class="chip example">거절 사유 예시</span><span>→</span>
+<span class="chip conclusion">계약 우선 영역</span>
+</div>
+<div class="note">도출 근거: <strong>무엇이 원칙인지 → 그 원칙이 언제 제한되는지 → 권리가 어떤 조건에서 성립하는지 → 어떤 예외가 붙는지</strong>를 차례로 확인했습니다.</div>
+</div>
+<h2 id="judgment">수능 판단: 조건의 부착점을 바꾸면 선지가 틀린다</h2>
+<div class="judgment-grid">
+<div class="judgment-card"><b>범위를 넓혀 버리는 선지</b><p>“주택 임대차에서는 언제나 법률이 계약보다 우선한다.” → 지문은 계약이 우선하는 영역도 따로 제시합니다.</p></div>
+<div class="judgment-card"><b>조건을 지우는 선지</b><p>“임차인은 언제나 갱신 요구권을 행사할 수 있다.” → 임대차 기간이 정해져 있어야 한다는 성립 조건이 빠졌습니다.</p></div>
+<div class="judgment-card"><b>예외를 원칙으로 바꾸는 선지</b><p>“임대인이 실거주를 원하면 갱신 요구권은 인정되지 않는다.” → 권리 자체의 불인정이 아니라 갱신 거절 사유의 한 예입니다.</p></div>
+<div class="judgment-card"><b>판단 질문</b><p>선지를 볼 때 ‘이 조건은 무엇에 붙는가?’, ‘예외가 바꾸는 범위는 어디까지인가?’를 원문과 대조합니다.</p></div>
+</div>
+<h2 id="practice">독자 재구성 훈련</h2>
+<div class="practice">
+<strong>문제 1.</strong> 다음 규칙을 읽고 조건과 예외가 무엇에 붙는지 표시해 보세요.
+  <ol>
+<li>회원은 예약을 취소하면 수수료 없이 환불받을 수 있다. 다만 이용일 하루 전 이후에는 취소 수수료가 부과된다.</li>
+<li>학생은 신청 기간 안에 신청서를 제출한 경우 보충 수업에 참여할 수 있다.</li>
+</ol>
+<strong>문제 2.</strong> 1번 문장을 “회원은 언제나 수수료 없이 환불받을 수 있다.”라고 요약하면 무엇이 사라질까요?
+  <details>
+<summary>정답·해설 보기</summary>
+<p>첫 문장의 기본 판단은 ‘취소하면 수수료 없이 환불’입니다. 그러나 ‘이용일 하루 전 이후’라는 조건에서는 취소 수수료가 붙는 예외가 추가됩니다. 따라서 ‘언제나’라고 바꾸면 예외의 적용 범위를 지워 버립니다. 둘째 문장에서는 ‘신청 기간 안에 신청서를 제출한 경우’가 보충 수업 참여 가능성에 붙는 성립 조건입니다.</p>
+</details>
+</div>
+<h2 id="summary">핵심 정리</h2>
+<div class="takeaway">
+<strong>오늘의 읽기 규칙</strong>
+  문장을 읽을 때 조건·예외 표현만 찾지 말고, 그 표현이 정확히 어떤 권리·의무·판단에 붙는지 확인한다. 부착점이 달라지면 적용 범위가 달라지고, 결국 문장의 의미도 달라진다.
+</div>
+<p>다음 글에서는 한 단계 더 나아가, 문장을 단순한 부착 구조가 아니라 <strong>행위·대상·원인·결과가 연결되는 사건</strong>으로 읽습니다.</p>
+<section class="sources" id="sources">
+<strong>출처와 분석 기준</strong>
+<ul>
+<li>국립국어원, 2025년 한국어 구조 분석 및 무형 대용어 복원 말뭉치 구축 연구 — 구문 관계와 다층위 분석의 방법론 참고.</li>
+<li>한국교육과정평가원, 2026학년도 대학수학능력시험 6월 모의평가 국어 영역 — 임대차 관련 독서 지문.</li>
+</ul>
+<div class="note">‘기본 원칙·보호 규정·권리 성립 조건·예외·계약 우선 영역’은 공식 주석명이 아니라, 하위 구문 관계를 독해 학습용으로 묶은 이 시리즈의 상위 기능 표지입니다.</div>
+</section>
+<div class="nav-next">
+<a href="/word-meaning-in-context"><small>← 이전 글</small><strong>02. 단어는 문맥 속에서 의미를 얻는다</strong></a>
+<a href="/event-structure-reading"><small>다음 글 →</small><strong>04. 문장은 사건으로도 읽힌다</strong></a>
+</div>
+<section class="kread-appendix" id="full-passage-appendix">
+<h2>부록 · 실지문으로 한 번 더 연습하기</h2>
+<p class="kread-appendix-intro">아래 두 지문은 요약문이 아니라 평가원 문제지의 해당 문항군에 제시된 <strong>지문 전체 텍스트</strong>입니다. 먼저 원문을 끝까지 읽고, 이 장에서 배운 읽기 방법만 적용해 보세요.</p>
+<article aria-label="부록 실지문 연습 1" class="kread-real-practice kread-structure-off" data-kread-mark-count="4" data-kread-structure="CH03-P1">
+<div class="kread-real-head"><div class="kread-real-head-row"><div class="kread-real-head-copy"><strong>실지문 연습 1</strong><small>2023학년도 대학수학능력시험 국어 영역 · Q10~13 공통 지문</small></div><button aria-pressed="false" class="kread-structure-toggle" type="button">구조 표시 켜기</button></div></div><div aria-label="구조 색상 범례" class="kread-structure-legend"><span class="r1">중심 대상</span><span class="r2">수식·조건</span><span class="r3">효과·연결</span><span class="r4">예외·정리</span></div>
+<div class="kread-real-text">
+<p>법령의 조문은 대개 ‘A에 해당하면 B를 해야 한다.’처럼 요건과 효과로 구성된 조건문으로 규정된다. 하지만 그 요건이나 효과가 항상 일의적인 것은 아니다. <span class="kread-role-tag r1">중심 대상</span><span class="kread-key r1" data-kread-label="중심 대상">법조문에는 구체적 상황을 고려해야 그 상황에 ⓐ맞는 진정한 의미가 파악되는 불확정 개념이 사용 될 수 있기 때문이다.</span> 개인 간 법률관계를 규율하는 민법에서 불확정 개념이 사용된 예로 ‘손해 배상 예정액이 부당히 과다한 경우에는 법원은 적당히 감액할 수 있다.’라는 조문을 ⓑ들 수 있다. 이때 법원은 요건과 효과를 재량으로 판단할 수 있다. 손해 배상 예정액은 위약금의 일종이며, 계약 위반에 대한 제재인 위약벌도 위약금에 속한다. 위약금의 성격이 둘 중 무엇인지 증명되지 못하면 손해 배상 예정액으로 다루어진다.</p>
+<p>채무자의 잘못으로 계약 내용이 실현되지 못하여 계약 위반이 발생하면, 이로 인해 손해를 입은 채권자가 손해 액수를 증명 해야 그 액수만큼 손해 배상금을 받을 수 있다. <span class="kread-role-tag r2">수식·조건</span><span class="kread-key r2" data-kread-label="수식·조건">그러나 손해 배상 예정액이 정해져 있었다면</span> <span class="kread-role-tag r3">효과·연결</span><span class="kread-key r3" data-kread-label="효과·연결">채권자는 손해 액수를 증명 하지 않아도 손해 배상 예정액만큼 손해 배상금을 받을 수 있다.</span> 이때 손해 액수가 얼마로 증명되든 손해 배상 예정액보다 더 받을 수는 없다. 한편 위약금이 위약벌임이 증명되면 채권자는 위약벌에 해당하는 위약금을 ⓒ받을 수 있고, 손해 배상 예정 액과는 달리 법원이 감액할 수 없다. 이때 채권자가 손해 액수를 증명하면 손해 배상금도 받을 수 있다.</p>
+<p>불확정 개념은 행정 법령에도 사용된다. 행정 법령은 행정청이 구체적 사실에 대해 행하는 법 집행인 행정 작용을 규율한다. 법령상 요건이 충족되면 그 효과로서 행정청이 반드시 해야 하는 특정 내용의 행정 작용은 기속 행위이다. 반면 법령상 요건이 충족되더라도 그 효과인 행정 작용의 구체적 내용을 ⓓ고를 수 있는 재량이 행정청에 주어져 있을 때, 이러한 재량을 행사 하는 행정 작용은 재량 행위이다. 법령에서 불확정 개념이 사용 되면 이에 근거한 행정 작용은 대개 재량 행위이다.</p>
+<p>행정청은 재량으로 재량 행사의 기준을 명확히 정할 수 있는 데 이 기준을 ㉠재량 준칙이라 한다. 재량 준칙은 법령이 아니 므로 재량 준칙대로 재량을 행사하지 않아도 근거 법령 위반은 아니다. <span class="kread-role-tag r4">예외·정리</span><span class="kread-key r4" data-kread-label="예외·정리">다만 특정 요건하에 재량 준칙대로 특정한 내용의 적법한 행정 작용이 반복되어 행정 관행이 생긴 후에는, 같은 요건이 충족되면 행정청은 동일한 내용의 행정 작용을 해야 한다.</span> 행정청은 평등 원칙을 ⓔ지켜야 하기 때문이다.</p>
+</div>
+<div class="kread-real-task">
+<b>이 장의 방식으로 다시 읽기</b>
+<p>조건·예외·수식 표현을 찾아 밑줄을 긋고, 각각이 어느 대상이나 판단에 붙는지 화살표로 연결해 보세요.</p>
+<p class="kread-r3-hint">구조 표시를 켜면 문단 전체가 아니라, 이 장의 원리를 판별하는 핵심 문장·핵심 절에만 색상 밑줄이 표시됩니다.</p></div>
+<div class="kread-real-source">출처: 한국교육과정평가원 2023학년도 대학수학능력시험 국어 영역 문제지. 위에는 해당 문항군의 지문 전체 텍스트를 제시했습니다.</div>
+</article>
+<article aria-label="부록 실지문 연습 2" class="kread-real-practice kread-structure-off" data-kread-mark-count="6" data-kread-structure="CH03-P2">
+<div class="kread-real-head"><div class="kread-real-head-row"><div class="kread-real-head-copy"><strong>실지문 연습 2</strong><small>2023학년도 9월 모의평가 국어 영역 · Q10~13 공통 지문</small></div><button aria-pressed="false" class="kread-structure-toggle" type="button">구조 표시 켜기</button></div></div><div aria-label="구조 색상 범례" class="kread-structure-legend"><span class="r1">중심 대상</span><span class="r2">수식·조건</span><span class="r3">효과·연결</span><span class="r4">예외·정리</span></div>
+<div class="kread-real-text">
+<p>사유 재산 제도하에서는 누구나 자신의 재산을 자유롭게 처분할 수 있다. 그러나 기부와 같이 어떤 재산이 대가 없이 넘어가는 무상 처분 행위가 행해졌을 때는 그 당사자인 무상 처분자와 무상 취득자의 의사와 무관하게 그 결과가 번복될 수 있다. 무상 처분자가 사망하면 상속이 개시되고, 그의 상속인 들이 유류분을 반환받을 수 있는 권리인 유류분권을 행사할 수 있기 때문이다. 이때 무상 처분자는 피상속인이 되고 그의 권리와 의무는 상속인에게 이전된다.</p>
+<p><span class="kread-role-tag r1">중심 대상</span><span class="kread-key r1" data-kread-label="중심 대상">유류분은 피상속인의 무상 처분 행위가 없었다고 가정할 때 상속인들이 상속받을 수 있었을 이익 중 법으로 보장된 부분 이다.</span> 만약 상속인이 피상속인의 자녀 한 명뿐이면, 상속받을 수 있었을 이익의 1 2 만 보장된다. 상속인들이 상속받을 수 있었을 이익은 상속 개시 당시에 피상속인이 가졌던 재산의 가치에 이미 무상 취득자에게 넘어간 재산의 가치를 더하여 산정한다. 유류분은 상속인들이 기대했던 이익을 보호하기 위한 것이기 때문이다.</p>
+<p>피상속인이 상속 개시 당시에 가졌던 재산으로부터 상속받은 이익이 있는 상속인은 유류분에 해당하는 이익의 일부만 반환 받을 수 있다. <span class="kread-role-tag r1">중심 대상</span><span class="kread-key r1" data-kread-label="중심 대상">유류분에 해당하는 이익에서 이미 상속받은 이익을 뺀 값인 유류분 부족액만 반환받을 수 있기 때문이다.</span> 유류분 부족액의 가치는 금액으로 계산되지만 항상 돈으로 반환되는 것은 아니다. <span class="kread-role-tag r2">수식·조건</span><span class="kread-key r2" data-kread-label="수식·조건">만약 무상 처분된 재산이 돈이 아니라 물건이나 주식처럼 돈 이외의 재산이라면</span>, <span class="kread-role-tag r3">효과·연결</span><span class="kread-key r3" data-kread-label="효과·연결">처분된 재산 자체가 반환 대상이 되는 것이 원칙이다.</span> 다만 그 재산 자체를 반환 하는 것이 불가능한 때에는 무상 취득자는 돈으로 반환해야 한다. 또한 재산 자체의 반환이 가능해도 유류분권자와 무상 취득자의 합의에 의해 돈으로 반환될 수도 있다.</p>
+<p>무상 처분된 재산이 물건이라면 유류분 반환은 어떤 형태로 이루어질까? 무상 취득자가 반환해야 할 유류분 부족액이 무상 처분된 물건의 가치보다 적다면 유류분권자는 그 물건의 가치에 상당하는 금액에서 유류분 부족액이 차지하는 비율만큼 무상 취득자로부터 반환받을 수 있다. <span class="kread-role-tag r3">효과·연결</span><span class="kread-key r3" data-kread-label="효과·연결">이로 인해 하나의 물건에 대한 소유권이 여러 명에게 나눠지는데, 이때 각자의 몫을 지분이 라고 한다.</span></p>
+<p>무상 처분된 물건의 시가가 변동하면 유류분 부족액을 계산할 때는 언제의 시가를 기준으로 삼아야 할까? ㉠유류분의 취지에 비추어 상속 개시 당시의 시가를 기준으로 해야 한다. <span class="kread-role-tag r4">예외·정리</span><span class="kread-key r4" data-kread-label="예외·정리">다만 그 물건의 시가 상승이 무상 취득자의 노력에서 비롯되었으면 이때는 무상 취득 당시의 시가를 기준으로 계산해야 한다.</span> 이렇게 정해진 유류분 부족액을 근거로 반환 대상인 지분을 계산할 때는, 시가 상승의 원인이 무엇이든 상속 개시 당시의 시가를 기준으로 해야 한다.</p>
+</div>
+<div class="kread-real-task">
+<b>이 장의 방식으로 다시 읽기</b>
+<p>조건·예외·수식 표현을 찾아 밑줄을 긋고, 각각이 어느 대상이나 판단에 붙는지 화살표로 연결해 보세요.</p>
+<p class="kread-r3-hint">구조 표시를 켜면 문단 전체가 아니라, 이 장의 원리를 판별하는 핵심 문장·핵심 절에만 색상 밑줄이 표시됩니다.</p></div>
+<div class="kread-real-source">출처: 한국교육과정평가원 2023학년도 9월 모의평가 국어 영역 문제지. 위에는 해당 문항군의 지문 전체 텍스트를 제시했습니다.</div>
+</article>
+ KREAD_APPENDIX_FULLPASSAGES_R5_CH03 
+</section><!-- KREAD_PRACTICE_CH03_MASTER_V1 -->
+</main>
+</div>
+<script>
+const btn=document.getElementById('toggle');
+btn.addEventListener('click',()=>{
+  document.body.classList.toggle('structure-off');
+  const off=document.body.classList.contains('structure-off');
+  btn.textContent=off?'구조 표시 켜기':'구조 표시 끄기';
+  btn.setAttribute('aria-pressed',String(!off));
+});
+</script>
+<script id="kread-fullpassage-toggle-js-r5">
+document.querySelectorAll('.kread-real-practice').forEach((card)=>{
+  const btn=card.querySelector('.kread-structure-toggle'); if(!btn) return;
+  card.classList.add('kread-structure-off'); btn.textContent='구조 표시 켜기'; btn.setAttribute('aria-pressed','false');
+  btn.addEventListener('click',()=>{const off=card.classList.toggle('kread-structure-off'); btn.textContent=off?'구조 표시 켜기':'구조 표시 끄기'; btn.setAttribute('aria-pressed',String(!off));});
+});
+</script><script id="s4-stdict-search-js" src="/assets/common/stdict-search.js?v=20260927v1" defer></script>
+</body>
+</html>

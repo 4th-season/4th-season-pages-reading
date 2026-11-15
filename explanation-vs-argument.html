@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>설명문과 논증문은 무엇이 다른가 | 문해력 국어: 의미망으로 읽는 글의 구조</title>
+<meta content="확산 모델의 설명 관계망과 콰인의 논증 관계망을 같은 분석 순서로 비교해 설명문은 대상의 작동을, 논증문은 명제의 정당화를 중심으로 조직된다는 차이를 익힌다." name="description"/>
+<link href="https://4th-season.com/explanation-vs-argument" rel="canonical"/>
+<meta content="index,follow" name="robots"/>
+<meta content="article" property="og:type"/>
+<meta content="설명문과 논증문은 무엇이 다른가 | 문해력 국어" property="og:title"/>
+<meta content="2025학년도 수능 확산 모델과 2017학년도 수능 콰인 지문을 대조해 PROCESS 관계망과 CLAIM/ATTACK 관계망의 차이를 읽는다." property="og:description"/>
+<meta content="https://4th-season.com/explanation-vs-argument" property="og:url"/>
+<style>
+:root{
+  --ink:#172033;--muted:#667085;--paper:#f4f7fb;--card:#fff;--line:#d9e2ec;
+  --navy:#183b56;--blue:#2563eb;--bluebg:#eaf2ff;
+  --teal:#0f766e;--tealbg:#e6f6f3;--green:#15803d;--greenbg:#ebf9ef;
+  --yellow:#a16207;--yellowbg:#fff7d6;--orange:#c2410c;--orangebg:#fff0e8;
+  --rose:#be123c;--rosebg:#fff0f3;--red:#b91c1c;--redbg:#fdecec;
+  --purple:#7e22ce;--purplebg:#f5ecff;--cyan:#0e7490;--cyanbg:#e9f8fb;
+  --shadow:0 10px 30px rgba(15,23,42,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:system-ui,-apple-system,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  line-height:1.8;word-break:keep-all;overflow-wrap:break-word;
+}
+a{color:inherit}
+.topbar{
+  position:sticky;top:0;z-index:20;background:rgba(24,59,86,.96);color:#fff;
+  padding:10px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 10px #0002
+}
+.topbar strong{font-size:14px}
+.topbar .series{font-size:12px;opacity:.78}
+
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1320px;margin:auto}
+nav{
+  position:sticky;top:48px;height:calc(100vh - 48px);overflow:auto;padding:24px 16px;
+  border-right:1px solid var(--line);background:#eef3f7
+}
+nav h2{font-size:12px;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
+nav a{display:block;text-decoration:none;padding:7px 9px;border-radius:8px;font-size:13px;color:#475467}
+nav a:hover{background:#fff}
+main{max-width:900px;padding:46px clamp(22px,5vw,64px) 100px}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:18px}
+.hero{
+  background:linear-gradient(135deg,#17324d,#274c77);color:white;border-radius:22px;padding:30px 30px 28px;
+  box-shadow:var(--shadow);margin-bottom:24px
+}
+.hero .kicker{font-size:12px;font-weight:900;letter-spacing:.08em;opacity:.82}
+.hero h1{font-size:clamp(2rem,4vw,3.1rem);line-height:1.18;margin:.25em 0 .35em}
+.hero .sub{font-size:1.06rem;line-height:1.7;max-width:720px;opacity:.92}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero .meta span{background:#ffffff20;border:1px solid #ffffff36;padding:5px 9px;border-radius:999px;font-size:12px}
+.prose{font-size:1.02rem}
+.prose p{max-width:72ch;margin:.8em 0;text-indent:1em}
+.prose h2,.prose h3,.prose .box+p{ text-indent:0}
+.prose h2{font-size:1.65rem;line-height:1.35;margin:2.1em 0 .7em;color:var(--navy)}
+.example-section-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:2.1em 0 .7em}
+.example-section-head h2{margin:0!important;flex:1 1 auto}
+.example-section-head #toggle{flex:0 0 auto;border:1px solid #cbd5e1;border-radius:999px;padding:7px 11px;background:#fff;color:var(--navy);font:inherit;font-size:.82rem;font-weight:800;line-height:1.25;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+.example-section-head #toggle:hover{background:#eef4fa}
+@media(max-width:820px){.example-section-head{align-items:flex-start;flex-wrap:wrap;margin:1.8em 0 .7em}.example-section-head #toggle{margin-left:0}}
+
+.prose h3{font-size:1.15rem;color:#274c77;margin:1.6em 0 .55em}
+.lead{
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);
+  margin:20px 0 28px
+}
+.lead p:first-child{margin-top:0;text-indent:0}
+.question{
+  margin:20px 0;padding:17px 18px;background:#fff7ed;border-left:6px solid #ea580c;border-radius:12px
+}
+.question strong{display:block;color:#9a3412;margin-bottom:4px}
+.infographic{
+  margin:22px 0;padding:20px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)
+}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flow .node{padding:9px 12px;border-radius:10px;background:#eef4fa;border:1px solid #d2dce7;font-weight:800;font-size:.9rem}
+.flow .arrow{color:#64748b;font-weight:900}
+.note{
+  margin:14px 0;padding:12px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;
+  color:#475467;font-size:.9rem
+}
+.theory-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.theory-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.theory-card b{display:block;color:var(--navy);margin-bottom:4px}
+.theory-card p{font-size:.92rem;margin:0;text-indent:0}
+.passage-wrap{
+  margin:24px 0;background:#fff;border:1px solid #d8dee9;border-radius:16px;overflow:hidden;box-shadow:var(--shadow)
+}
+.passage-head{padding:14px 16px;background:#f8fafc;border-bottom:1px solid #e2e8f0}
+.passage-head strong{color:var(--navy)}
+.passage{
+  padding:22px 24px;font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:1.02rem;line-height:2.05
+}
+.passage p{margin:.85em 0;text-indent:1em;max-width:none}
+.passage p:first-child{text-indent:1em}
+.source{padding:11px 16px;border-top:1px solid #e2e8f0;background:#fbfcfe;color:#667085;font-size:.82rem}
+mark{
+  color:inherit;padding:.04em .08em;border-radius:3px;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone
+}
+mark.topic{background:var(--bluebg);text-decoration:underline 3px var(--blue);text-underline-offset:3px}
+mark.definition{background:var(--tealbg);text-decoration:underline 3px var(--teal);text-underline-offset:3px}
+mark.principle{background:var(--greenbg);text-decoration:underline 3px var(--green);text-underline-offset:3px}
+mark.example{background:var(--yellowbg);text-decoration:underline 3px var(--yellow);text-underline-offset:3px}
+mark.condition{background:var(--orangebg);text-decoration:underline 3px var(--orange);text-underline-offset:3px}
+mark.exception{background:var(--rosebg);text-decoration:underline 3px var(--rose);text-underline-offset:3px}
+mark.rebuttal{background:var(--redbg);text-decoration:underline 3px var(--red);text-underline-offset:3px}
+mark.compare{background:var(--purplebg);text-decoration:underline 3px var(--purple);text-underline-offset:3px}
+mark.apply{background:var(--cyanbg);text-decoration:underline 3px var(--cyan);text-underline-offset:3px}
+mark.conclusion{background:#e8eef8;text-decoration:underline 3px var(--navy);text-underline-offset:3px}
+body.structure-off mark{background:transparent!important;text-decoration-color:transparent!important}
+.legend{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0}
+.legend span{padding:5px 9px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid #d8dee9;background:#fff}
+.legend .topic{border-bottom:3px solid var(--blue)}
+.legend .definition{border-bottom:3px solid var(--teal)}
+.legend .principle{border-bottom:3px solid var(--green)}
+.legend .example{border-bottom:3px solid var(--yellow)}
+.legend .condition{border-bottom:3px solid var(--orange)}
+.legend .conclusion{border-bottom:3px solid var(--navy)}
+.network{
+  margin:18px 0;padding:22px;background:#fff;border:1px solid var(--line);border-radius:16px
+}
+.network-row{display:grid;grid-template-columns:1fr 70px 1fr;gap:8px;align-items:center;margin:10px 0}
+.network-node{padding:11px;border-radius:10px;background:#eef4fa;border:1px solid #ccd8e6;text-align:center;font-weight:800}
+.network-rel{text-align:center;color:#475467;font-size:.78rem;font-weight:900}
+.derived{
+  margin:18px 0;padding:18px;border-radius:14px;background:#fff;border:1px solid var(--line)
+}
+.derived .chips{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.chip{padding:7px 10px;border-radius:999px;font-weight:900;font-size:.82rem}
+.chip.topic{background:var(--bluebg);color:#1d4ed8}.chip.principle{background:var(--greenbg);color:#166534}
+.chip.example{background:var(--yellowbg);color:#854d0e}.chip.condition{background:var(--orangebg);color:#9a3412}
+.chip.conclusion{background:#e8eef8;color:var(--navy)}
+.qa{
+  margin:20px 0;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:16px 18px
+}
+.qa p{margin:.35em 0;text-indent:0}
+.practice{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0}
+.practice ol{padding-left:1.4rem}.practice li{margin:.55em 0}
+.practice details{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;margin-top:12px}
+.practice summary{cursor:pointer;font-weight:900;color:var(--navy)}
+.takeaway{margin:26px 0;background:var(--navy);color:#fff;border-radius:18px;padding:22px}
+.takeaway strong{display:block;font-size:1.05rem;margin-bottom:7px}
+.sources{font-size:.88rem;color:#475467;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.sources ul{margin:.5em 0;padding-left:1.2rem}
+.nav-next{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.nav-next a{text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.nav-next small{display:block;color:#667085}
+@media(max-width:820px){
+  .layout{display:block}nav{display:none}main{padding:28px 16px 70px}
+  .theory-grid{grid-template-columns:1fr}.network-row{grid-template-columns:1fr}
+  .network-rel:before{content:"↓ ";}.nav-next{grid-template-columns:1fr}.hero{padding:24px 20px}
+}
+@media print{
+  nav,.topbar{display:none}.layout{display:block}main{max-width:none;padding:0}
+  .hero,.lead,.infographic,.passage-wrap,.network,.derived,.practice,.sources{box-shadow:none}
+}
+
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.compare-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.compare-card h3{margin:.1em 0 .5em;color:var(--navy)}
+.compare-card p{margin:.42em 0;text-indent:0;font-size:.93rem}
+.diff-table{width:100%;border-collapse:collapse;margin:18px 0;background:#fff}
+.diff-table th,.diff-table td{border:1px solid var(--line);padding:10px 12px;vertical-align:top}
+.diff-table th{background:#eef4fa;color:var(--navy);text-align:left}
+.explain-tag{display:inline-block;padding:.08em .4em;border-radius:999px;background:#ecfdf3;color:#027a48;font-weight:900}
+.argue-tag{display:inline-block;padding:.08em .4em;border-radius:999px;background:#fef3f2;color:#b42318;font-weight:900}
+.judgment-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.judgment-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px}
+.judgment-card b{display:block;color:var(--navy);margin-bottom:5px}
+.judgment-card p{margin:.25em 0;text-indent:0;font-size:.92rem}
+@media(max-width:820px){.compare-grid,.judgment-grid{grid-template-columns:1fr}.diff-table{font-size:.87rem}}
+</style>
+<style id="kread-global-nav-scope-fix">
+/* KREAD_NAV_SCOPE_FIX_V1: protect global menu from article-local nav{} rules */
+#fs-common-menu{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important;border-right:0!important;margin:0!important;padding:0!important;width:100%!important}
+@media(max-width:820px){#fs-common-menu{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important}}
+</style>
+<style id="kread-fullpassage-appendix-style-r1">
+/* KREAD_FULLPASSAGE_APPENDIX_STYLE_R1 — append-only */
+.kread-appendix{margin:64px 0 10px;padding-top:30px;border-top:3px solid var(--navy)}
+.kread-appendix>h2{margin:.1em 0 .35em!important}
+.kread-appendix-intro{margin:0 0 22px!important;text-indent:0!important;color:#475467}
+.kread-real-practice{margin:26px 0 34px;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.kread-real-head{padding:15px 18px;background:#eef4fa;border-bottom:1px solid var(--line)}
+.kread-real-head strong{display:block;color:var(--navy);font-size:1rem}
+.kread-real-head small{display:block;margin-top:3px;color:#667085}
+.kread-real-text{padding:22px 24px;font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:1.01rem;line-height:2.02}
+.kread-real-text p{max-width:none!important;margin:.9em 0!important;text-indent:1em!important}
+.kread-real-text p:first-child{text-indent:1em!important}
+.kread-real-task{margin:0 18px 18px;padding:15px 16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px}
+.kread-real-task b{display:block;color:var(--navy);margin-bottom:5px}
+.kread-real-task p{margin:.25em 0!important;text-indent:0!important;font-family:inherit}
+.kread-real-source{padding:11px 18px;border-top:1px solid #e2e8f0;background:#fbfcfe;color:#667085;font-size:.82rem}
+@media(max-width:820px){.kread-appendix{margin-top:48px}.kread-real-text{padding:18px 16px}.kread-real-task{margin:0 12px 14px}}
+</style>
+<style id="kread-fullpassage-toggle-style-r5">
+/* KREAD_FULLPASSAGE_TOGGLE_R4 — independent sentence underlines; avoids global body.structure-off mark reset */
+.kread-real-head-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.kread-real-head-copy{min-width:0}
+.kread-structure-toggle{flex:0 0 auto;border:1px solid #cbd5e1;border-radius:999px;padding:7px 11px;background:#fff;color:var(--navy,#183b56);font:inherit;font-size:.82rem;font-weight:800;line-height:1.25;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+.kread-structure-toggle:hover{background:#f8fafc}
+.kread-structure-legend{display:flex;flex-wrap:wrap;gap:7px;padding:10px 18px 0;background:#fff}
+.kread-structure-legend span{padding:4px 8px;border-radius:999px;font-size:.76rem;font-weight:800;border:1px solid transparent}
+.kread-structure-legend .r1{background:#eaf2ff;color:#1d4ed8;border-color:#bfdbfe}.kread-structure-legend .r2{background:#e6f6f3;color:#0f766e;border-color:#99f6e4}.kread-structure-legend .r3{background:#fff0e8;color:#c2410c;border-color:#fed7aa}.kread-structure-legend .r4{background:#f5ecff;color:#7e22ce;border-color:#e9d5ff}
+.kread-real-text p{position:relative}
+.kread-key{color:inherit!important;background:transparent!important;padding:0!important;border-radius:0!important;-webkit-box-decoration-break:clone;box-decoration-break:clone;text-decoration-line:underline!important;text-decoration-style:solid!important;text-decoration-thickness:3px!important;text-underline-offset:4px!important;text-decoration-skip-ink:none!important}
+.kread-key.r1{text-decoration-color:#2563eb!important}.kread-key.r2{text-decoration-color:#0f766e!important}.kread-key.r3{text-decoration-color:#ea580c!important}.kread-key.r4{text-decoration-color:#7e22ce!important}
+.kread-role-tag{display:inline-block;margin:0 .35em .1em 0;padding:.08em .38em;border-radius:999px;font-family:system-ui,-apple-system,"Noto Sans KR","Malgun Gothic",sans-serif;font-size:.68rem;line-height:1.45;font-weight:900;vertical-align:.08em;white-space:nowrap}
+.kread-role-tag.r1{background:#dbeafe;color:#1d4ed8}.kread-role-tag.r2{background:#ccfbf1;color:#0f766e}.kread-role-tag.r3{background:#ffedd5;color:#c2410c}.kread-role-tag.r4{background:#f3e8ff;color:#7e22ce}
+.kread-real-practice.kread-structure-off .kread-structure-legend{display:none}.kread-real-practice.kread-structure-off .kread-role-tag{display:none}.kread-real-practice.kread-structure-off .kread-key{text-decoration:none!important;background:transparent!important;padding:0!important}
+@media(max-width:700px){.kread-real-head-row{align-items:flex-start;flex-wrap:wrap}.kread-structure-toggle{margin-left:0}.kread-structure-legend{padding:9px 14px 0}}
+</style><link id="s4-article-nav-css" rel="stylesheet" href="/assets/common/article-nav.css?v=20260928v1">
+<link id="s4-stdict-search-css" rel="stylesheet" href="/assets/common/stdict-search.css?v=20260927v1">
+</head>
+<body class="structure-off">
+<div id="s4-stdict-search" class="s4-dict-search" data-endpoint="/api/stdict" aria-label="표준국어대사전 검색">
+<form class="s4-dict-form" role="search" autocomplete="off">
+<span class="s4-dict-badge">사전</span>
+<label class="s4-dict-sr" for="s4-dict-input">표준국어대사전 검색어</label>
+<input id="s4-dict-input" class="s4-dict-input" type="search" inputmode="search" maxlength="80" placeholder="표준국어대사전" aria-label="표준국어대사전 검색">
+<button class="s4-dict-submit" type="submit" aria-label="사전 검색">⌕</button>
+</form>
+<div class="s4-dict-panel" hidden aria-live="polite"></div>
+</div>
+<nav id="fs-common-menu" class="fs-common-menu" data-sitejob-marker="GLOBAL_ARTICLE_NAV_V2" aria-label="개별 글 공통 메뉴"><div class="fsn-inner"><a class="fsn-exit" href="/learn/korean-reading/practice/">← 상위 지도</a><a class="fsn-brand" href="/">4TH SEASON</a><a class="fsn-domain" href="/learn/">LEARN</a><a class="fsn-domain" href="/world/">WORLD</a><a class="fsn-domain" href="/life/">LIFE</a><a class="fsn-domain insite" href="/insite/">In:Site</a><a class="fsn-series" href="/learn/korean-reading/practice/">practice</a><a class="fsn-map" href="/sitemap/">한눈에 보기</a></div></nav>
+<header class="topbar">
+<strong>문해력 국어</strong>
+<span class="series">의미망으로 읽는 글의 구조 · 16</span>
+</header>
+<div class="layout">
+<nav>
+<h2>CONTENTS</h2>
+<a href="#question">이번 장의 질문</a>
+<a href="#base">이론 베이스</a>
+<a href="#passage">두 지문 같은 순서로 읽기</a>
+<a href="#analysis">하위 구조 분석</a>
+<a href="#network">관계망 대조</a>
+<a href="#derive">상위 차이 도출</a>
+<a href="#judgment">수능 판단</a>
+<a href="#practice">독자 재구성 훈련</a>
+<a href="#summary">핵심 정리</a>
+<a href="#sources">출처</a>
+</nav>
+<main class="prose">
+<div class="breadcrumb">문해력 국어 › 의미망으로 읽는 글의 구조 › 16</div>
+<section class="hero">
+<div class="kicker">PART III · 문단과 글 전체를 설계도로 읽다</div>
+<h1>설명문과 논증문은 무엇이 다른가</h1>
+<div class="sub">설명문은 ‘대상이 어떻게 작동하는가’를, 논증문은 ‘어떤 명제가 왜 받아들여져야 하는가’를 중심으로 관계망이 달라진다</div>
+<div class="meta">
+<span>이론: EXPLANATION vs ARGUMENT</span>
+<span>수능 적용: 2025 수능 + 2017 수능</span>
+<span>읽기 난도: 거시→장르 비교</span>
+</div>
+</section>
+<section class="lead">
+<p>설명문과 논증문을 구분할 때 소재만 보면 자주 틀립니다. 철학 글이라고 언제나 논증문인 것도 아니고, 과학 글이라고 언제나 단순 설명문인 것도 아닙니다. 중요한 것은 <strong>문장들이 어떤 관계를 중심으로 조직되어 있는가</strong>입니다.</p>
+<p>이번 장에서는 기술 설명 지문인 확산 모델과 철학 논증 지문인 콰인 지문을 같은 순서로 읽습니다. 두 글 모두 개념 정의와 사례, 조건을 포함하지만, 확산 모델은 <strong>구성→과정→결과→응용</strong>이 중심이고, 콰인 지문은 <strong>기존 주장→반박 근거→대안→잔여 비판</strong>이 중심입니다. 이 차이가 설명 관계망과 논증 관계망을 가릅니다.</p>
+</section>
+<section aria-label="설명문과 논증문 비교" class="infographic">
+<h2 style="margin-top:0">한눈에 보는 이번 장</h2>
+<div class="flow">
+<span class="node">설명문</span><span class="arrow">→</span>
+<span class="node">대상·과정·원인·결과</span><span class="arrow">↔</span>
+<span class="node">논증문</span><span class="arrow">→</span>
+<span class="node">주장·근거·반박·대안</span>
+</div>
+<div class="note">둘 다 어려운 개념을 설명할 수 있습니다. 차이는 <strong>설명의 중심이 대상의 작동에 있는지, 명제의 정당화에 있는지</strong>입니다.</div>
+</section>
+<h2 id="question">이번 장의 질문</h2>
+<div class="question">
+<strong>‘노이즈가 더해지고 제거된다’는 문장과 ‘개별 가설은 독립적으로 검증될 수 없다’는 문장은 왜 다른 종류의 관계망을 만드는가?</strong>
+하나는 사건의 작동을 연결하고, 다른 하나는 명제 사이의 지지·공격 관계를 연결합니다.
+</div>
+<h2 id="base">이론 베이스: 문장에 묻는 질문이 다르다</h2>
+<div class="compare-grid">
+<div class="compare-card">
+<h3>설명문에서 묻는 질문</h3>
+<p>무엇으로 구성되는가?</p>
+<p>어떤 순서로 작동하는가?</p>
+<p>어떤 조건에서 결과가 달라지는가?</p>
+<p>앞 단계의 출력이 다음 단계에서 무엇이 되는가?</p>
+</div>
+<div class="compare-card">
+<h3>논증문에서 묻는 질문</h3>
+<p>누가 어떤 명제를 주장하는가?</p>
+<p>그 명제를 어떤 근거가 지지하는가?</p>
+<p>어떤 전제가 공격받는가?</p>
+<p>반박 뒤 어떤 대안 명제가 제시되는가?</p>
+</div>
+</div>
+<p>설명문에도 주장처럼 보이는 문장이 있고 논증문에도 정의·과정 설명이 들어갑니다. 따라서 한 문장만 보고 장르를 결정하지 않습니다. <strong>글 전체에서 가장 중요한 edge가 무엇인지</strong>를 봅니다.</p>
+<div class="example-section-head">
+<h2 id="passage">두 지문을 같은 순서로 읽기</h2>
+<button aria-pressed="false" id="toggle">구조 표시 켜기</button>
+<!-- KREAD_STRUCTURE_CONTROL_EXAMPLE_V1 -->
+</div>
+<div class="passage-wrap">
+<div class="passage-head"><strong>사례 A · 2025학년도 대학수학능력시험 — 확산 모델</strong></div>
+<div class="passage">
+<p>확산 모델은 노이즈 생성기, 이미지 연산기, 노이즈 예측기로 구성되고 순확산과 역확산의 순서로 작동한다. <mark class="principle">순확산에서는 원본 또는 이전 단계의 확산 이미지에 노이즈를 계속 더해 최종적으로 노이즈 이미지를 만든다.</mark> 이 과정에서 노이즈 예측기는 이미지에 포함된 노이즈를 예측하도록 학습한다.</p>
+<p><mark class="condition">역확산에서는 노이즈 이미지에서 예측한 노이즈를 제거해 이전 단계보다 원본에 가까운 이미지를 출력한다.</mark> 이 과정을 반복하면 이미지를 복원할 수 있고, 학습된 잠재 표현은 새로운 이미지 생성·변환에도 활용될 수 있다.</p>
+</div>
+<div class="source">출처: 한국교육과정평가원, 2025학년도 대학수학능력시험 국어 영역. 핵심 과정 관계를 요약.</div>
+</div>
+<div class="passage-wrap">
+<div class="passage-head"><strong>사례 B · 2017학년도 대학수학능력시험 — 콰인의 총체주의</strong></div>
+<div class="passage">
+<p>기존 견해는 과학적 가설에서 예측을 도출하고 경험으로 시험함으로써 개별 가설을 평가할 수 있다고 본다. <mark class="condition">콰인은 가설 하나만으로 예측을 도출할 수 없고, 기존 지식과 여러 조건이 함께 필요하다고 지적한다.</mark> 예측이 틀렸을 때 어느 요소가 원인인지 곧바로 특정할 수 없으므로, 그는 <mark class="principle">개별 가설이 아니라 전체 지식 체계가 경험적 시험의 대상</mark>이라고 본다.</p>
+<p>또한 기존 견해가 분석 명제와 종합 명제를 엄격히 구분하는 데 대해, 콰인은 그 구분을 설명하는 과정이 분석성 개념에 다시 의존하는 <mark class="example">순환</mark>을 문제 삼는다. 그는 지식을 중심부와 주변부로 나누되 서로 다른 종류로 단절시키지 않고, 원칙적으로 어느 부분도 수정될 수 있는 지식 체계를 제시한다.</p>
+</div>
+<div class="source">출처: 한국교육과정평가원, 2017학년도 대학수학능력시험 국어 영역. 핵심 논증 관계를 요약.</div>
+</div>
+<h2 id="analysis">하위 구조 분석: 같은 분석 순서를 적용하면 차이가 보인다</h2>
+<h3>1. 먼저 중심 대상을 찾는다</h3>
+<p>확산 모델 글의 중심 대상은 <strong>확산 모델이라는 기술 체계</strong>입니다. 문장들은 구성 요소와 처리 단계, 출력 변화를 설명합니다. 콰인 글의 중심 대상은 단순히 ‘콰인’이라는 인물이 아니라 <strong>과학 지식을 어떻게 검증하고 분류할 것인가라는 명제 문제</strong>입니다.</p>
+<h3>2. 중심 술어의 성격이 다르다</h3>
+<p>확산 모델에서는 ‘더한다, 출력한다, 예측한다, 제거한다, 복원한다’ 같은 <span class="explain-tag">PROCESS</span> 술어가 중심입니다. 반면 콰인 글에서는 ‘본다, 비판한다, 성립하지 않는다, 제안한다, 구분할 수 없다’ 같은 <span class="argue-tag">CLAIM/ATTACK</span> 술어가 중심입니다.</p>
+<h3>3. 정보가 이어지는 이유도 다르다</h3>
+<p>설명문에서는 앞 단계의 결과가 다음 단계의 입력이 되기 때문에 문장이 이어집니다. 순확산의 출력인 노이즈 이미지가 역확산의 출발점이 됩니다. 논증문에서는 앞 명제가 가진 문제 때문에 다음 명제가 등장합니다. 개별 검증의 전제가 흔들리기 때문에 총체주의라는 대안이 필요해집니다.</p>
+<h3>4. ‘근거’의 의미도 다르다</h3>
+<p>설명문에서 조건·수치·사례는 대상이 실제로 어떻게 작동하는지 더 정확하게 설명하기 위한 정보입니다. 논증문에서 사례와 논리 전개는 특정 주장을 정당화하거나 상대 전제를 공격하는 <strong>증거 역할</strong>을 합니다. 같은 사례라도 관계망에서 맡는 기능이 다릅니다.</p>
+<h3>5. 결론의 모양이 다르다</h3>
+<p>확산 모델의 결론은 처리 결과와 활용 가능성으로 나아갑니다. ‘이 방식으로 이미지를 복원·생성·변환할 수 있다’가 자연스럽습니다. 콰인 지문의 결론은 어떤 견해를 받아들일 이유와 남아 있는 비판 문제로 나아갑니다. 즉 결과가 아니라 <strong>명제의 지위</strong>가 바뀝니다.</p>
+<table class="diff-table">
+<thead><tr><th>분석 항목</th><th>설명문 · 확산 모델</th><th>논증문 · 콰인</th></tr></thead>
+<tbody>
+<tr><td>중심 질문</td><td>어떻게 작동하는가?</td><td>어떤 견해가 왜 성립하는가?</td></tr>
+<tr><td>핵심 노드</td><td>구성 요소·입력·출력·과정</td><td>주장·전제·근거·대안</td></tr>
+<tr><td>핵심 edge</td><td>SEQUENCE / CAUSE / RESULT</td><td>SUPPORT / ATTACK / REPLACE</td></tr>
+<tr><td>다음 문단 등장 이유</td><td>다음 단계·세부 원리·응용 설명</td><td>앞 주장 문제 제기·반박·대안 제시</td></tr>
+<tr><td>마지막 수렴점</td><td>작동 결과·응용</td><td>주장 평가·대안·잔여 비판</td></tr>
+</tbody>
+</table>
+<h2 id="network">관계망 대조: PROCESS와 ARGUMENT는 edge의 방향이 다르다</h2>
+<div class="network">
+<div class="network-row"><div class="network-node">원본 이미지</div><div class="network-rel">ADD NOISE</div><div class="network-node">확산 이미지</div></div>
+<div class="network-row"><div class="network-node">확산 이미지</div><div class="network-rel">BECOMES INPUT</div><div class="network-node">다음 단계</div></div>
+<div class="network-row"><div class="network-node">노이즈 예측·제거</div><div class="network-rel">PRODUCES</div><div class="network-node">복원 이미지</div></div>
+<div class="network-row"><div class="network-node">개별 가설 검증</div><div class="network-rel">ATTACKED BY</div><div class="network-node">복합 의존성</div></div>
+<div class="network-row"><div class="network-node">분석/종합 엄격 구분</div><div class="network-rel">ATTACKED BY</div><div class="network-node">순환 문제</div></div>
+<div class="network-row"><div class="network-node">기존 견해</div><div class="network-rel">REPLACED BY</div><div class="network-node">총체주의</div></div>
+</div>
+<div class="qa">
+<p><strong>DIRECT</strong> — 확산 모델에서 순확산·학습·역확산이 이어지는 과정과, 콰인 지문에서 기존 개별 검증 관점 및 분석/종합 구분이 비판되고 총체주의가 제시되는 내용은 각 평가원 지문에 직접 나타납니다.</p>
+<p><strong>INFERRED</strong> — 두 글을 각각 <strong>PROCESS 관계망</strong>과 <strong>CLAIM/ARGUMENT 관계망</strong>으로 압축하고 edge 종류를 비교한 것은 거시 독해를 위한 상위 분석입니다.</p>
+</div>
+<h2 id="derive">상위 차이 도출: 설명문은 ‘세계의 관계’, 논증문은 ‘명제의 관계’를 중심에 둔다</h2>
+<p>설명문은 대상·현상·과정이 실제로 어떤 관계를 맺는지 보여 주는 데 중심이 있습니다. 확산 모델에서 중요한 것은 누가 그 과정을 주장했는지가 아니라 노이즈가 어떤 순서로 추가·예측·제거되는지입니다.</p>
+<p>논증문은 명제가 서로 어떤 정당화 관계를 맺는지 보여 주는 데 중심이 있습니다. 콰인의 글에서는 ‘전체 지식 체계가 시험 대상이다’라는 대안이 왜 나오는지 이해하려면 기존 개별 검증의 전제가 어떻게 공격받는지 알아야 합니다.</p>
+<div class="derived">
+<div class="chips">
+<span class="chip topic">설명문</span><span>→</span>
+<span class="chip principle">대상 관계 복원</span><span>↔</span>
+<span class="chip condition">논증문</span><span>→</span>
+<span class="chip conclusion">명제 정당화 관계 복원</span>
+</div>
+<div class="note">도출 근거: <strong>정의·사례의 유무가 아니라, 글 전체의 핵심 edge가 PROCESS인지 SUPPORT/ATTACK인지 확인했습니다.</strong></div>
+</div>
+<h2 id="judgment">수능 판단: 장르를 틀리게 읽으면 선지의 평가 기준도 틀어진다</h2>
+<div class="judgment-grid">
+<div class="judgment-card"><b>설명을 주장 대립으로 오인</b><p>“순확산과 역확산은 서로 대립하는 두 견해다.” → 두 과정은 같은 모델 안에서 순차적으로 작동하는 단계입니다.</p></div>
+<div class="judgment-card"><b>논증을 과정 설명으로 오인</b><p>“총체주의는 기존 개별 검증 다음에 시간적으로 발생하는 단계다.” → 시간 순서가 아니라 기존 견해를 비판하고 대체하는 논증 관계입니다.</p></div>
+<div class="judgment-card"><b>사례 기능 혼동</b><p>설명문 사례는 작동 원리를 구체화하고, 논증문 사례는 주장의 근거나 반례가 될 수 있습니다. ‘예시’라는 표면 형식만으로 기능을 같게 보면 안 됩니다.</p></div>
+<div class="judgment-card"><b>판단 질문</b><p>‘이 문장을 지우면 과정 연결이 끊기는가, 아니면 주장 정당화가 약해지는가?’를 물으면 관계망의 종류를 구분하는 데 도움이 됩니다.</p></div>
+</div>
+<h2 id="practice">독자 재구성 훈련</h2>
+<div class="practice">
+<strong>문제 1.</strong> 다음 두 짧은 글을 PROCESS와 ARGUMENT로 구분하세요.
+<ol>
+<li>A: 비가 오면 빗물이 지붕의 홈통을 따라 저장 탱크로 이동한다. 필터를 거친 물은 조경용수로 사용된다.</li>
+<li>B: 빗물 저장 시설은 도시의 물 부족 문제 해결에 필요하다. 강수량이 많은 시기에 물을 저장하면 상수도 사용량을 줄일 수 있기 때문이다.</li>
+</ol>
+<strong>문제 2.</strong> 두 글 모두 ‘빗물 저장’을 다루는데 장르 판단이 다른 이유를 관계망으로 설명하세요.
+<details>
+<summary>정답·해설 보기</summary>
+<p>A는 <strong>비→이동→저장→여과→사용</strong>의 처리 순서를 설명하므로 PROCESS 관계망입니다. B는 ‘시설이 필요하다’는 주장을 세우고 ‘상수도 사용량 감소’라는 이유가 그 주장을 SUPPORT하므로 ARGUMENT 관계망입니다. 소재가 같아도 핵심 edge가 다르면 전체 구조가 달라집니다.</p>
+</details>
+</div>
+<h2 id="summary">핵심 정리</h2>
+<div class="takeaway">
+<strong>오늘의 읽기 규칙</strong>
+설명문과 논증문은 어려운 개념의 유무로 나누지 않는다. 설명문은 대상의 구성·과정·원인·결과를 연결하는 PROCESS 관계망이 중심이고, 논증문은 주장·근거·반박·대안을 연결하는 SUPPORT/ATTACK 관계망이 중심이다. 글 전체에서 어떤 edge가 가장 많은 문단을 조직하는지 확인한다.
+</div>
+<p>다음 글에서는 장르를 넘어 긴 지문에서 세부를 무작정 삭제하지 않고, <strong>선지 판단에 필요한 핵심 노드와 관계를 보존하며 압축하는 법</strong>으로 넘어갑니다.</p>
+<section class="sources" id="sources">
+<strong>출처와 분석 기준</strong>
+<ul>
+<li>한국교육과정평가원, 2025학년도 대학수학능력시험 국어 영역 — 확산 모델의 순확산·학습·역확산·응용 관련 독서 지문.</li>
+<li>한국교육과정평가원, 2017학년도 대학수학능력시험 국어 영역 — 논리실증주의자·포퍼와 콰인의 총체주의 관련 독서 지문.</li>
+</ul>
+<div class="note">PROCESS / SUPPORT / ATTACK / REPLACE는 평가원 공식 장르 분류명이 아니라, 글 전체를 조직하는 핵심 관계의 차이를 독해용으로 표시한 교육용 edge입니다.</div>
+</section>
+<div class="nav-next">
+<a href="/whole-text-structure-map"><small>← 이전 글</small><strong>15. 글 전체는 어떤 설계도를 가지는가</strong></a>
+<a href="/compress-long-passages"><small>다음 글 →</small><strong>17. 긴 수능 지문을 의미망으로 압축하는 법</strong></a>
+</div>
+<section class="kread-appendix" id="full-passage-appendix">
+<h2>부록 · 실지문으로 한 번 더 연습하기</h2>
+<p class="kread-appendix-intro">아래 두 지문은 요약문이 아니라 평가원 문제지의 해당 문항군에 제시된 <strong>지문 전체 텍스트</strong>입니다. 먼저 원문을 끝까지 읽고, 이 장에서 배운 읽기 방법만 적용해 보세요.</p>
+<article aria-label="부록 실지문 연습 1" class="kread-real-practice kread-structure-off" data-kread-mark-count="5" data-kread-structure="CH16-P1">
+<div class="kread-real-head"><div class="kread-real-head-row"><div class="kread-real-head-copy"><strong>실지문 연습 1</strong><small>2022학년도 6월 모의평가 국어 영역 · Q10~13 공통 지문</small></div><button aria-pressed="false" class="kread-structure-toggle" type="button">구조 표시 켜기</button></div></div><div aria-label="구조 색상 범례" class="kread-structure-legend"><span class="r1">설명</span><span class="r2">주장</span><span class="r3">근거</span><span class="r4">결론</span></div>
+<div class="kread-real-text">
+<p>1764년에 발간된 체사레 베카리아의 『범죄와 형벌』은 커다란 반향을 일으켰다. 형벌에 관한 논리 정연하고 새로운 주장들에 유럽의 지식 사회가 매료된 것이다. <span class="kread-role-tag r1">설명</span><span class="kread-key r1" data-kread-label="설명">자유와 행복을 추구하는 이성적인 인간을 상정하는 당시 계몽주의 사조에 베카리아는 충실히 호응하여, 이익을 저울질할 줄 알고 그에 따라 행동하는 존재로서 인간을 전제하였다.</span> 사람은 대가 없이 공익만을 위하여 자유를 내어놓지는 않는다. 끊임없는 전쟁과 같은 상태에서 벗어나기 위하여 자유의 일부를 떼어 주고 나머지 자유의 몫을 평온하게 ⓐ누리기로 합의한 것이다. 저마다 할애한 자유의 총합이 주권을 구성하고, 주권자가 이를 위탁받아 관리한다. 따라서 사회의 형성과 지속을 위한 조건이라 할 법은 저마다의 행복을 증진시킬 때 가장 잘 준수되며, 전체 복리를 위해 법 위반자에게 설정된 것이 형벌이다. 이런 논증으로 베카리아는 형벌권의 행사는 양도의 범위를 벗어날 수 없다는 출발점을 세웠다.</p>
+<p>베카리아가 볼 때, 형벌은 범죄가 일으킨 결과를 되돌려 놓을 수 없다. 또한 인간을 괴롭히는 것 자체가 그 목적인 것도 아니다. <span class="kread-role-tag r2">주장</span><span class="kread-key r2" data-kread-label="주장">형벌의 목적은 오로지 범죄자가 또다시 피해를 끼치지 못하도록 억제하고, 다른 사람들이 그 같은 행위를 하지 못하 도록 예방하는 데 있을 뿐이다.</span> 이는 범죄로 얻을 이득, 곧 공익이 입게 되는 그만큼의 손실보다 형벌이 가하는 손해가 조금이라도 크기만 하면 달성된다. 그리고 이러한 손익 관계를 누구나 알 수 있도록 처벌 체계는 명확히 성문법으로 규정되 어야 하고, 그 집행의 확실성도 갖추어져야 한다. 결국 범죄를 ⓑ가로막는 방벽으로 형벌을 바라보는 것이다. 이 ㉠울타리의 높이는 살인인지 절도인지 등에 따라 달리해야 한다. 공익을 훼손한 정도에 비례해야 하는 것이다. 그것을 넘어서는 처벌은 폭압이며 불필요하다. 베카리아는 말한다. 상이한 피해를 일으 키는 두 범죄에 동일한 형벌을 적용한다면 더 무거운 죄에 대한 억지력이 상실되지 않겠는가.</p>
+<p><span class="kread-role-tag r3">근거</span><span class="kread-key r3" data-kread-label="근거">그는 인간이 감각적인 존재라는 사실에 맞추어 제도가 운용될 것을 역설한다.</span> 가장 잔혹한 형벌도 계속 시행되다 보면 사회 일반은 그에 ⓒ무디어져 마침내 그런 것을 봐도 옥살이에 대한 공포 이상을 느끼지 못한다. <span class="kread-role-tag r3">근거</span><span class="kread-key r3" data-kread-label="근거">인간의 정신에 ⓓ크나큰 효과를 끼치는 것은 형벌의 강도가 아니라 지속이다.</span> 죽는 장면의 목격은 무시무시한 경험이지만 그 기억은 일시적이고, 자유를 박탈당한 인간이 속죄하는 고통의 모습을 오랫동안 대하는 것이 더욱 강력한 억제 효과를 갖는다는 주장이다. 더욱 중요한 것을 지키기 위해 희생한 자유에는 무엇보다도 값진 생명이 포함될 수 없다고도 말한다. 이처럼 베카리아는 잔혹한 형벌을 반대하여 휴머니스트로, 최대 다수의 최대 행복을 말하여 공리 주의자로, 자유로운 인간들 사이의 합의를 바탕으로 논의를 전개 하여 사회 계약론자로 이해된다. <span class="kread-role-tag r4">결론</span><span class="kread-key r4" data-kread-label="결론">형법학에서도 형벌로 되갚아 준다는 응보주의를 탈피하여 장래의 범죄 발생을 방지한다는 일반 예방주의로 나아가는 토대를 ⓔ세웠다는 평가를 받는다.</span></p>
+</div>
+<div class="kread-real-task">
+<b>이 장의 방식으로 다시 읽기</b>
+<p>각 문단이 대상을 설명하는지, 어떤 주장을 받아들이도록 논증하는지 구분하고 그 근거를 문장에서 찾아보세요.</p>
+<p class="kread-r3-hint">구조 표시를 켜면 문단 전체가 아니라, 이 장의 원리를 판별하는 핵심 문장·핵심 절에만 색상 밑줄이 표시됩니다.</p></div>
+<div class="kread-real-source">출처: 한국교육과정평가원 2022학년도 6월 모의평가 국어 영역 문제지. 위에는 해당 문항군의 지문 전체 텍스트를 제시했습니다.</div>
+</article>
+<article aria-label="부록 실지문 연습 2" class="kread-real-practice kread-structure-off" data-kread-mark-count="5" data-kread-structure="CH16-P2">
+<div class="kread-real-head"><div class="kread-real-head-row"><div class="kread-real-head-copy"><strong>실지문 연습 2</strong><small>2024학년도 6월 모의평가 국어 영역 · Q4~7 공통 지문</small></div><button aria-pressed="false" class="kread-structure-toggle" type="button">구조 표시 켜기</button></div></div><div aria-label="구조 색상 범례" class="kread-structure-legend"><span class="r1">설명</span><span class="r2">주장</span><span class="r3">근거</span><span class="r4">결론</span></div>
+<div class="kread-real-text">
+<p><span class="kread-role-tag r1">설명</span><span class="kread-key r1" data-kread-label="설명">공포 소구는 그 메시지에 담긴 권고를 따르지 않을 때의 해로운 결과를 강조하여 수용자를 설득하는 것으로, 1950년대 초부터 설득 전략 연구자들의 연구 대상이 되었다.</span> 초기 연구를 대표하는 재니스는 기존 연구에서 다루어지지 않았던 공포 소구의 설득 효과에 주목하였다. 그는 수용자에게 공포 소구를 세 가지 수준으로 달리 제시하는 실험을 한 결과, 중간 수준의 공포 소구가 가장 큰 설득 효과를 보인다는 것을 발견하였다.</p>
+<p><span class="kread-role-tag r2">주장</span><span class="kread-key r2" data-kread-label="주장">공포 소구 연구를 진척시킨 레벤달은 재니스의 연구가 인간의 감정적 측면에만 ㉠치우쳤다고 비판하며, 공포 소구의 효과는 수용자의 감정적 반응만이 아니라 인지적 반응과도 관련된다고 하였다.</span> 그는 감정적 반응을 ‘공포 통제 반응’, 인지적 반응을 ‘위험 통제 반응’이라 ㉡불렀다. 그리고 후자가 작동하면 수용 자들은 공포 소구의 권고를 따르게 되지만, 전자가 작동하면 공포 소구로 인한 두려움의 감정을 통제하기 위해 오히려 공포 소구에 담긴 위험을 무시하려는 반응을 보이게 된다고 하였다.</p>
+<p><span class="kread-role-tag r3">근거</span><span class="kread-key r3" data-kread-label="근거">이러한 선행 연구들을 종합한 위티는 우선 공포 소구의 설득 효과를 좌우하는 두 요인으로 ‘위협’과 ‘효능감’을 설정하였다.</span> 수용자가 공포 소구에 담긴 위험을 자신이 ㉢겪을 수 있는 것이고 그 위험의 정도가 크다고 느끼면, 그 공포 소구는 위협의 수준이 높다. 그리고 공포 소구에 담긴 권고를 이행하면 자신의 위험을 예방할 수 있고 자신에게 그 권고를 이행할 능력이 있다고 느끼면, 효능감의 수준이 높다. 한 동호회에서 회원들 에게 ‘모임에 꼭 참석해 주세요. 불참 시 회원 자격이 사라집 니다.’라는 안내문을 ㉣보냈다고 하자. 회원 자격이 사라진다는 것은 그 동호회 활동에 강한 애착을 가지고 있는 사람에게는 높은 수준의 위협이 된다. 그리고 그가 동호회 모임에 참석하는 일이 어렵지 않다고 느낄 때, 안내문의 권고는 그에게 높은 수준의 효능감을 주게 된다.</p>
+<p><span class="kread-role-tag r4">결론</span><span class="kread-key r4" data-kread-label="결론">위티는 이 두 요인을 레벤달이 말한 두 가지 통제 반응과 관련지어 다음과 같은 결론을 도출하였다.</span> <span class="kread-role-tag r4">결론</span><span class="kread-key r4" data-kread-label="결론">위협과 효능감의 수준이 모두 높을 때에는 위험 통제 반응이 작동하고, 위협의 수준은 높지만 효능감의 수준이 낮을 때에는 공포 통제 반응이 작동한다.</span> 그러나 위협의 수준이 낮으면, 수용자는 그 위협이 자신에게 아무 영향을 ㉤주지 않는다고 느껴 효능감의 수준에 관계없이 공포 소구에 대한 반응이 없게 된다. 이렇게 정리된 결론은 그간의 공포 소구 이론을 통합한 결과라는 점에서 후속 연구의 중요한 디딤돌이 되었다.</p>
+</div>
+<div class="kread-real-task">
+<b>이 장의 방식으로 다시 읽기</b>
+<p>각 문단이 대상을 설명하는지, 어떤 주장을 받아들이도록 논증하는지 구분하고 그 근거를 문장에서 찾아보세요.</p>
+<p class="kread-r3-hint">구조 표시를 켜면 문단 전체가 아니라, 이 장의 원리를 판별하는 핵심 문장·핵심 절에만 색상 밑줄이 표시됩니다.</p></div>
+<div class="kread-real-source">출처: 한국교육과정평가원 2024학년도 6월 모의평가 국어 영역 문제지. 위에는 해당 문항군의 지문 전체 텍스트를 제시했습니다.</div>
+</article>
+ KREAD_APPENDIX_FULLPASSAGES_R5_CH16 
+</section><!-- KREAD_PRACTICE_CH16_MASTER_V1 -->
+</main>
+</div>
+<script>
+const btn=document.getElementById('toggle');
+btn.addEventListener('click',()=>{
+ document.body.classList.toggle('structure-off');
+ const off=document.body.classList.contains('structure-off');
+ btn.textContent=off?'구조 표시 켜기':'구조 표시 끄기';
+ btn.setAttribute('aria-pressed',String(!off));
+});
+</script>
+<script id="kread-fullpassage-toggle-js-r5">
+document.querySelectorAll('.kread-real-practice').forEach((card)=>{
+  const btn=card.querySelector('.kread-structure-toggle'); if(!btn) return;
+  card.classList.add('kread-structure-off'); btn.textContent='구조 표시 켜기'; btn.setAttribute('aria-pressed','false');
+  btn.addEventListener('click',()=>{const off=card.classList.toggle('kread-structure-off'); btn.textContent=off?'구조 표시 켜기':'구조 표시 끄기'; btn.setAttribute('aria-pressed',String(!off));});
+});
+</script><script id="s4-stdict-search-js" src="/assets/common/stdict-search.js?v=20260927v1" defer></script>
+</body>
+</html>

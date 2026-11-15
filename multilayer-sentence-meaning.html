@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>여러 층위를 합치면 문장 의미망이 된다 | 문해력 국어: 의미망으로 읽는 글의 구조</title>
+<meta content="어휘의미·구문·논증·화자의 태도를 한꺼번에 맞물려 읽는 다층위 독해를 익히고, 2025학년도 6월 모의평가 에이어·행크스 지문에 적용한다." name="description"/>
+<link href="https://4th-season.com/multilayer-sentence-meaning" rel="canonical"/>
+<meta content="index,follow" name="robots"/>
+<meta content="article" property="og:type"/>
+<meta content="여러 층위를 합치면 문장 의미망이 된다 | 문해력 국어" property="og:title"/>
+<meta content="도덕 문장의 의미, 조건문의 구조, 전건 긍정식의 타당성, 화자의 태도를 하나의 의미망으로 통합하는 읽기." property="og:description"/>
+<meta content="https://4th-season.com/multilayer-sentence-meaning" property="og:url"/>
+<style>
+:root{
+  --ink:#172033;--muted:#667085;--paper:#f4f7fb;--card:#fff;--line:#d9e2ec;
+  --navy:#183b56;--blue:#2563eb;--bluebg:#eaf2ff;
+  --teal:#0f766e;--tealbg:#e6f6f3;--green:#15803d;--greenbg:#ebf9ef;
+  --yellow:#a16207;--yellowbg:#fff7d6;--orange:#c2410c;--orangebg:#fff0e8;
+  --rose:#be123c;--rosebg:#fff0f3;--red:#b91c1c;--redbg:#fdecec;
+  --purple:#7e22ce;--purplebg:#f5ecff;--cyan:#0e7490;--cyanbg:#e9f8fb;
+  --shadow:0 10px 30px rgba(15,23,42,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:system-ui,-apple-system,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  line-height:1.8;word-break:keep-all;overflow-wrap:break-word;
+}
+a{color:inherit}
+.topbar{
+  position:sticky;top:0;z-index:20;background:rgba(24,59,86,.96);color:#fff;
+  padding:10px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 10px #0002
+}
+.topbar strong{font-size:14px}
+.topbar .series{font-size:12px;opacity:.78}
+
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1320px;margin:auto}
+nav{
+  position:sticky;top:48px;height:calc(100vh - 48px);overflow:auto;padding:24px 16px;
+  border-right:1px solid var(--line);background:#eef3f7
+}
+nav h2{font-size:12px;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
+nav a{display:block;text-decoration:none;padding:7px 9px;border-radius:8px;font-size:13px;color:#475467}
+nav a:hover{background:#fff}
+main{max-width:900px;padding:46px clamp(22px,5vw,64px) 100px}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:18px}
+.hero{
+  background:linear-gradient(135deg,#17324d,#274c77);color:white;border-radius:22px;padding:30px 30px 28px;
+  box-shadow:var(--shadow);margin-bottom:24px
+}
+.hero .kicker{font-size:12px;font-weight:900;letter-spacing:.08em;opacity:.82}
+.hero h1{font-size:clamp(2rem,4vw,3.1rem);line-height:1.18;margin:.25em 0 .35em}
+.hero .sub{font-size:1.06rem;line-height:1.7;max-width:720px;opacity:.92}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero .meta span{background:#ffffff20;border:1px solid #ffffff36;padding:5px 9px;border-radius:999px;font-size:12px}
+.prose{font-size:1.02rem}
+.prose p{max-width:72ch;margin:.8em 0;text-indent:1em}
+.prose h2,.prose h3,.prose .box+p{ text-indent:0}
+.prose h2{font-size:1.65rem;line-height:1.35;margin:2.1em 0 .7em;color:var(--navy)}
+.example-section-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:2.1em 0 .7em}
+.example-section-head h2{margin:0!important;flex:1 1 auto}
+.example-section-head #toggle{flex:0 0 auto;border:1px solid #cbd5e1;border-radius:999px;padding:7px 11px;background:#fff;color:var(--navy);font:inherit;font-size:.82rem;font-weight:800;line-height:1.25;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+.example-section-head #toggle:hover{background:#eef4fa}
+@media(max-width:820px){.example-section-head{align-items:flex-start;flex-wrap:wrap;margin:1.8em 0 .7em}.example-section-head #toggle{margin-left:0}}
+
+.prose h3{font-size:1.15rem;color:#274c77;margin:1.6em 0 .55em}
+.lead{
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);
+  margin:20px 0 28px
+}
+.lead p:first-child{margin-top:0;text-indent:0}
+.question{
+  margin:20px 0;padding:17px 18px;background:#fff7ed;border-left:6px solid #ea580c;border-radius:12px
+}
+.question strong{display:block;color:#9a3412;margin-bottom:4px}
+.infographic{
+  margin:22px 0;padding:20px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)
+}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flow .node{padding:9px 12px;border-radius:10px;background:#eef4fa;border:1px solid #d2dce7;font-weight:800;font-size:.9rem}
+.flow .arrow{color:#64748b;font-weight:900}
+.note{
+  margin:14px 0;padding:12px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;
+  color:#475467;font-size:.9rem
+}
+.theory-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.theory-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.theory-card b{display:block;color:var(--navy);margin-bottom:4px}
+.theory-card p{font-size:.92rem;margin:0;text-indent:0}
+.passage-wrap{
+  margin:24px 0;background:#fff;border:1px solid #d8dee9;border-radius:16px;overflow:hidden;box-shadow:var(--shadow)
+}
+.passage-head{padding:14px 16px;background:#f8fafc;border-bottom:1px solid #e2e8f0}
+.passage-head strong{color:var(--navy)}
+.passage{
+  padding:22px 24px;font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:1.02rem;line-height:2.05
+}
+.passage p{margin:.85em 0;text-indent:1em;max-width:none}
+.passage p:first-child{text-indent:1em}
+.source{padding:11px 16px;border-top:1px solid #e2e8f0;background:#fbfcfe;color:#667085;font-size:.82rem}
+mark{
+  color:inherit;padding:.04em .08em;border-radius:3px;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone
+}
+mark.topic{background:var(--bluebg);text-decoration:underline 3px var(--blue);text-underline-offset:3px}
+mark.definition{background:var(--tealbg);text-decoration:underline 3px var(--teal);text-underline-offset:3px}
+mark.principle{background:var(--greenbg);text-decoration:underline 3px var(--green);text-underline-offset:3px}
+mark.example{background:var(--yellowbg);text-decoration:underline 3px var(--yellow);text-underline-offset:3px}
+mark.condition{background:var(--orangebg);text-decoration:underline 3px var(--orange);text-underline-offset:3px}
+mark.exception{background:var(--rosebg);text-decoration:underline 3px var(--rose);text-underline-offset:3px}
+mark.rebuttal{background:var(--redbg);text-decoration:underline 3px var(--red);text-underline-offset:3px}
+mark.compare{background:var(--purplebg);text-decoration:underline 3px var(--purple);text-underline-offset:3px}
+mark.apply{background:var(--cyanbg);text-decoration:underline 3px var(--cyan);text-underline-offset:3px}
+mark.conclusion{background:#e8eef8;text-decoration:underline 3px var(--navy);text-underline-offset:3px}
+body.structure-off mark{background:transparent!important;text-decoration-color:transparent!important}
+.legend{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0}
+.legend span{padding:5px 9px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid #d8dee9;background:#fff}
+.legend .topic{border-bottom:3px solid var(--blue)}
+.legend .definition{border-bottom:3px solid var(--teal)}
+.legend .principle{border-bottom:3px solid var(--green)}
+.legend .example{border-bottom:3px solid var(--yellow)}
+.legend .condition{border-bottom:3px solid var(--orange)}
+.legend .conclusion{border-bottom:3px solid var(--navy)}
+.network{
+  margin:18px 0;padding:22px;background:#fff;border:1px solid var(--line);border-radius:16px
+}
+.network-row{display:grid;grid-template-columns:1fr 70px 1fr;gap:8px;align-items:center;margin:10px 0}
+.network-node{padding:11px;border-radius:10px;background:#eef4fa;border:1px solid #ccd8e6;text-align:center;font-weight:800}
+.network-rel{text-align:center;color:#475467;font-size:.78rem;font-weight:900}
+.derived{
+  margin:18px 0;padding:18px;border-radius:14px;background:#fff;border:1px solid var(--line)
+}
+.derived .chips{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.chip{padding:7px 10px;border-radius:999px;font-weight:900;font-size:.82rem}
+.chip.topic{background:var(--bluebg);color:#1d4ed8}.chip.principle{background:var(--greenbg);color:#166534}
+.chip.example{background:var(--yellowbg);color:#854d0e}.chip.condition{background:var(--orangebg);color:#9a3412}
+.chip.conclusion{background:#e8eef8;color:var(--navy)}
+.qa{
+  margin:20px 0;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:16px 18px
+}
+.qa p{margin:.35em 0;text-indent:0}
+.practice{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0}
+.practice ol{padding-left:1.4rem}.practice li{margin:.55em 0}
+.practice details{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;margin-top:12px}
+.practice summary{cursor:pointer;font-weight:900;color:var(--navy)}
+.takeaway{margin:26px 0;background:var(--navy);color:#fff;border-radius:18px;padding:22px}
+.takeaway strong{display:block;font-size:1.05rem;margin-bottom:7px}
+.sources{font-size:.88rem;color:#475467;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.sources ul{margin:.5em 0;padding-left:1.2rem}
+.nav-next{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.nav-next a{text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.nav-next small{display:block;color:#667085}
+@media(max-width:820px){
+  .layout{display:block}nav{display:none}main{padding:28px 16px 70px}
+  .theory-grid{grid-template-columns:1fr}.network-row{grid-template-columns:1fr}
+  .network-rel:before{content:"↓ ";}.nav-next{grid-template-columns:1fr}.hero{padding:24px 20px}
+}
+@media print{
+  nav,.topbar{display:none}.layout{display:block}main{max-width:none;padding:0}
+  .hero,.lead,.infographic,.passage-wrap,.network,.derived,.practice,.sources{box-shadow:none}
+}
+
+.judgment-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.judgment-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px}
+.judgment-card b{display:block;color:var(--navy);margin-bottom:5px}
+.judgment-card p{margin:.25em 0;text-indent:0;font-size:.92rem}
+.layer-stack{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0}
+.layer{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px;text-align:center}
+.layer b{display:block;color:var(--navy);margin-bottom:5px}
+.layer span{font-size:.84rem;color:#475467}
+@media(max-width:820px){.judgment-grid,.layer-stack{grid-template-columns:1fr}}
+</style>
+<style id="kread-global-nav-scope-fix">
+/* KREAD_NAV_SCOPE_FIX_V1: protect global menu from article-local nav{} rules */
+#fs-common-menu{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important;border-right:0!important;margin:0!important;padding:0!important;width:100%!important}
+@media(max-width:820px){#fs-common-menu{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important}}
+</style>
+<style id="kread-fullpassage-appendix-style-r1">
+/* KREAD_FULLPASSAGE_APPENDIX_STYLE_R1 — append-only */
+.kread-appendix{margin:64px 0 10px;padding-top:30px;border-top:3px solid var(--navy)}
+.kread-appendix>h2{margin:.1em 0 .35em!important}
+.kread-appendix-intro{margin:0 0 22px!important;text-indent:0!important;color:#475467}
+.kread-real-practice{margin:26px 0 34px;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.kread-real-head{padding:15px 18px;background:#eef4fa;border-bottom:1px solid var(--line)}
+.kread-real-head strong{display:block;color:var(--navy);font-size:1rem}
+.kread-real-head small{display:block;margin-top:3px;color:#667085}
+.kread-real-text{padding:22px 24px;font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:1.01rem;line-height:2.02}
+.kread-real-text p{max-width:none!important;margin:.9em 0!important;text-indent:1em!important}
+.kread-real-text p:first-child{text-indent:1em!important}
+.kread-real-task{margin:0 18px 18px;padding:15px 16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px}
+.kread-real-task b{display:block;color:var(--navy);margin-bottom:5px}
+.kread-real-task p{margin:.25em 0!important;text-indent:0!important;font-family:inherit}
+.kread-real-source{padding:11px 18px;border-top:1px solid #e2e8f0;background:#fbfcfe;color:#667085;font-size:.82rem}
+@media(max-width:820px){.kread-appendix{margin-top:48px}.kread-real-text{padding:18px 16px}.kread-real-task{margin:0 12px 14px}}
+</style>
+<style id="kread-fullpassage-toggle-style-r5">
+/* KREAD_FULLPASSAGE_TOGGLE_R4 — independent sentence underlines; avoids global body.structure-off mark reset */
+.kread-real-head-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.kread-real-head-copy{min-width:0}
+.kread-structure-toggle{flex:0 0 auto;border:1px solid #cbd5e1;border-radius:999px;padding:7px 11px;background:#fff;color:var(--navy,#183b56);font:inherit;font-size:.82rem;font-weight:800;line-height:1.25;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+.kread-structure-toggle:hover{background:#f8fafc}
+.kread-structure-legend{display:flex;flex-wrap:wrap;gap:7px;padding:10px 18px 0;background:#fff}
+.kread-structure-legend span{padding:4px 8px;border-radius:999px;font-size:.76rem;font-weight:800;border:1px solid transparent}
+.kread-structure-legend .r1{background:#eaf2ff;color:#1d4ed8;border-color:#bfdbfe}.kread-structure-legend .r2{background:#e6f6f3;color:#0f766e;border-color:#99f6e4}.kread-structure-legend .r3{background:#fff0e8;color:#c2410c;border-color:#fed7aa}.kread-structure-legend .r4{background:#f5ecff;color:#7e22ce;border-color:#e9d5ff}
+.kread-real-text p{position:relative}
+.kread-key{color:inherit!important;background:transparent!important;padding:0!important;border-radius:0!important;-webkit-box-decoration-break:clone;box-decoration-break:clone;text-decoration-line:underline!important;text-decoration-style:solid!important;text-decoration-thickness:3px!important;text-underline-offset:4px!important;text-decoration-skip-ink:none!important}
+.kread-key.r1{text-decoration-color:#2563eb!important}.kread-key.r2{text-decoration-color:#0f766e!important}.kread-key.r3{text-decoration-color:#ea580c!important}.kread-key.r4{text-decoration-color:#7e22ce!important}
+.kread-role-tag{display:inline-block;margin:0 .35em .1em 0;padding:.08em .38em;border-radius:999px;font-family:system-ui,-apple-system,"Noto Sans KR","Malgun Gothic",sans-serif;font-size:.68rem;line-height:1.45;font-weight:900;vertical-align:.08em;white-space:nowrap}
+.kread-role-tag.r1{background:#dbeafe;color:#1d4ed8}.kread-role-tag.r2{background:#ccfbf1;color:#0f766e}.kread-role-tag.r3{background:#ffedd5;color:#c2410c}.kread-role-tag.r4{background:#f3e8ff;color:#7e22ce}
+.kread-real-practice.kread-structure-off .kread-structure-legend{display:none}.kread-real-practice.kread-structure-off .kread-role-tag{display:none}.kread-real-practice.kread-structure-off .kread-key{text-decoration:none!important;background:transparent!important;padding:0!important}
+@media(max-width:700px){.kread-real-head-row{align-items:flex-start;flex-wrap:wrap}.kread-structure-toggle{margin-left:0}.kread-structure-legend{padding:9px 14px 0}}
+</style><link id="s4-article-nav-css" rel="stylesheet" href="/assets/common/article-nav.css?v=20260928v1">
+<link id="s4-stdict-search-css" rel="stylesheet" href="/assets/common/stdict-search.css?v=20260927v1">
+</head>
+<body class="structure-off">
+<div id="s4-stdict-search" class="s4-dict-search" data-endpoint="/api/stdict" aria-label="표준국어대사전 검색">
+<form class="s4-dict-form" role="search" autocomplete="off">
+<span class="s4-dict-badge">사전</span>
+<label class="s4-dict-sr" for="s4-dict-input">표준국어대사전 검색어</label>
+<input id="s4-dict-input" class="s4-dict-input" type="search" inputmode="search" maxlength="80" placeholder="표준국어대사전" aria-label="표준국어대사전 검색">
+<button class="s4-dict-submit" type="submit" aria-label="사전 검색">⌕</button>
+</form>
+<div class="s4-dict-panel" hidden aria-live="polite"></div>
+</div>
+<nav id="fs-common-menu" class="fs-common-menu" data-sitejob-marker="GLOBAL_ARTICLE_NAV_V2" aria-label="개별 글 공통 메뉴"><div class="fsn-inner"><a class="fsn-exit" href="/learn/korean-reading/practice/">← 상위 지도</a><a class="fsn-brand" href="/">4TH SEASON</a><a class="fsn-domain" href="/learn/">LEARN</a><a class="fsn-domain" href="/world/">WORLD</a><a class="fsn-domain" href="/life/">LIFE</a><a class="fsn-domain insite" href="/insite/">In:Site</a><a class="fsn-series" href="/learn/korean-reading/practice/">practice</a><a class="fsn-map" href="/sitemap/">한눈에 보기</a></div></nav>
+<header class="topbar">
+<strong>문해력 국어</strong>
+<span class="series">의미망으로 읽는 글의 구조 · 06</span>
+</header>
+<div class="layout">
+<nav>
+<h2>CONTENTS</h2>
+<a href="#question">이번 장의 질문</a>
+<a href="#base">이론 베이스</a>
+<a href="#passage">실지문 읽기</a>
+<a href="#analysis">하위 구조 분석</a>
+<a href="#network">의미망 시각화</a>
+<a href="#derive">상위 전개 기능 도출</a>
+<a href="#judgment">수능 판단</a>
+<a href="#practice">독자 재구성 훈련</a>
+<a href="#summary">핵심 정리</a>
+<a href="#sources">출처</a>
+</nav>
+<main class="prose">
+<div class="breadcrumb">문해력 국어 › 의미망으로 읽는 글의 구조 › 06</div>
+<section class="hero">
+<div class="kicker">PART I · 의미망의 재료를 만들다</div>
+<h1>여러 층위를 합치면 문장 의미망이 된다</h1>
+<div class="sub">단어 뜻·문장 구조·논증 관계·화자의 태도를 따로 읽지 않고 하나의 의미망으로 통합하는 법</div>
+<div class="meta">
+<span>이론: 다층위 통합</span>
+<span>수능 적용: 2025학년도 6월 모의평가</span>
+<span>읽기 난도: 적용→통합</span>
+</div>
+</section>
+<section class="lead">
+<p>앞 장들에서는 단어의 뜻, 문장의 부착 관계, 사건 구조, 생략 복원을 따로 살펴봤습니다. 그러나 실제 수능 지문에서는 이 층위들이 한 문장 안에서 동시에 움직입니다. 어떤 단어의 의미를 잘못 잡으면 조건문의 구조가 흔들리고, 조건문의 구조를 놓치면 논증의 타당성 판단도 달라집니다.</p>
+<p>이 글에서는 에이어와 행크스를 다룬 평가원 지문을 통해 <strong>어휘의미 → 구문 → 명제 관계 → 논증 → 화자의 태도</strong>를 한꺼번에 맞추는 법을 익힙니다. 핵심은 한 층위의 판단이 다른 층위와 모순되지 않는지 계속 교차 확인하는 것입니다.</p>
+</section>
+<section aria-label="다층위 통합 요약" class="infographic">
+<h2 style="margin-top:0">한눈에 보는 이번 장</h2>
+<div class="flow">
+<span class="node">도덕 용어 의미</span><span class="arrow">→</span>
+<span class="node">조건문 속 위치</span><span class="arrow">→</span>
+<span class="node">두 전제의 동일성</span><span class="arrow">→</span>
+<span class="node">논증 타당성</span><span class="arrow">→</span>
+<span class="node">에이어 ↔ 비판·대안</span>
+</div>
+<div class="note">한 문장의 뜻은 단어 하나나 문법 하나로 끝나지 않습니다. <strong>각 층위가 서로 같은 방향을 가리킬 때</strong> 의미망이 안정됩니다.</div>
+</section>
+<h2 id="question">이번 장의 질문</h2>
+<div class="question">
+<strong>같은 문장 P가 조건문 속에 들어갔을 때도 단독 문장과 같은 내용을 가져야 하는가?</strong>
+이 질문은 단어 뜻만의 문제가 아니라, 조건문 구조와 전건 긍정식의 타당성, 그리고 도덕 문장이 무엇을 표현하는가까지 연결됩니다.
+</div>
+<h2 id="base">이론 베이스: 여러 분석 층위를 서로 대조한다</h2>
+<p>국립국어원의 다층위 구조 분석은 형태·어휘의미·구문·의미역처럼 서로 다른 분석 층위를 함께 볼 수 있도록 구성됩니다. 독해에서는 이 생각을 확장해, 한 문장을 읽을 때 <strong>단어의 의미, 문장 안의 위치, 명제의 역할, 앞뒤 논증의 관계, 화자의 태도</strong>를 서로 교차 검증합니다.</p>
+<div class="layer-stack">
+<div class="layer"><b>어휘의미</b><span>‘선’, ‘옳다’ 같은 말이 어떤 의미로 쓰이는가</span></div>
+<div class="layer"><b>구문</b><span>문장이 단독인지 조건문의 일부인지</span></div>
+<div class="layer"><b>명제 관계</b><span>P와 Q가 어떤 조건 관계를 이루는가</span></div>
+<div class="layer"><b>논증</b><span>전제에서 결론이 타당하게 나오는가</span></div>
+<div class="layer"><b>태도·입장</b><span>에이어와 비판론·행크스가 무엇에 동의/반대하는가</span></div>
+</div>
+<div class="example-section-head">
+<h2 id="passage">실지문 읽기: 먼저 한 층위씩 나누어 본다</h2>
+<button aria-pressed="false" id="toggle">구조 표시 켜기</button>
+<!-- KREAD_STRUCTURE_CONTROL_EXAMPLE_V1 -->
+</div>
+<p>처음에는 구조 표시를 끄고 읽으세요. 첫 부분에서는 에이어가 도덕 문장을 어떻게 보는지, 다음 부분에서는 전건 긍정식이 그 견해에 어떤 문제를 제기하는지 분리해서 잡습니다.</p>
+<div class="passage-wrap">
+<div class="passage-head"><strong>2025학년도 대학수학능력시험 6월 모의평가 국어 영역 · 독서</strong></div>
+<div class="passage">
+<p>에이어는 도덕적으로 옳고 그름을 말하는 문장이 참이나 거짓이 될 수 있는 성질을 갖지 않는다고 보았다. 그는 진리 적합성을 갖는 문장은 단어의 정의로 검증되는 분석적 문장이거나 경험적 관찰로 검증되는 종합적 문장이라고 보았는데, <mark class="condition">도덕 문장은 이 두 방식으로 검증되지 않는다</mark>고 주장했다. 예컨대 ‘선은 A이다’가 분석적 문장이 되려면 A가 ‘선’의 개념 속에 들어 있어야 하지만, 에이어는 ‘선’을 더 이상 분석할 수 없는 단순 개념으로 보았다. 또한 ‘선’ 자체는 감각적 관찰로 검증할 수도 없다. 그래서 <mark class="principle">도덕 문장은 감정이나 태도를 표현하고 타인의 감정을 불러일으키는 정서적 의미를 갖는다</mark>고 설명했다.</p>
+<p>한편 논리학에서는 ‘P이면 Q이다. P이다. 따라서 Q이다.’라는 형식의 전건 긍정식이, 두 전제가 참이라면 결론도 반드시 참이라는 뜻에서 타당하다고 본다. 그런데 <mark class="condition">도덕 문장 P가 단독으로 쓰일 때와 조건문 안에 들어갈 때 서로 다른 내용을 갖는다면</mark>, 두 전제에 반복된 P가 동일한 내용이라는 전제가 무너질 수 있다. 그러면 전건 긍정식의 타당성을 설명하기 어려워진다. 이 지점에서 에이어의 견해는 논리학적 비판을 받게 되고, <mark class="conclusion">행크스는 조건문 속 문장도 판단적이라는 점에서 단독 문장과 내용의 차이가 없다고 보는 방향으로 논의를 전개한다.</mark></p>
+</div>
+<div class="source">출처: 한국교육과정평가원, 2025학년도 대학수학능력시험 6월 모의평가 국어 영역 독서 지문. 학습용으로 핵심 논증 관계가 드러나도록 요약·정리.</div>
+</div>
+<div class="legend">
+<span class="condition">검증 조건·논리 조건</span>
+<span class="principle">에이어의 핵심 주장</span>
+<span class="conclusion">비판·대안 방향</span>
+</div>
+<h2 id="analysis">하위 구조 분석: 한 층위의 판단을 다른 층위로 검증한다</h2>
+<p>이 지문을 ‘에이어 비판형’이라고 먼저 이름 붙이지 않습니다. 먼저 각 층위에서 무엇이 성립하는지 확인하고, 그 판단들이 서로 모순 없이 이어지는지 살펴봅니다.</p>
+<h3>1. 어휘의미 층위: ‘도덕 문장’이 무엇을 말하는가</h3>
+<p>에이어에게 도덕 문장은 객관적 사실을 기술하는 문장이라기보다 감정이나 태도를 표현하는 문장입니다. 여기서 ‘도덕적 의미’와 ‘사실 기술’의 구분을 놓치면 뒤의 진리 적합성 논의를 따라갈 수 없습니다.</p>
+<h3>2. 구문·명제 층위: 같은 P가 두 위치에 반복된다</h3>
+<p>전건 긍정식에서는 첫 전제 ‘P이면 Q이다’ 안의 P와 둘째 전제 ‘P이다’의 P가 같은 내용을 가져야 합니다. 표면적으로 같은 문장이 반복된다는 사실만으로는 부족합니다. <strong>조건문 안의 P와 단독 문장 P의 의미가 동일한지</strong>가 논증 전체의 연결 고리입니다.</p>
+<h3>3. 논증 층위: 의미 차이가 생기면 타당성이 흔들린다</h3>
+<p>만약 P가 단독으로 쓰일 때는 감정·태도를 표현하지만 조건문 안에서는 그런 기능을 하지 않는다면 두 P의 내용이 달라질 수 있습니다. 그러면 전건 긍정식에서 ‘동일한 P를 반복 사용한다’는 관계가 깨지고, 에이어의 입장은 논리학적 비판을 받습니다.</p>
+<h3>4. 태도 층위: 행크스는 ‘판단적 내용의 동일성’을 지키려 한다</h3>
+<p>행크스의 논의는 조건문 안의 문장도 판단적이라는 점을 통해 단독 문장과 내용의 차이를 만들지 않으려는 방향으로 이해할 수 있습니다. 따라서 그의 입장은 단순히 ‘에이어 반대’가 아니라, <strong>논증 안에서 동일한 문장이 동일한 내용을 유지해야 한다는 요구</strong>와 연결됩니다.</p>
+<h2 id="network">의미망 시각화</h2>
+<div class="network">
+<div class="network-row"><div class="network-node">도덕 문장</div><div class="network-rel">NOT VERIFIED AS</div><div class="network-node">분석적·경험적 문장</div></div>
+<div class="network-row"><div class="network-node">에이어</div><div class="network-rel">INTERPRETS AS</div><div class="network-node">감정·태도 표현</div></div>
+<div class="network-row"><div class="network-node">P이면 Q</div><div class="network-rel">REUSES</div><div class="network-node">P</div></div>
+<div class="network-row"><div class="network-node">전건 긍정식</div><div class="network-rel">REQUIRES</div><div class="network-node">두 P의 내용 동일성</div></div>
+<div class="network-row"><div class="network-node">내용 차이</div><div class="network-rel">THREATENS</div><div class="network-node">논증 타당성</div></div>
+<div class="network-row"><div class="network-node">행크스</div><div class="network-rel">PRESERVES</div><div class="network-node">판단적 내용의 동일성</div></div>
+</div>
+<div class="qa">
+<p><strong>DIRECT</strong> — 에이어가 도덕 문장의 진리 적합성을 부정하고 감정·태도의 표현으로 본다는 점, 전건 긍정식의 형식과 타당성, 행크스가 조건문 속 문장도 판단적이라고 본다는 점은 지문에 직접 제시됩니다.</p>
+<p><strong>INFERRED</strong> — ‘어휘의미→구문 위치→P의 동일성→논증 타당성→철학적 입장’이라는 한 줄의 의미망은 여러 층위를 묶어 교육적으로 재구성한 상위 관계입니다.</p>
+</div>
+<h2 id="derive">상위 전개 기능은 다층위 관계 뒤에 도출한다</h2>
+<p>하위 층위를 모두 맞춰 보면 지문의 상위 구조가 선명해집니다. 먼저 에이어의 도덕 문장 이론이 제시되고, 다음으로 전건 긍정식이라는 논리 구조가 들어오면서 그 이론의 문제가 드러납니다. 이어 그 문제를 피하려는 행크스의 대안이 제시됩니다.</p>
+<div class="derived">
+<div class="chips">
+<span class="chip topic">에이어의 주장</span><span>→</span>
+<span class="chip principle">도덕 문장=정서적 의미</span><span>→</span>
+<span class="chip condition">조건문 속 P</span><span>→</span>
+<span class="chip example">전건 긍정식 문제</span><span>→</span>
+<span class="chip conclusion">행크스의 대안</span>
+</div>
+<div class="note">도출 근거: <strong>철학자의 이름을 따라가는 것이 아니라, 동일한 문장이 다른 구문 위치에서 같은 내용을 유지하는지부터 확인한 뒤 입장 관계를 도출했습니다.</strong></div>
+</div>
+<h2 id="judgment">수능 판단: 한 층위만 맞아도 선지가 틀릴 수 있다</h2>
+<div class="judgment-grid">
+<div class="judgment-card"><b>어휘만 맞고 논증이 틀린 경우</b><p>“에이어는 도덕 문장이 감정을 표현한다고 보므로 전건 긍정식도 그대로 타당하다고 본다.” → 에이어의 의미 설명은 맞아도, 그 때문에 오히려 두 P의 동일성 문제가 제기됩니다.</p></div>
+<div class="judgment-card"><b>구문 위치를 무시한 경우</b><p>“조건문 안의 P는 단독 P와 의미가 달라도 전건 긍정식의 타당성에는 영향이 없다.” → 동일한 P가 반복되어야 한다는 논리 조건을 놓친 판단입니다.</p></div>
+<div class="judgment-card"><b>입장 관계를 과장한 경우</b><p>“행크스는 도덕 문장이 객관적 사실을 기술한다고 보았다.” → 지문에서 확인되는 핵심은 조건문 속 문장도 판단적이며 내용의 차이가 없다는 쪽입니다.</p></div>
+<div class="judgment-card"><b>판단 질문</b><p>선지를 볼 때 ‘어휘 의미, 구문 위치, 논증 관계, 화자의 입장’이 모두 원문과 같은 방향인지 층위별로 확인합니다.</p></div>
+</div>
+<h2 id="practice">독자 재구성 훈련</h2>
+<div class="practice">
+<strong>문제 1.</strong> 다음 논증에서 같은 문장 P가 두 위치에서 같은 내용을 유지하는지 생각해 보세요.
+<ol>
+<li>만약 “이 음식은 맛있다”면 손님은 다시 주문한다.</li>
+<li>이 음식은 맛있다.</li>
+<li>따라서 손님은 다시 주문한다.</li>
+</ol>
+<strong>문제 2.</strong> 첫 문장의 “이 음식은 맛있다”가 단순한 조건 정보이고 둘째 문장에서는 화자의 개인적 감탄이라고 해석한다면 어떤 문제가 생길까요?
+<details>
+<summary>정답·해설 보기</summary>
+<p>전건 긍정식이 타당하려면 첫 전제 안의 P와 둘째 전제 P가 같은 내용을 가져야 합니다. 그런데 하나는 조건을 구성하는 판단이고 다른 하나는 단순한 감정 표현이라고 보면 같은 표면 문장이 서로 다른 내용을 갖게 됩니다. 그러면 둘째 전제가 첫 전제의 조건을 충족한다고 보기 어려워집니다. 이 훈련의 핵심은 문장을 한 층위에서만 보지 않고 <strong>의미·구문 위치·논증 역할을 동시에 맞추는 것</strong>입니다.</p>
+</details>
+</div>
+<h2 id="summary">핵심 정리</h2>
+<div class="takeaway">
+<strong>오늘의 읽기 규칙</strong>
+한 문장의 뜻을 확정할 때 어휘의미만 보지 않는다. 문장이 어디에 붙는지, 논증에서 어떤 역할을 하는지, 앞뒤 주장과 모순되지 않는지까지 함께 확인한다. 여러 층위가 같은 방향으로 맞물릴 때 비로소 안정된 문장 의미망이 된다.
+</div>
+<p>다음 글부터는 문장 하나를 넘어, <strong>문장과 문장이 반복·확장·인과·대조·제한으로 어떻게 연결되는지</strong>를 읽습니다.</p>
+<section class="sources" id="sources">
+<strong>출처와 분석 기준</strong>
+<ul>
+<li>국립국어원, 2025년 한국어 구조 분석 및 무형 대용어 복원 말뭉치 구축 연구 — 형태·어휘의미·구문·의미역·다층위 구조 분석의 방법론 참고.</li>
+<li>한국교육과정평가원, 2025학년도 대학수학능력시험 6월 모의평가 국어 영역 — 에이어·전건 긍정식·행크스 관련 독서 지문.</li>
+</ul>
+<div class="note">‘어휘의미→구문→명제 관계→논증→태도’는 공식 주석명을 그대로 옮긴 것이 아니라, 여러 분석 층위를 수능 독해에 적용하기 위해 이 시리즈에서 재구성한 학습 순서입니다.</div>
+</section>
+<div class="nav-next">
+<a href="/omitted-elements-in-context"><small>← 이전 글</small><strong>05. 생략된 말이 문맥을 연결한다</strong></a>
+<a href="/sentence-relations-in-reading"><small>다음 글 →</small><strong>07. 문장과 문장은 어떻게 연결되는가</strong></a>
+</div>
+<section class="kread-appendix" id="full-passage-appendix">
+<h2>부록 · 실지문으로 한 번 더 연습하기</h2>
+<p class="kread-appendix-intro">아래 두 지문은 요약문이 아니라 평가원 문제지의 해당 문항군에 제시된 <strong>지문 전체 텍스트</strong>입니다. 먼저 원문을 끝까지 읽고, 이 장에서 배운 읽기 방법만 적용해 보세요.</p>
+<article aria-label="부록 실지문 연습 1" class="kread-real-practice kread-structure-off" data-kread-mark-count="4" data-kread-structure="CH06-P1">
+<div class="kread-real-head"><div class="kread-real-head-row"><div class="kread-real-head-copy"><strong>실지문 연습 1</strong><small>2022학년도 6월 모의평가 국어 영역 · Q4~9 공통 지문</small></div><button aria-pressed="false" class="kread-structure-toggle" type="button">구조 표시 켜기</button></div></div><div aria-label="구조 색상 범례" class="kread-structure-legend"><span class="r1">어휘·대상</span><span class="r2">구문·관계</span><span class="r3">사건·인과</span><span class="r4">상위 의미</span></div>
+<div class="kread-real-text">
+<p>(가)</p>
+<p>근대 이후 서양의 철학자들은 과학적 세계관이 대두하면서 이전과는 달리 인과를 물리적 작용 사이의 관계로 국한하려는 경향을 보였다. 문제는 흄이 지적했듯이 인과 관계 그 자체는 직접 관찰할 수 없다는 것이다. 원인과 결과에 해당하는 사건 만을 관찰할 수 있을 뿐이다. 가령 “추위 때문에 강물이 얼었다.” 는 직접 관찰한 물리적 사실을 진술한 것이 아니다. 그래서 인과가 과학적 개념인지에 대한 의심이 철학자들 사이에 제기 되었다. 이에 인과를 과학적 세계관에 입각하여 이해하려는 시도가 새먼의 과정 이론이다.</p>
+<p>야구공을 던지면 땅 위의 공 그림자도 따라 움직인다. 공이 움직여서 그림자가 움직인 것이지 그림자 자체가 움직여서 그림자의 위치가 변한 것은 아니다. 과정 이론은 이 차이를 다음과 같이 설명한다. 과정은 대상의 시공간적 궤적이다. 날아 가는 야구공은 물론이고 땅에 멈추어 있는 공도 시간은 흘러 가고 있기에 시공간적 궤적을 그리고 있다. 공이 멈추어 있는 상태도 과정인 것이다. 그런데 모든 과정이 인과적 과정은 아니다. 어떤 과정은 다른 과정과 한 시공간적 지점에서 만난다. 즉, 두 과정이 교차한다. 만약 교차에서 <span class="kread-role-tag r1">어휘·대상</span><span class="kread-key r1" data-kread-label="어휘·대상">표지, 즉 대상의 변화된 물리적 속성</span>이 도입되면 <span class="kread-role-tag r2">구문·관계</span><span class="kread-key r2" data-kread-label="구문·관계">이후의 모든 지점에서 그 표지를 전달할 수 있는 과정이 인과적 과정이다.</span></p>
+<p>가령 바나나가 a 지점에서 b 지점까지 이동하는 과정을 과정1이라고 하자. a와 b의 중간 지점에서 바나나를 한 입 베어 내는 과정2가 과정1과 교차했다. 이 교차로 표지가 과정1에 도입되었고 이 표지는 b까지 전달될 수 있다. 즉, 바나나는 베어 낸 만큼이 없어진 채로 줄곧 b까지 이동할 수 있다. 따라서 과정1은 인과적 과정이다. 바나나가 이동한 것이 바나나가 b에 위치한 결과의 원인인 것이다. 한편, 바나나의 그림자가 스크린에 생긴다고 하자. 바나나의 그림자 가 스크린상의 a′지점에서 b′지점까지 움직이는 과정을 과정3이라 하자. 과정1과 과정2의 교차 이후 스크린상의 그림자 역시 변한다. 그런데 a′과 b′ 사이의 스크린 표면의 한 지점에 울퉁불퉁한 스티로폼이 부착되는 과정4가 과정3과 교차했다고 하자. 그림자가 그 지점과 겹치면서 일그러짐 이라는 표지가 과정3에 도입되지만, 그 지점을 지나가면 그림자는 다시 원래대로 돌아오고 스티로폼은 그대로이다. 이처럼 과정3은 다른 과정과의 교차로 도입된 표지를 전달할 수 없다.</p>
+<p>과정 이론은 규범이나 마음과 같은, 물리적 세계 바깥의 측면을 해명하기 어렵다는 한계를 지닌다. 예컨대 내가 사회 규범을 어긴 것과 내가 벌을 받아야 하는 것 사이에는 인과 관계가 있지만 과정 이론은 이를 잘 다루지 못한다.</p>
+<p>(나)</p>
+<p>자연 현상과 인간사를 인과 관계로 설명하는 동아시아의 대표적 논의는 재이론(災異論)이다. 한대(漢代)의 동중서는 하늘이 덕을 잃은 군주에게 재이를 내려 견책한다는 천견설과, 인간과 하늘에 공통된 음양의 기(氣)를 통해 하늘과 인간이 서로 감응한다는 천인감응론을 결합하여 재이론을 체계화하였다. <span class="kread-role-tag r3">사건·인과</span><span class="kread-key r3" data-kread-label="사건·인과">그에 따르면, 군주가 실정(失政)을 저지르면 그로 말미암아 변화된 음양의 기를 통해 감응한 하늘이 가뭄과 홍수, 일식과 월식 등 재이를 통해 경고를 내린다.</span> 이때 재이는 군주권이 하늘로부터 비롯된 것임을 입증하는 것이자 군주의 실정에 대한 경고였다.</p>
+<p>양면적 성격의 재이론은 신하가 정치적 논의에 참여할 수 있는 명분을 제공하였고, 재이가 발생하면 군주가 직언을 구하고 신하가 이에 응하는 전통으로 구체화되었다. 하지만 동중서 이후, 원인으로서의 인간사와 결과로서의 재이를 일대일로 대응시켜 설명하는 개별적 대응 방식은 억지가 심하다는 평가를 받았다. 이 방식은 오히려 ㉠예언화 경향으로 이어져 재이를 인간사의 징조로, 인간사를 재이의 결과로 대응시키는 풍조를 낳기도 하였고, 요망한 말로 백성을 미혹시켰다는 이유로 군주가 직언을 하는 신하를 탄압하는 빌미가 되기도 하였다.</p>
+<p>이후 재이에 대한 예언적 해석은 비판의 대상이 되었고, 천인 감응론 또한 부정되기도 하였다. 하지만 재이론은 여전히 정치 현장에서 사라지지 않았다. 송대(宋代)에 이르러, 주희는 천문 학의 발달로 예측 가능하게 된 일월식을 재이로 간주하지 않는 경향을 수용하였고, 재이를 근본적으로 이치에 의해 설명되기 어려운 자연 현상으로 간주하였다. 하지만 당시까지도 재이에 대해 군주의 적극적인 대응을 유도하며 안전한 언론 활동의 기회를 제공했던 재이론이 폐기되는 것은, 신하의 입장에서 유용한 정치적 기제를 잃는 것이었다. 이 때문에 그는 군주를 경계하는 적절한 방법을 ⓐ찾고자 재이론을 고수하였다. <span class="kread-role-tag r4">상위 의미</span><span class="kread-key r4" data-kread-label="상위 의미">그는 재이에 대한 개별적 대응 대신 군주에게 허물과 잘못이 쌓이면 이에 하늘이 감응하여 변칙적인 자연 현상이 일어날 것이라는 ㉡전반적 대응설을 제시하고, 재이를 군주의 심성 수양 문제로 귀결시키며 재이론의 역사적 수명을 연장하였다.</span></p>
+</div>
+<div class="kread-real-task">
+<b>이 장의 방식으로 다시 읽기</b>
+<p>단어 뜻, 문장 구조, 논리 관계, 필자의 태도 가운데 적어도 세 층위를 한꺼번에 묶어 한 문장의 의미망을 만들어 보세요.</p>
+<p class="kread-r3-hint">구조 표시를 켜면 문단 전체가 아니라, 이 장의 원리를 판별하는 핵심 문장·핵심 절에만 색상 밑줄이 표시됩니다.</p></div>
+<div class="kread-real-source">출처: 한국교육과정평가원 2022학년도 6월 모의평가 국어 영역 문제지. 위에는 해당 문항군의 지문 전체 텍스트를 제시했습니다.</div>
+</article>
+<article aria-label="부록 실지문 연습 2" class="kread-real-practice kread-structure-off" data-kread-mark-count="4" data-kread-structure="CH06-P2">
+<div class="kread-real-head"><div class="kread-real-head-row"><div class="kread-real-head-copy"><strong>실지문 연습 2</strong><small>2024학년도 6월 모의평가 국어 영역 · Q12~17 공통 지문</small></div><button aria-pressed="false" class="kread-structure-toggle" type="button">구조 표시 켜기</button></div></div><div aria-label="구조 색상 범례" class="kread-structure-legend"><span class="r1">어휘·대상</span><span class="r2">구문·관계</span><span class="r3">사건·인과</span><span class="r4">상위 의미</span></div>
+<div class="kread-real-text">
+<p>(가)</p>
+<p>심리 철학에서 동일론은 의식이 뇌의 물질적 상태와 동일하 다고 ⓐ본다. 이와 달리 기능주의는 의식은 기능이며, 서로 다른 물질에서 같은 기능이 구현될 수 있다고 주장한다. <span class="kread-role-tag r1">어휘·대상</span><span class="kread-key r1" data-kread-label="어휘·대상">이때 기능 이란 어떤 입력이 주어졌을 때 특정한 출력을 내놓는 함수적 역할로 정의되며, 함수적 역할의 일치는 입력과 출력의 쌍이 일치함을 의미한다.</span> 실리콘 칩으로 구성된 로봇이 찔림이라는 입력에 대해 고통을 출력으로 내놓는 기능을 가진다면, 로봇과 우리는 같은 의식을 가진다는 것이다. 이처럼 기능주의는 의식을 구현하는 물질이 무엇인지는 중요하지 않다고 본다.</p>
+<p>설(Searle)은 기능주의를 반박하는 사고 실험을 제시한다. ‘중국어 방’ 안에 중국어를 모르는 한 사람만 있다고 하자. 그는 중국어로 된 입력이 들어오면 정해진 규칙에 따라 중국어로 된 출력을 내놓는다. 설에 의하면 방 안의 사람은 중국어 사용자와 함수적 역할이 같지만 중국어를 아는 것은 아니다. 기능이 같으 면서 의식은 다른 사례가 있다는 것이다.</p>
+<p>동일론, 기능주의, 설은 모두 의식에 대한 논의를 의식을 구현하는 몸의 내부로만 한정하고 있다. 하지만 의식의 하나인 ‘인지’ 즉 ‘무언가를 알게 됨’은 몸 바깥에서 ⓑ일어나는 일과 맞물려 벌어진다. 기억나지 않는 정보를 노트북에 저장된 파일을 열람하여 확인하는 것이 한 예이다. 로랜즈의 확장 인지 이론은 이를 설명하는 이론이다.</p>
+<p>그에 ⓒ따르면 인지 과정은 주체에게 ‘심적 상태’가 생겨나게 하는 과정이다. 기억이나 믿음이 심적 상태의 예이다. 심적 상태는 어떤 것에도 의존함이 없이 주체에게 의미를 나타낸다. 예를 들어, 무언가를 기억하는 사람은 자기의 기억이 무엇인지 ⓓ알아보기 위해 아무것에도 의존할 필요가 없다. 이와 달리 ‘파생적 상태’는 주체의 해석에 의존해서만 또는 사회적 합의에 의존해서만 의미를 나타내는 상태로 정의된다. 앞의 예에서 노트북에 저장된 정보는 전자적 신호가 나열된 상태로서 파생적 상태이다. 주체에 의해 열람된 후에도 노트북의 정보는 여전히 파생적 상태이다. 하지만 열람 후 주체에게는 기억이 생겨난다. <span class="kread-role-tag r2">구문·관계</span><span class="kread-key r2" data-kread-label="구문·관계">로랜즈에게 인지 과정은 파생적 상태가 심적 상태로 변환되는 과정이 아니라, 파생적 상태를 조작함으로써 심적 상태를 생겨 나게 하는 과정이다.</span> 심적 상태가 주체의 몸 외부로 확장되는 것이 아니라, 심적 상태를 생겨나게 하는 인지 과정이 확장되는 것이다. 이러한 ㉠확장된 인지 과정은 인지 주체의 것일 때에만, 다시 말해 환경의 변화를 탐지하고 그에 맞춰 행위를 조절하는 주체와 통합되어 있을 때에만 성립할 수 있다. 즉 로랜즈에게 주체 없는 인지란 있을 수 없다. 확장 인지 이론은 의식의 문제를 몸 안으로 한정하지 않고 바깥으로까지 넓혀 설명한다는 의의를 지닌다.</p>
+<p>(나)</p>
+<p>일반적으로 ‘지각’이란 몸의 감각 기관을 통해 사물에 대해 아는 것을 의미한다. 이러한 지각을 분석할 때 두 가지 사실에 직면한다. 첫째, 그 사물과 내 몸은 물질세계에 있다. 둘째, 그 사물에 대한 나의 의식은 물질세계가 아닌 다른 세계에 있다. 즉 몸으로서의 나는 사물과 같은 세계에 속하는 동시에 의식으로서의 나는 사물과 다른 세계에 속한다.</p>
+<p>이에 대한 객관주의 철학의 입장은 두 가지로 나뉜다. 의식을 포함한 모든 것을 물질로 환원하여 의식은 물질에 불과하다고 주장하거나, 의식을 물질과 구분되는 독자적 실체로 규정함 으로써 의식과 물질의 본질적 차이를 주장한다. 전자에 의하면 지각은 사물로부터의 감각 자극에 따른 주체의 물질적 반응으로 이해되며, 후자에 의하면 지각은 감각된 사물에 대한 주체 즉 의식의 판단으로 이해된다. 이처럼 양자 모두 주체와 대상의 분리를 전제하고 지각을 이해한다. 주체와 대상은 지각 이전에 이미 확정되어 각각 존재한다는 것이다.</p>
+<p>하지만 지각은 주체와 대상이 각자로서 존재하기 이전에 나타 나는 얽힘의 체험이다. 예를 들어 다른 사람과 손이 맞닿을 때 내가 누군가의 손을 ⓔ만지는 동시에 나의 손 역시 누군가에 의해 만져진다. 감각하는 것이 동시에 감각되는 것이 되는 얽힘의 순간에, 나는 나와 대상을 확연히 구분한다. <span class="kread-role-tag r3">사건·인과</span><span class="kread-key r3" data-kread-label="사건·인과">지각이라는 얽힘의 작용이 있어야 주체와 대상이 분리될 수 있다.</span> 다시 말해 주체와 대상은 지각이 일어난 이후 비로소 확정된다. 따라서 ㉡지각과 감각은 서로 구분되지 않는다.</p>
+<p>지각은 물질적 반응이나 의식의 판단이 아니라, 내 몸의 체험 이다. <span class="kread-role-tag r4">상위 의미</span><span class="kread-key r4" data-kread-label="상위 의미">지각은 나의 몸에 의해 이루어지는 것이고, 지각이 이루어 지게 하는 것은 모두 나의 몸이다.</span></p>
+</div>
+<div class="kread-real-task">
+<b>이 장의 방식으로 다시 읽기</b>
+<p>단어 뜻, 문장 구조, 논리 관계, 필자의 태도 가운데 적어도 세 층위를 한꺼번에 묶어 한 문장의 의미망을 만들어 보세요.</p>
+<p class="kread-r3-hint">구조 표시를 켜면 문단 전체가 아니라, 이 장의 원리를 판별하는 핵심 문장·핵심 절에만 색상 밑줄이 표시됩니다.</p></div>
+<div class="kread-real-source">출처: 한국교육과정평가원 2024학년도 6월 모의평가 국어 영역 문제지. 위에는 해당 문항군의 지문 전체 텍스트를 제시했습니다.</div>
+</article>
+ KREAD_APPENDIX_FULLPASSAGES_R5_CH06 
+</section><!-- KREAD_PRACTICE_CH06_MASTER_V1 -->
+</main>
+</div>
+<script>
+const btn=document.getElementById('toggle');
+btn.addEventListener('click',()=>{
+ document.body.classList.toggle('structure-off');
+ const off=document.body.classList.contains('structure-off');
+ btn.textContent=off?'구조 표시 켜기':'구조 표시 끄기';
+ btn.setAttribute('aria-pressed',String(!off));
+});
+</script>
+<script id="kread-fullpassage-toggle-js-r5">
+document.querySelectorAll('.kread-real-practice').forEach((card)=>{
+  const btn=card.querySelector('.kread-structure-toggle'); if(!btn) return;
+  card.classList.add('kread-structure-off'); btn.textContent='구조 표시 켜기'; btn.setAttribute('aria-pressed','false');
+  btn.addEventListener('click',()=>{const off=card.classList.toggle('kread-structure-off'); btn.textContent=off?'구조 표시 켜기':'구조 표시 끄기'; btn.setAttribute('aria-pressed',String(!off));});
+});
+</script><script id="s4-stdict-search-js" src="/assets/common/stdict-search.js?v=20260927v1" defer></script>
+</body>
+</html>

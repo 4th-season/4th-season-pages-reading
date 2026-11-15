@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>문장과 문장은 어떻게 연결되는가 | 문해력 국어: 의미망으로 읽는 글의 구조</title>
+<meta content="문장 사이의 반복·확장·인과·전환·제한 관계를 의미망으로 읽고, 2027학년도 6월 모의평가 SQ3R 독서 지문에 적용한다." name="description"/>
+<link href="https://4th-season.com/sentence-relations-in-reading" rel="canonical"/>
+<meta content="index,follow" name="robots"/>
+<meta content="article" property="og:type"/>
+<meta content="문장과 문장은 어떻게 연결되는가 | 문해력 국어" property="og:title"/>
+<meta content="SQ3R 독서 지문을 통해 문장과 문장이 반복·확장·인과·전환으로 연결되는 방식을 읽는 법을 익힌다." property="og:description"/>
+<meta content="https://4th-season.com/sentence-relations-in-reading" property="og:url"/>
+<style>
+:root{
+  --ink:#172033;--muted:#667085;--paper:#f4f7fb;--card:#fff;--line:#d9e2ec;
+  --navy:#183b56;--blue:#2563eb;--bluebg:#eaf2ff;
+  --teal:#0f766e;--tealbg:#e6f6f3;--green:#15803d;--greenbg:#ebf9ef;
+  --yellow:#a16207;--yellowbg:#fff7d6;--orange:#c2410c;--orangebg:#fff0e8;
+  --rose:#be123c;--rosebg:#fff0f3;--red:#b91c1c;--redbg:#fdecec;
+  --purple:#7e22ce;--purplebg:#f5ecff;--cyan:#0e7490;--cyanbg:#e9f8fb;
+  --shadow:0 10px 30px rgba(15,23,42,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:system-ui,-apple-system,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  line-height:1.8;word-break:keep-all;overflow-wrap:break-word;
+}
+a{color:inherit}
+.topbar{
+  position:sticky;top:0;z-index:20;background:rgba(24,59,86,.96);color:#fff;
+  padding:10px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 10px #0002
+}
+.topbar strong{font-size:14px}
+.topbar .series{font-size:12px;opacity:.78}
+
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1320px;margin:auto}
+nav{
+  position:sticky;top:48px;height:calc(100vh - 48px);overflow:auto;padding:24px 16px;
+  border-right:1px solid var(--line);background:#eef3f7
+}
+nav h2{font-size:12px;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
+nav a{display:block;text-decoration:none;padding:7px 9px;border-radius:8px;font-size:13px;color:#475467}
+nav a:hover{background:#fff}
+main{max-width:900px;padding:46px clamp(22px,5vw,64px) 100px}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:18px}
+.hero{
+  background:linear-gradient(135deg,#17324d,#274c77);color:white;border-radius:22px;padding:30px 30px 28px;
+  box-shadow:var(--shadow);margin-bottom:24px
+}
+.hero .kicker{font-size:12px;font-weight:900;letter-spacing:.08em;opacity:.82}
+.hero h1{font-size:clamp(2rem,4vw,3.1rem);line-height:1.18;margin:.25em 0 .35em}
+.hero .sub{font-size:1.06rem;line-height:1.7;max-width:720px;opacity:.92}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero .meta span{background:#ffffff20;border:1px solid #ffffff36;padding:5px 9px;border-radius:999px;font-size:12px}
+.prose{font-size:1.02rem}
+.prose p{max-width:72ch;margin:.8em 0;text-indent:1em}
+.prose h2,.prose h3,.prose .box+p{ text-indent:0}
+.prose h2{font-size:1.65rem;line-height:1.35;margin:2.1em 0 .7em;color:var(--navy)}
+.example-section-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:2.1em 0 .7em}
+.example-section-head h2{margin:0!important;flex:1 1 auto}
+.example-section-head #toggle{flex:0 0 auto;border:1px solid #cbd5e1;border-radius:999px;padding:7px 11px;background:#fff;color:var(--navy);font:inherit;font-size:.82rem;font-weight:800;line-height:1.25;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+.example-section-head #toggle:hover{background:#eef4fa}
+@media(max-width:820px){.example-section-head{align-items:flex-start;flex-wrap:wrap;margin:1.8em 0 .7em}.example-section-head #toggle{margin-left:0}}
+
+.prose h3{font-size:1.15rem;color:#274c77;margin:1.6em 0 .55em}
+.lead{
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);
+  margin:20px 0 28px
+}
+.lead p:first-child{margin-top:0;text-indent:0}
+.question{
+  margin:20px 0;padding:17px 18px;background:#fff7ed;border-left:6px solid #ea580c;border-radius:12px
+}
+.question strong{display:block;color:#9a3412;margin-bottom:4px}
+.infographic{
+  margin:22px 0;padding:20px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)
+}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flow .node{padding:9px 12px;border-radius:10px;background:#eef4fa;border:1px solid #d2dce7;font-weight:800;font-size:.9rem}
+.flow .arrow{color:#64748b;font-weight:900}
+.note{
+  margin:14px 0;padding:12px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;
+  color:#475467;font-size:.9rem
+}
+.theory-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.theory-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.theory-card b{display:block;color:var(--navy);margin-bottom:4px}
+.theory-card p{font-size:.92rem;margin:0;text-indent:0}
+.passage-wrap{
+  margin:24px 0;background:#fff;border:1px solid #d8dee9;border-radius:16px;overflow:hidden;box-shadow:var(--shadow)
+}
+.passage-head{padding:14px 16px;background:#f8fafc;border-bottom:1px solid #e2e8f0}
+.passage-head strong{color:var(--navy)}
+.passage{
+  padding:22px 24px;font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:1.02rem;line-height:2.05
+}
+.passage p{margin:.85em 0;text-indent:1em;max-width:none}
+.passage p:first-child{text-indent:1em}
+.source{padding:11px 16px;border-top:1px solid #e2e8f0;background:#fbfcfe;color:#667085;font-size:.82rem}
+mark{
+  color:inherit;padding:.04em .08em;border-radius:3px;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone
+}
+mark.topic{background:var(--bluebg);text-decoration:underline 3px var(--blue);text-underline-offset:3px}
+mark.definition{background:var(--tealbg);text-decoration:underline 3px var(--teal);text-underline-offset:3px}
+mark.principle{background:var(--greenbg);text-decoration:underline 3px var(--green);text-underline-offset:3px}
+mark.example{background:var(--yellowbg);text-decoration:underline 3px var(--yellow);text-underline-offset:3px}
+mark.condition{background:var(--orangebg);text-decoration:underline 3px var(--orange);text-underline-offset:3px}
+mark.exception{background:var(--rosebg);text-decoration:underline 3px var(--rose);text-underline-offset:3px}
+mark.rebuttal{background:var(--redbg);text-decoration:underline 3px var(--red);text-underline-offset:3px}
+mark.compare{background:var(--purplebg);text-decoration:underline 3px var(--purple);text-underline-offset:3px}
+mark.apply{background:var(--cyanbg);text-decoration:underline 3px var(--cyan);text-underline-offset:3px}
+mark.conclusion{background:#e8eef8;text-decoration:underline 3px var(--navy);text-underline-offset:3px}
+body.structure-off mark{background:transparent!important;text-decoration-color:transparent!important}
+.legend{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0}
+.legend span{padding:5px 9px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid #d8dee9;background:#fff}
+.legend .topic{border-bottom:3px solid var(--blue)}
+.legend .definition{border-bottom:3px solid var(--teal)}
+.legend .principle{border-bottom:3px solid var(--green)}
+.legend .example{border-bottom:3px solid var(--yellow)}
+.legend .condition{border-bottom:3px solid var(--orange)}
+.legend .conclusion{border-bottom:3px solid var(--navy)}
+.network{
+  margin:18px 0;padding:22px;background:#fff;border:1px solid var(--line);border-radius:16px
+}
+.network-row{display:grid;grid-template-columns:1fr 70px 1fr;gap:8px;align-items:center;margin:10px 0}
+.network-node{padding:11px;border-radius:10px;background:#eef4fa;border:1px solid #ccd8e6;text-align:center;font-weight:800}
+.network-rel{text-align:center;color:#475467;font-size:.78rem;font-weight:900}
+.derived{
+  margin:18px 0;padding:18px;border-radius:14px;background:#fff;border:1px solid var(--line)
+}
+.derived .chips{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.chip{padding:7px 10px;border-radius:999px;font-weight:900;font-size:.82rem}
+.chip.topic{background:var(--bluebg);color:#1d4ed8}.chip.principle{background:var(--greenbg);color:#166534}
+.chip.example{background:var(--yellowbg);color:#854d0e}.chip.condition{background:var(--orangebg);color:#9a3412}
+.chip.conclusion{background:#e8eef8;color:var(--navy)}
+.qa{
+  margin:20px 0;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:16px 18px
+}
+.qa p{margin:.35em 0;text-indent:0}
+.practice{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0}
+.practice ol{padding-left:1.4rem}.practice li{margin:.55em 0}
+.practice details{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;margin-top:12px}
+.practice summary{cursor:pointer;font-weight:900;color:var(--navy)}
+.takeaway{margin:26px 0;background:var(--navy);color:#fff;border-radius:18px;padding:22px}
+.takeaway strong{display:block;font-size:1.05rem;margin-bottom:7px}
+.sources{font-size:.88rem;color:#475467;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.sources ul{margin:.5em 0;padding-left:1.2rem}
+.nav-next{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.nav-next a{text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.nav-next small{display:block;color:#667085}
+@media(max-width:820px){
+  .layout{display:block}nav{display:none}main{padding:28px 16px 70px}
+  .theory-grid{grid-template-columns:1fr}.network-row{grid-template-columns:1fr}
+  .network-rel:before{content:"↓ ";}.nav-next{grid-template-columns:1fr}.hero{padding:24px 20px}
+}
+@media print{
+  nav,.topbar{display:none}.layout{display:block}main{max-width:none;padding:0}
+  .hero,.lead,.infographic,.passage-wrap,.network,.derived,.practice,.sources{box-shadow:none}
+}
+
+.judgment-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.judgment-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px}
+.judgment-card b{display:block;color:var(--navy);margin-bottom:5px}
+.judgment-card p{margin:.25em 0;text-indent:0;font-size:.92rem}
+.relation-table{width:100%;border-collapse:collapse;margin:18px 0;background:#fff}
+.relation-table th,.relation-table td{border:1px solid var(--line);padding:10px 12px;vertical-align:top}
+.relation-table th{background:#eef4fa;color:var(--navy);text-align:left}
+.edge{display:inline-block;padding:.08em .38em;border-radius:999px;font-weight:900;background:#eff6ff;color:#1d4ed8}
+@media(max-width:820px){.judgment-grid{grid-template-columns:1fr}.relation-table{font-size:.9rem}}
+</style>
+<style id="kread-global-nav-scope-fix">
+/* KREAD_NAV_SCOPE_FIX_V1: protect global menu from article-local nav{} rules */
+#fs-common-menu{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important;border-right:0!important;margin:0!important;padding:0!important;width:100%!important}
+@media(max-width:820px){#fs-common-menu{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important}}
+</style>
+<style id="kread-fullpassage-appendix-style-r1">
+/* KREAD_FULLPASSAGE_APPENDIX_STYLE_R1 — append-only */
+.kread-appendix{margin:64px 0 10px;padding-top:30px;border-top:3px solid var(--navy)}
+.kread-appendix>h2{margin:.1em 0 .35em!important}
+.kread-appendix-intro{margin:0 0 22px!important;text-indent:0!important;color:#475467}
+.kread-real-practice{margin:26px 0 34px;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.kread-real-head{padding:15px 18px;background:#eef4fa;border-bottom:1px solid var(--line)}
+.kread-real-head strong{display:block;color:var(--navy);font-size:1rem}
+.kread-real-head small{display:block;margin-top:3px;color:#667085}
+.kread-real-text{padding:22px 24px;font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:1.01rem;line-height:2.02}
+.kread-real-text p{max-width:none!important;margin:.9em 0!important;text-indent:1em!important}
+.kread-real-text p:first-child{text-indent:1em!important}
+.kread-real-task{margin:0 18px 18px;padding:15px 16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px}
+.kread-real-task b{display:block;color:var(--navy);margin-bottom:5px}
+.kread-real-task p{margin:.25em 0!important;text-indent:0!important;font-family:inherit}
+.kread-real-source{padding:11px 18px;border-top:1px solid #e2e8f0;background:#fbfcfe;color:#667085;font-size:.82rem}
+@media(max-width:820px){.kread-appendix{margin-top:48px}.kread-real-text{padding:18px 16px}.kread-real-task{margin:0 12px 14px}}
+</style>
+<style id="kread-fullpassage-toggle-style-r5">
+/* KREAD_FULLPASSAGE_TOGGLE_R4 — independent sentence underlines; avoids global body.structure-off mark reset */
+.kread-real-head-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.kread-real-head-copy{min-width:0}
+.kread-structure-toggle{flex:0 0 auto;border:1px solid #cbd5e1;border-radius:999px;padding:7px 11px;background:#fff;color:var(--navy,#183b56);font:inherit;font-size:.82rem;font-weight:800;line-height:1.25;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+.kread-structure-toggle:hover{background:#f8fafc}
+.kread-structure-legend{display:flex;flex-wrap:wrap;gap:7px;padding:10px 18px 0;background:#fff}
+.kread-structure-legend span{padding:4px 8px;border-radius:999px;font-size:.76rem;font-weight:800;border:1px solid transparent}
+.kread-structure-legend .r1{background:#eaf2ff;color:#1d4ed8;border-color:#bfdbfe}.kread-structure-legend .r2{background:#e6f6f3;color:#0f766e;border-color:#99f6e4}.kread-structure-legend .r3{background:#fff0e8;color:#c2410c;border-color:#fed7aa}.kread-structure-legend .r4{background:#f5ecff;color:#7e22ce;border-color:#e9d5ff}
+.kread-real-text p{position:relative}
+.kread-key{color:inherit!important;background:transparent!important;padding:0!important;border-radius:0!important;-webkit-box-decoration-break:clone;box-decoration-break:clone;text-decoration-line:underline!important;text-decoration-style:solid!important;text-decoration-thickness:3px!important;text-underline-offset:4px!important;text-decoration-skip-ink:none!important}
+.kread-key.r1{text-decoration-color:#2563eb!important}.kread-key.r2{text-decoration-color:#0f766e!important}.kread-key.r3{text-decoration-color:#ea580c!important}.kread-key.r4{text-decoration-color:#7e22ce!important}
+.kread-role-tag{display:inline-block;margin:0 .35em .1em 0;padding:.08em .38em;border-radius:999px;font-family:system-ui,-apple-system,"Noto Sans KR","Malgun Gothic",sans-serif;font-size:.68rem;line-height:1.45;font-weight:900;vertical-align:.08em;white-space:nowrap}
+.kread-role-tag.r1{background:#dbeafe;color:#1d4ed8}.kread-role-tag.r2{background:#ccfbf1;color:#0f766e}.kread-role-tag.r3{background:#ffedd5;color:#c2410c}.kread-role-tag.r4{background:#f3e8ff;color:#7e22ce}
+.kread-real-practice.kread-structure-off .kread-structure-legend{display:none}.kread-real-practice.kread-structure-off .kread-role-tag{display:none}.kread-real-practice.kread-structure-off .kread-key{text-decoration:none!important;background:transparent!important;padding:0!important}
+@media(max-width:700px){.kread-real-head-row{align-items:flex-start;flex-wrap:wrap}.kread-structure-toggle{margin-left:0}.kread-structure-legend{padding:9px 14px 0}}
+</style><link id="s4-article-nav-css" rel="stylesheet" href="/assets/common/article-nav.css?v=20260928v1">
+<link id="s4-stdict-search-css" rel="stylesheet" href="/assets/common/stdict-search.css?v=20260927v1">
+</head>
+<body class="structure-off">
+<div id="s4-stdict-search" class="s4-dict-search" data-endpoint="/api/stdict" aria-label="표준국어대사전 검색">
+<form class="s4-dict-form" role="search" autocomplete="off">
+<span class="s4-dict-badge">사전</span>
+<label class="s4-dict-sr" for="s4-dict-input">표준국어대사전 검색어</label>
+<input id="s4-dict-input" class="s4-dict-input" type="search" inputmode="search" maxlength="80" placeholder="표준국어대사전" aria-label="표준국어대사전 검색">
+<button class="s4-dict-submit" type="submit" aria-label="사전 검색">⌕</button>
+</form>
+<div class="s4-dict-panel" hidden aria-live="polite"></div>
+</div>
+<nav id="fs-common-menu" class="fs-common-menu" data-sitejob-marker="GLOBAL_ARTICLE_NAV_V2" aria-label="개별 글 공통 메뉴"><div class="fsn-inner"><a class="fsn-exit" href="/learn/korean-reading/practice/">← 상위 지도</a><a class="fsn-brand" href="/">4TH SEASON</a><a class="fsn-domain" href="/learn/">LEARN</a><a class="fsn-domain" href="/world/">WORLD</a><a class="fsn-domain" href="/life/">LIFE</a><a class="fsn-domain insite" href="/insite/">In:Site</a><a class="fsn-series" href="/learn/korean-reading/practice/">practice</a><a class="fsn-map" href="/sitemap/">한눈에 보기</a></div></nav>
+<header class="topbar">
+<strong>문해력 국어</strong>
+<span class="series">의미망으로 읽는 글의 구조 · 07</span>
+</header>
+<div class="layout">
+<nav>
+<h2>CONTENTS</h2>
+<a href="#question">이번 장의 질문</a>
+<a href="#base">이론 베이스</a>
+<a href="#passage">실지문 읽기</a>
+<a href="#analysis">하위 구조 분석</a>
+<a href="#network">의미망 시각화</a>
+<a href="#derive">상위 전개 기능 도출</a>
+<a href="#judgment">수능 판단</a>
+<a href="#practice">독자 재구성 훈련</a>
+<a href="#summary">핵심 정리</a>
+<a href="#sources">출처</a>
+</nav>
+<main class="prose">
+<div class="breadcrumb">문해력 국어 › 의미망으로 읽는 글의 구조 › 07</div>
+<section class="hero">
+<div class="kicker">PART II · 문장과 문단을 연결하다</div>
+<h1>문장과 문장은 어떻게 연결되는가</h1>
+<div class="sub">같은 화제를 반복하는 문장, 이유를 덧붙이는 문장, 새 방향으로 확장하는 문장을 관계로 읽는 법</div>
+<div class="meta">
+<span>이론: 문장 간 관계</span>
+<span>수능 적용: 2027학년도 6월 모의평가</span>
+<span>읽기 난도: 적용→연결</span>
+</div>
+</section>
+<section class="lead">
+<p>글은 문장을 차례로 늘어놓은 것이 아닙니다. 앞 문장에서 소개한 대상을 다시 설명하기도 하고, 왜 그런지 이유를 붙이기도 하며, 한 방법의 효과를 설명한 뒤 더 확장된 방법을 제시하기도 합니다. 그래서 한 문장씩 뜻을 이해했는데도 글 전체가 흐릿하다면, 문제는 <strong>문장 사이의 관계</strong>를 잡지 못했기 때문일 수 있습니다.</p>
+<p>이번 장에서는 문장 간 연결을 단순히 접속어로 찾지 않습니다. <strong>같은 대상을 이어 받는가, 앞 문장의 이유를 설명하는가, 범위를 좁히는가, 다른 방향으로 확장하는가</strong>를 먼저 확인합니다. 평가원 SQ3R 지문은 기본 전략을 제시한 뒤 활동의 효과를 설명하고, 다시 새로운 활동을 추가한 확장 전략으로 넘어가기 때문에 이 관계를 관찰하기 좋습니다.</p>
+</section>
+<section aria-label="문장 관계 요약" class="infographic">
+<h2 style="margin-top:0">한눈에 보는 이번 장</h2>
+<div class="flow">
+<span class="node">같은 화제 이어받기</span><span class="arrow">→</span>
+<span class="node">세부 설명</span><span class="arrow">→</span>
+<span class="node">이유·효과</span><span class="arrow">→</span>
+<span class="node">전환·확장</span><span class="arrow">→</span>
+<span class="node">전체 흐름</span>
+</div>
+<div class="note">문장 관계는 접속어가 있을 때만 생기지 않습니다. <strong>같은 대상·같은 목적·같은 원인 사슬을 공유하면 접속어 없이도 연결됩니다.</strong></div>
+</section>
+<h2 id="question">이번 장의 질문</h2>
+<div class="question">
+<strong>뒤 문장은 앞 문장을 반복하는가, 설명하는가, 이유를 붙이는가, 아니면 새 방향으로 확장하는가?</strong>
+  이 질문을 문장마다 던지면 긴 글도 ‘정보 묶음’이 아니라 관계가 있는 흐름으로 보입니다.
+</div>
+<h2 id="base">이론 베이스: 문장 사이에는 서로 다른 종류의 관계가 있다</h2>
+<p>문장 관계를 읽을 때는 표면적인 접속어보다 <strong>두 문장이 공유하는 대상과 기능</strong>을 먼저 봅니다. 같은 대상을 더 자세히 설명하면 확장 관계가 되고, 앞 문장에서 제시한 현상의 이유를 밝히면 인과 관계가 됩니다. 반대로 앞의 내용을 제한하거나 다른 방향으로 돌리면 전환·제한 관계가 됩니다.</p>
+<div class="theory-grid">
+<div class="theory-card"><b>반복·이어받기</b><p>앞 문장의 핵심 대상을 다시 받아 화제를 유지합니다.</p></div>
+<div class="theory-card"><b>확장·구체화</b><p>앞 문장의 일반 설명을 세부 활동·사례·조건으로 넓힙니다.</p></div>
+<div class="theory-card"><b>인과·효과</b><p>앞의 활동이 왜 필요한지, 어떤 결과를 만드는지 설명합니다.</p></div>
+<div class="theory-card"><b>전환·확장</b><p>기본 전략에서 새로운 전략으로 이동하며 글의 범위를 넓힙니다.</p></div>
+</div>
+<div class="example-section-head">
+<h2 id="passage">실지문 읽기: 먼저 관계색 없이 읽는다</h2>
+<button aria-pressed="false" id="toggle">구조 표시 켜기</button>
+<!-- KREAD_STRUCTURE_CONTROL_EXAMPLE_V1 -->
+</div>
+<p>아래 글을 처음에는 구조 표시 없이 읽으세요. 문장마다 ‘이 문장은 바로 앞 문장에 무엇을 더하는가?’를 짧게 메모한 뒤 본문 위의 <strong>구조 표시 켜기</strong>로 대조합니다.</p>
+<div class="passage-wrap">
+<div class="passage-head"><strong>2027학년도 대학수학능력시험 6월 모의평가 국어 영역 · 독서</strong></div>
+<div class="passage">
+<p><mark class="topic">학습을 위한 읽기는 글의 내용을 정확하게 파악하고 기억하기 위한 읽기이다.</mark> 대표적인 전략으로 SQ3R이 있으며, SQ3R은 <mark class="principle">훑어보기·질문하기·읽기·암송하기·재검토하기의 다섯 활동</mark>으로 진행된다. 먼저 제목·목차·요약문 등을 훑어보면서 글의 핵심 내용을 개관하고 예측하고, 그 과정에서 얻은 정보를 바탕으로 질문을 만든다. 다음으로 만든 질문의 답을 찾으며 읽고, 중요한 내용을 자신의 말로 표현해 기억하며 암송한 뒤, 마지막에는 글 전체를 다시 확인하며 재검토한다.</p>
+<p><mark class="condition">훑어보기와 질문하기는 능동적 읽기에서 특히 중요하다.</mark> 훑어보기를 하면 중점적으로 읽을 내용을 찾고 배경지식을 활성화할 수 있어 글에 더 잘 적응하고 내용을 오래 기억하는 데 도움이 된다. 질문을 활용하면 답을 찾는 과정에서 중요한 내용을 선별하고 내용에 집중하게 된다. <mark class="example">타인이 준 질문도 효과가 있지만 스스로 만든 질문을 활용하면 독자의 능동성은 더 강화된다.</mark> 그리고 SQ3R에 새로운 활동을 덧붙인 전략들도 제시되었다. 예를 들어 저자의 입장에서 글의 순서와 전달 방법을 생각해 보는 ‘관점 바꾸기’, 읽은 뒤 자신의 배경지식과 이해한 내용을 연결하는 ‘숙고하기’가 있다. <mark class="conclusion">이러한 추가 활동은 기본 전략을 더 분석적이고 깊이 있는 학습 읽기로 확장한다.</mark></p>
+</div>
+<div class="source">출처: 한국교육과정평가원, 2027학년도 대학수학능력시험 6월 모의평가 국어 영역 독서 지문. 학습용으로 핵심 관계가 드러나도록 연속 구간을 요약·정리.</div>
+</div>
+<div class="legend">
+<span class="topic">목적·화제</span>
+<span class="principle">기본 활동</span>
+<span class="condition">효과 설명</span>
+<span class="example">조건·강화</span>
+<span class="conclusion">확장 전략</span>
+</div>
+<h2 id="analysis">하위 구조 분석: 문장마다 ‘앞 문장에 무엇을 더하는가’를 묻는다</h2>
+<p>이 글을 처음부터 ‘설명문’이라고 부르면 문장 간 연결의 차이가 사라집니다. 먼저 문장끼리 어떤 관계를 맺는지 확인하면, 뒤에서 상위 글 구조를 훨씬 안정적으로 도출할 수 있습니다.</p>
+<h3>1. 첫 문장은 목적을 제시하고, 둘째 문장은 전략을 붙인다</h3>
+<p>‘학습을 위한 읽기’의 목적이 먼저 제시되고, 그 목적을 수행하는 대표 전략으로 SQ3R이 이어집니다. 둘째 문장은 새 화제를 시작하는 것이 아니라 앞 문장의 목적을 <strong>실행하는 방법</strong>을 붙입니다. 관계로 보면 <span class="edge">목적 → 방법</span>입니다.</p>
+<h3>2. ‘다섯 활동’ 다음 문장들은 구성 요소를 순서대로 확장한다</h3>
+<p>SQ3R이 다섯 활동으로 진행된다는 문장이 중심 뼈대라면, 이어지는 훑어보기·질문하기·읽기·암송하기·재검토하기 설명은 그 뼈대를 세부적으로 펼칩니다. 각각의 문장은 앞 문장을 반복하는 것이 아니라 <strong>구성 요소를 구체화</strong>합니다. 관계로 보면 <span class="edge">전체 → 부분</span>, <span class="edge">일반 → 구체</span>입니다.</p>
+<h3>3. 읽기 전 활동의 효과는 ‘왜 필요한가’를 설명한다</h3>
+<p>두 번째 문단에서 훑어보기와 질문하기의 효과가 설명되는 이유는 앞에서 두 활동을 소개했기 때문입니다. 여기서는 활동 목록을 다시 말하는 것이 아니라 <strong>그 활동이 왜 중요한지</strong>를 설명합니다. 훑어보기는 배경지식 활성화와 기억에, 질문하기는 중요 정보 선별과 집중에 이어집니다. 관계는 <span class="edge">활동 → 효과</span>입니다.</p>
+<h3>4. ‘타인이 준 질문’ 문장은 효과의 범위를 조정한다</h3>
+<p>질문하기가 효과적이라는 설명 뒤에 ‘타인이 질문을 제공해도 효과가 있지만, 스스로 만든 질문은 능동성을 더 강화한다’는 문장이 붙습니다. 이 문장은 앞의 효과를 취소하지 않고 <strong>효과가 성립하는 범위와 강도</strong>를 조정합니다. 관계는 <span class="edge">기본 효과 → 조건·강화</span>입니다.</p>
+<h3>5. ‘새로운 활동을 추가한 전략’은 글의 방향을 확장한다</h3>
+<p>관점 바꾸기와 숙고하기가 나오면 글은 더 이상 기본 SQ3R의 다섯 활동만 설명하지 않습니다. 앞의 기본 틀을 유지하면서 새로운 활동을 덧붙여 <strong>더 분석적이고 깊은 읽기</strong>로 범위를 넓힙니다. 관계는 <span class="edge">기본 전략 → 확장 전략</span>입니다.</p>
+<table class="relation-table">
+<thead><tr><th>앞 문장</th><th>뒤 문장</th><th>관계</th><th>읽기 질문</th></tr></thead>
+<tbody>
+<tr><td>학습 읽기의 목적</td><td>SQ3R 제시</td><td>목적→방법</td><td>이 방법은 무엇을 해결하려고 등장했는가?</td></tr>
+<tr><td>SQ3R 다섯 활동</td><td>각 활동 설명</td><td>전체→부분</td><td>뒤 문장이 앞의 어떤 구성 요소를 풀어 쓰는가?</td></tr>
+<tr><td>훑어보기·질문하기</td><td>기억·선별·집중 효과</td><td>활동→효과</td><td>왜 이 활동이 필요한가?</td></tr>
+<tr><td>질문하기의 효과</td><td>스스로 만든 질문의 강화 효과</td><td>기본→조건·강화</td><td>효과의 범위나 강도가 어떻게 달라지는가?</td></tr>
+<tr><td>기본 SQ3R</td><td>관점 바꾸기·숙고하기</td><td>기본→확장</td><td>글이 어디에서 새 방향으로 넓어지는가?</td></tr>
+</tbody>
+</table>
+<h2 id="network">의미망 시각화</h2>
+<div class="network">
+<div class="network-row"><div class="network-node">학습을 위한 읽기</div><div class="network-rel">USES</div><div class="network-node">SQ3R</div></div>
+<div class="network-row"><div class="network-node">SQ3R</div><div class="network-rel">CONSISTS OF</div><div class="network-node">5개 활동</div></div>
+<div class="network-row"><div class="network-node">훑어보기</div><div class="network-rel">CAUSES</div><div class="network-node">개관·배경지식 활성화·기억 도움</div></div>
+<div class="network-row"><div class="network-node">질문하기</div><div class="network-rel">CAUSES</div><div class="network-node">선별·집중·회상 강화</div></div>
+<div class="network-row"><div class="network-node">스스로 만든 질문</div><div class="network-rel">STRENGTHENS</div><div class="network-node">독자의 능동성</div></div>
+<div class="network-row"><div class="network-node">기본 SQ3R</div><div class="network-rel">EXTENDS TO</div><div class="network-node">관점 바꾸기·숙고하기</div></div>
+</div>
+<div class="qa">
+<p><strong>DIRECT</strong> — SQ3R의 다섯 활동, 훑어보기와 질문하기의 효과, 스스로 만든 질문이 능동성을 더 강화한다는 점, 관점 바꾸기와 숙고하기의 내용은 지문에 직접 제시됩니다.</p>
+<p><strong>INFERRED</strong> — ‘목적→방법→구성→효과→조건·강화→확장’이라는 문장 관계망은 여러 문장의 기능을 연결해 교육적으로 재구성한 상위 관계입니다.</p>
+</div>
+<h2 id="derive">상위 글 구조는 문장 관계를 만든 뒤 도출한다</h2>
+<p>하위 관계를 모두 연결하면 글의 상위 구조가 보입니다. 먼저 학습 읽기의 목적과 SQ3R의 기본 구조가 제시되고, 각 활동의 세부 내용이 확장됩니다. 이어 읽기 전 활동의 효과가 이유 설명으로 붙고, 마지막에는 관점 바꾸기·숙고하기가 기본 전략의 확장으로 제시됩니다.</p>
+<div class="derived">
+<div class="chips">
+<span class="chip topic">학습 읽기의 목적</span><span>→</span>
+<span class="chip principle">SQ3R 기본 활동</span><span>→</span>
+<span class="chip condition">읽기 전 활동의 효과</span><span>→</span>
+<span class="chip example">능동성 강화 조건</span><span>→</span>
+<span class="chip conclusion">확장 전략</span>
+</div>
+<div class="note">도출 근거: <strong>문장마다 앞 문장에 무엇을 덧붙이는지 먼저 판정한 뒤, 그 관계를 위로 묶었습니다.</strong></div>
+</div>
+<h2 id="judgment">수능 판단: 문장 관계의 방향을 바꾸면 오답이 된다</h2>
+<div class="judgment-grid">
+<div class="judgment-card"><b>효과를 목적처럼 바꾸기</b><p>“질문하기의 목적은 독자의 능동성을 강화하는 데만 있다.” → 능동성 강화는 특히 스스로 만든 질문에서 두드러지는 효과이며, 기본적으로는 중요한 내용을 선별하고 집중하게 하는 기능이 있습니다.</p></div>
+<div class="judgment-card"><b>확장을 대체로 바꾸기</b><p>“관점 바꾸기는 SQ3R의 다섯 활동을 대신하는 새로운 전략이다.” → 지문은 기본 SQ3R에 새로운 활동을 <strong>추가</strong>한 전략이라고 설명합니다.</p></div>
+<div class="judgment-card"><b>원인과 결과 뒤집기</b><p>“내용을 오래 기억하기 때문에 훑어보기를 한다.” → 지문에서는 훑어보기가 배경지식을 활성화하고 내용을 조직·기억하는 데 도움을 주는 방향입니다.</p></div>
+<div class="judgment-card"><b>판단 질문</b><p>선지를 볼 때 ‘앞 문장이 원인인가 결과인가?’, ‘뒤 문장은 설명인가 확장인가?’, ‘추가인가 대체인가?’를 원문 관계와 대조합니다.</p></div>
+</div>
+<h2 id="practice">독자 재구성 훈련</h2>
+<div class="practice">
+<strong>문제 1.</strong> 다음 문장들의 관계를 표시해 보세요.
+  <ol>
+<li>식물은 빛을 이용해 양분을 만든다.</li>
+<li>이 과정에서 잎의 엽록체가 빛에너지를 흡수한다.</li>
+<li>따라서 빛이 부족하면 양분 생성이 충분히 이루어지기 어렵다.</li>
+<li>다만 일부 식물은 약한 빛에서도 비교적 잘 자랄 수 있다.</li>
+</ol>
+<strong>문제 2.</strong> 2번 문장을 ‘새 화제 시작’, 4번 문장을 ‘앞 내용의 완전한 부정’으로 읽으면 왜 틀릴까요?
+  <details>
+<summary>정답·해설 보기</summary>
+<p>2번은 식물이 양분을 만든다는 앞 문장의 과정을 구체화하므로 <strong>일반→세부 설명</strong> 관계입니다. 3번은 빛 부족이 양분 생성에 미치는 결과를 말하므로 <strong>조건·인과</strong> 관계입니다. 4번은 앞의 일반 경향을 없애는 것이 아니라 약한 빛에서도 잘 자라는 일부 식물을 제시해 <strong>범위를 제한하는 예외</strong>를 붙입니다.</p>
+</details>
+</div>
+<h2 id="summary">핵심 정리</h2>
+<div class="takeaway">
+<strong>오늘의 읽기 규칙</strong>
+  문장을 읽을 때는 ‘이 문장이 무슨 뜻인가’에서 멈추지 않는다. 바로 앞 문장과 어떤 관계인지 확인한다. 반복·확장·인과·조건·전환 가운데 어떤 관계가 성립하는지 잡으면 문장들이 하나의 흐름으로 연결된다.
+</div>
+<p>다음 글에서는 이렇게 연결된 여러 문장 가운데 <strong>어떤 대상과 판단이 문단의 중심을 이루는지</strong>를 찾습니다.</p>
+<section class="sources" id="sources">
+<strong>출처와 분석 기준</strong>
+<ul>
+<li>한국교육과정평가원, 2027학년도 대학수학능력시험 6월 모의평가 국어 영역 — SQ3R 학습 읽기 전략 관련 독서 지문.</li>
+<li>국립국어원 2025 연구의 다층위 구조 분석 관점 — 문장 단위 분석 결과를 상위 관계로 연결하는 방법론 참고.</li>
+</ul>
+<div class="note">‘반복·확장·인과·조건·전환’은 평가원 원문의 공식 주석명이 아니라, 문장 사이의 기능 관계를 독해 학습용으로 재구성한 표지입니다.</div>
+</section>
+<div class="nav-next">
+<a href="/multilayer-sentence-meaning"><small>← 이전 글</small><strong>06. 여러 층위를 합치면 문장 의미망이 된다</strong></a>
+<a href="/paragraph-center-node"><small>다음 글 →</small><strong>08. 문단의 중심은 중심문장이 아니라 중심 대상이다</strong></a>
+</div>
+<section class="kread-appendix" id="full-passage-appendix">
+<h2>부록 · 실지문으로 한 번 더 연습하기</h2>
+<p class="kread-appendix-intro">아래 두 지문은 요약문이 아니라 평가원 문제지의 해당 문항군에 제시된 <strong>지문 전체 텍스트</strong>입니다. 먼저 원문을 끝까지 읽고, 이 장에서 배운 읽기 방법만 적용해 보세요.</p>
+<article aria-label="부록 실지문 연습 1" class="kread-real-practice kread-structure-off" data-kread-mark-count="4" data-kread-structure="CH07-P1">
+<div class="kread-real-head"><div class="kread-real-head-row"><div class="kread-real-head-copy"><strong>실지문 연습 1</strong><small>2022학년도 6월 모의평가 국어 영역 · Q1~3 공통 지문</small></div><button aria-pressed="false" class="kread-structure-toggle" type="button">구조 표시 켜기</button></div></div><div aria-label="구조 색상 범례" class="kread-structure-legend"><span class="r1">앞문장 핵심</span><span class="r2">이어받기</span><span class="r3">관계 전개</span><span class="r4">정리</span></div>
+<div class="kread-real-text">
+<p><span class="kread-role-tag r1">앞문장 핵심</span><span class="kread-key r1" data-kread-label="앞문장 핵심">㉠특정 주제를 깊이 있게 탐구하기 위한 독서는 지식을 습득하고 이를 비판적ㆍ종합적으로 탐구하는 독서이다.</span> <span class="kread-role-tag r2">이어받기</span><span class="kread-key r2" data-kread-label="이어받기">이러한 독서는 목차나 책 전체를 훑어보아 글의 전체 구조를 파악하고, 필요한 부분을 찾아 중점적으로 읽을 내용을 선별하는 것으로 부터 출발한다.</span> 이어 독자는 글 표면에 드러난 내용을 정확하고 충분하게 읽기, 글 이면의 내용을 추론하고 비판하며 읽기, 여러 관점을 비교하고 종합하며 읽기와 같은 방법을 적절히 조합하여 선별한 내용을 읽게 된다.</p>
+<p>위 과정에서 독자는 자신의 배경지식과 새로이 얻은 지식을 통합하여 의미를 구성한다. <span class="kread-role-tag r3">관계 전개</span><span class="kread-key r3" data-kread-label="관계 전개">그런데 이렇게 개인의 머릿속에서 구성된 의미는 다른 사회 구성원들과의 상호 작용을 거쳐 재구성 된다.</span> <span class="kread-role-tag r4">정리</span><span class="kread-key r4" data-kread-label="정리">따라서 특정 주제를 깊이 있게 탐구하기 위한 독서의 의미 구성은 개인적 차원뿐 아니라 사회적 차원에서도 이루어 지는 것으로 이해되어야 한다.</span></p>
+<p>이를 감안하면 특정 주제를 깊이 있게 탐구하기 위한 독서에 서는 기록의 역할이 부각된다. 탐구 과정에서 개인적으로 구성한 의미를 기록하는 것은 읽은 내용의 망각을 방지하며, 비판과 토론의 자료로서 사회적 차원의 의미 구성에 기여한다. 또한 보고서, 논문, 단행본 등의 형태로 발전하여 공동체의 지식이 축적되는 토대를 이룬다. 이렇게 볼 때 특정 주제를 깊이 있게 탐구하기 위한 독서는 학문 탐구의 과정에서 글을 읽고 의견을 주고받으며 토론하는 강론 또는 기록을 권유했던 전통과도 맥을 같이한다.</p>
+</div>
+<div class="kread-real-task">
+<b>이 장의 방식으로 다시 읽기</b>
+<p>문장 사이의 관계를 반복·부연·인과·전환·확장 중 하나로 표시하고, 관계가 바뀌는 지점을 찾아보세요.</p>
+<p class="kread-r3-hint">구조 표시를 켜면 문단 전체가 아니라, 이 장의 원리를 판별하는 핵심 문장·핵심 절에만 색상 밑줄이 표시됩니다.</p></div>
+<div class="kread-real-source">출처: 한국교육과정평가원 2022학년도 6월 모의평가 국어 영역 문제지. 위에는 해당 문항군의 지문 전체 텍스트를 제시했습니다.</div>
+</article>
+<article aria-label="부록 실지문 연습 2" class="kread-real-practice kread-structure-off" data-kread-mark-count="4" data-kread-structure="CH07-P2">
+<div class="kread-real-head"><div class="kread-real-head-row"><div class="kread-real-head-copy"><strong>실지문 연습 2</strong><small>2023학년도 9월 모의평가 국어 영역 · Q1~3 공통 지문</small></div><button aria-pressed="false" class="kread-structure-toggle" type="button">구조 표시 켜기</button></div></div><div aria-label="구조 색상 범례" class="kread-structure-legend"><span class="r1">앞문장 핵심</span><span class="r2">이어받기</span><span class="r3">관계 전개</span><span class="r4">정리</span></div>
+<div class="kread-real-text">
+<p>글을 읽는 동안 독자의 사고 과정을 밝힐 수 있는 방법 중 하나가 눈동자 움직임 분석 방법이다. 이것은 사고 과정이 눈동자의 움직임에 반영된다고 보고 그 특성을 분석하는 방법 이다.</p>
+<p><span class="kread-role-tag r1">앞문장 핵심</span><span class="kread-key r1" data-kread-label="앞문장 핵심">눈동자 움직임에 주목한 연구에 따르면, 글을 읽을 때 독자는 자신이 중요하다고 판단한 단어나 생소하다고 생각한 단어를 중심으로 읽는다.</span> 글을 읽을 때 독자는 눈동자를 단어에 멈추는 고정, 고정과 고정 사이에 일어나는 도약을 보였는데, 도약은 한 단어에서 다음 단어로 이동하는 짧은 도약과 단어를 건너뛰는 긴 도약으로 구분된다. 고정이 관찰될 때는 단어의 의미 이해가 이루어졌지만, 도약이 관찰될 때는 건너뛴 단어의 의미 이해가 이루어지지 않았다. 글을 읽을 때 독자가 생각하는 단어의 중요도나 친숙함에 따라 눈동자의 고정 시간과 횟수, 도약의 길이와 방향도 달랐다. 독자가 중요하거나 생소하다고 생각한 단어일수록 고정 시간이 길었다. <span class="kread-role-tag r2">이어받기</span><span class="kread-key r2" data-kread-label="이어받기">이러한 단어는 독자가 글의 진행 방향대로 읽어 가다가 되돌아와 다시 읽는 경우도 있어 고정 횟수도 많았고, 이때의 도약은 글의 진행 방향과는 다르게 나타났다.</span> 중요한 단어나 생소한 단어가 연속될 때는 그 단어마다 눈동자가 멈추면서 도약의 길이가 짧았다.</p>
+<p><span class="kread-role-tag r3">관계 전개</span><span class="kread-key r3" data-kread-label="관계 전개">눈동자 움직임의 양상은 독자의 읽기 능력이 발달하면서 변화 한다.</span> <span class="kread-role-tag r4">정리</span><span class="kread-key r4" data-kread-label="정리">읽기 능력이 발달하면 이전과 같은 수준의 글을 읽거나 전에 읽었던 글을 다시 읽을 때, 단어마다 눈동자를 고정하 지는 않게 되어 ㉠이전보다 고정 횟수와 고정 시간이 줄어들고 단어를 건너뛰는 긴 도약이 자주 일어나는 모습이 관찰된다.</span> 학습 경험과 독서 경험이 쌓이면서 글의 구조에 대한 지식과 아는 단어, 배경지식이 늘어나기 때문이다. 또한 읽기 목적을 분명하게 인식하게 되면서 글에서 중요한 단어를 정확하게 선택할 수 있게 되는 것도 그 이유 중의 하나이다. 이때 문맥을 파악하기 위해 이미 읽은 단어를 다시 확인하려는 도약, 앞으로 읽을 단어를 먼저 탐색하는 도약 등이 빈번하게 나타난다.</p>
+</div>
+<div class="kread-real-task">
+<b>이 장의 방식으로 다시 읽기</b>
+<p>문장 사이의 관계를 반복·부연·인과·전환·확장 중 하나로 표시하고, 관계가 바뀌는 지점을 찾아보세요.</p>
+<p class="kread-r3-hint">구조 표시를 켜면 문단 전체가 아니라, 이 장의 원리를 판별하는 핵심 문장·핵심 절에만 색상 밑줄이 표시됩니다.</p></div>
+<div class="kread-real-source">출처: 한국교육과정평가원 2023학년도 9월 모의평가 국어 영역 문제지. 위에는 해당 문항군의 지문 전체 텍스트를 제시했습니다.</div>
+</article>
+ KREAD_APPENDIX_FULLPASSAGES_R5_CH07 
+</section><!-- KREAD_PRACTICE_CH07_MASTER_V1 -->
+</main>
+</div>
+<script>
+const btn=document.getElementById('toggle');
+btn.addEventListener('click',()=>{
+  document.body.classList.toggle('structure-off');
+  const off=document.body.classList.contains('structure-off');
+  btn.textContent=off?'구조 표시 켜기':'구조 표시 끄기';
+  btn.setAttribute('aria-pressed',String(!off));
+});
+</script>
+<script id="kread-fullpassage-toggle-js-r5">
+document.querySelectorAll('.kread-real-practice').forEach((card)=>{
+  const btn=card.querySelector('.kread-structure-toggle'); if(!btn) return;
+  card.classList.add('kread-structure-off'); btn.textContent='구조 표시 켜기'; btn.setAttribute('aria-pressed','false');
+  btn.addEventListener('click',()=>{const off=card.classList.toggle('kread-structure-off'); btn.textContent=off?'구조 표시 켜기':'구조 표시 끄기'; btn.setAttribute('aria-pressed',String(!off));});
+});
+</script><script id="s4-stdict-search-js" src="/assets/common/stdict-search.js?v=20260927v1" defer></script>
+</body>
+</html>
